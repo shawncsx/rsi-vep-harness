@@ -1,0 +1,12 @@
+{
+  "gen": 8,
+  "parent": "g5-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型主要受限于未使用的HyenaDNA证据（在FP中显著偏高，可用于区分良性突变），以及模型容量或阈值对边缘案例（FN/FP）的敏感度不足。此外，NT-v2在FP中反而低于均值，暗示其在区分良性突变时可能存在反向信号或噪声。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型主要受限于未使用的HyenaDNA证据（在FP中显著偏高，可用于区分良性突变），以及模型容量或阈值对边缘案例（FN/FP）的敏感度不足。此外，NT-v2在FP中反而低于均值，暗示其在区分良性突变时可能存在反向信号或噪声。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入HyenaDNA证据并移除表现不佳的NT-v2，同时保留现有梯度提升模型结构，以利用HyenaDNA在FP子集中显著的保守性/致病性区分能力，降低误报。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"NT-v2\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"将模型切换为集成方法（logistic + gradient_boosting），并调整阈值至0.55（略保守），以利用线性模型对HyenaDNA等强线性信号的捕捉能力与GBM的非线性互补，同时通过固定阈值避免过拟合噪声。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.55\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6175
+}

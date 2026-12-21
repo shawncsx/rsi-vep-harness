@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g5-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型主要依赖线性特征（z_mean/z_max）且梯度提升树深度较浅，导致对高维基因组语言模型（如 GENERator/Evo2）中的非线性交互或异常值分布缺乏捕捉能力；Benign F1 略低表明阈值对阴性类的召回率优化不足，且缺乏对原始分数量纲差异的稳健化处理（如秩变换）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型主要依赖线性特征（z_mean/z_max）且梯度提升树深度较浅，导致对高维基因组语言模型（如 GENERator/Evo2）中的非线性交互或异常值分布缺乏捕捉能力；Benign F1 略低表明阈值对阴性类的召回率优化不足，且缺乏对原始分数量纲差异的稳健化处理（如秩变换）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入秩变换（rank_transform）消除不同打分器量纲和长尾分布的差异，使 z-score 更稳健，同时增加证据覆盖（加入缺失的大型模型 GENERator-v2-3B），利用更多元的信息流提升对边界案例（低置信度 Benign）的区分度。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-v2-3B\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"rank_mean\",\n            \"z_std\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树的正则化较强且迭代次数有限，可能存在欠拟合；同时缺乏概率校准导致阈值（0.5254）并非基于真实概率。改为集成模型（Ensemble），融合逻辑回归的线性稳定特征与随机森林的非线性捕捉能力，并启用概率校准，以更准确地定位最优阈值。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0,\n              \"max_iter\": 300\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4986
+}

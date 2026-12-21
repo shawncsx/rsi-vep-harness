@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g4-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 使用 8 个证据工具，但 HyenaDNA 的统计特征显示其标准差极小（2.00e-06），数值区分度接近零，可能会引入噪声或无效特征；此外，失败样本中 FP 和 FN 均存在，且模型为梯度提升树，增加证据维度和调整预处理可能有助于改善对边缘样本的判读。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用 8 个证据工具，但 HyenaDNA 的统计特征显示其标准差极小（2.00e-06），数值区分度接近零，可能会引入噪声或无效特征；此外，失败样本中 FP 和 FN 均存在，且模型为梯度提升树，增加证据维度和调整预处理可能有助于改善对边缘样本的判读。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除区分度极低的 HyenaDNA 并添加 phastCons-100v（保守性概率，分布稳定），同时保持 rank_transform 以处理不同量纲，可能提升模型对保守性证据的利用效率。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phastCons-100v\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型未使用部分派生特征（如 z_top3, vote_pos_2），增加这些特征可能帮助模型捕捉多工具一致性或极端信号，从而减少 FP 和 FN。\",\n      \"ops\": [\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"vote_pos_1\",\n            \"rank_mean\",\n            \"z_top3\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6291
+}

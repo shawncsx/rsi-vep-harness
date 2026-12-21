@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅利用少数证据且缺乏对高维基因组模型噪声的鲁棒处理，导致在边界区域（如CADD低分但功能模型高分）出现大量FP，以及部分强致病变异因特征未充分利用而FN。需要引入更强的非线性模型以捕捉交互，并优化特征选择。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅利用少数证据且缺乏对高维基因组模型噪声的鲁棒处理，导致在边界区域（如CADD低分但功能模型高分）出现大量FP，以及部分强致病变异因特征未充分利用而FN。需要引入更强的非线性模型以捕捉交互，并优化特征选择。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"假设当前的线性逻辑回归不足以捕捉多个独立基因组模型（如CADD, GPN, Generators）之间的非线性交互效应，且现有的证据集合（缺少关键的PhastCons）导致对保守性区域的区分度不足。通过引入梯度提升模型并扩展证据集以包含PhastCons，可以更好地区分FP区域（那些CADD低但多序列保守性高的变异）。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设FP主要由部分基因组基础模型（如NT, HyenaDNA）的极端高分引起，而FN则是因为缺少关键的进化约束特征（phyloP-241m）和更细致的排名特征。通过启用rank_transform以缓解异方差分布的影响，并加入phyloP-241m和phastCons，同时使用随机森林对异常值进行鲁棒处理，可以提升对模糊区域的判读准确性。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phyloP-241m\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phastCons-100v\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 500,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 20\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"rank_mean\",\n            \"z_std\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6091
+}

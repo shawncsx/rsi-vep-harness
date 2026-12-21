@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g5-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅使用5个证据，且FN和FP在保守性工具（phyloP）和基础模型（Evo2, GENERator）上分布差异显著，但高噪声或冗余工具（HyenaDNA, NT-v2）未被充分过滤或降权。主要缺陷在于特征选择未最大化区分度，且模型复杂度（depth=6）可能导致对噪声敏感。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅使用5个证据，且FN和FP在保守性工具（phyloP）和基础模型（Evo2, GENERator）上分布差异显著，但高噪声或冗余工具（HyenaDNA, NT-v2）未被充分过滤或降权。主要缺陷在于特征选择未最大化区分度，且模型复杂度（depth=6）可能导致对噪声敏感。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过剔除冗余/低信噪比证据（HyenaDNA, NT, NT-v2, phastCons）并引入高区分度的保守性工具（phyloP-100v），配合rank变换处理长尾分布，减少噪声对梯度提升模型的干扰，提升召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"GENERator-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.1\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"保留现有证据集但引入所有高判别力工具（包括之前未用的phyloP-100v, GENERator-3B等），并使用随机森林替代梯度提升以更好地处理特征间的相关性和非线性交互，同时通过阈值微调平衡FN和FP。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phyloP-100v\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-3B\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-7B-Base\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 400,\n              \"max_depth\": 15,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5996
+}

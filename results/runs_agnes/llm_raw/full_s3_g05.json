@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g1-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在区分低置信度的致病变异和高置信度的良性变异时存在边界模糊，主要缺陷在于缺乏对分数分布尾部（极端值）的敏感度以及非线性融合能力不足，导致部分高分良性变异被误判且部分低分致病变异被漏判。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在区分低置信度的致病变异和高置信度的良性变异时存在边界模糊，主要缺陷在于缺乏对分数分布尾部（极端值）的敏感度以及非线性融合能力不足，导致部分高分良性变异被误判且部分低分致病变异被漏判。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"使用梯度提升树（GBM）替代逻辑回归以捕捉工具间的非线性交互效应，并增加对高一致性证据的敏感度，从而减少因单一工具噪声导致的FP/FN。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_top3\",\n            \"z_max\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前阈值0.5可能过于保守或激进，且未考虑类别不平衡。通过启用balanced类权重并微调阈值至更优位置（利用tune模式），以平衡FN和FP。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": \"true\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6283
+}

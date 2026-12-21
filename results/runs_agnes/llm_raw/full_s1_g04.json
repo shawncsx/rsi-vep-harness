@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用了全部 15 个打分器中的 7 个，遗漏了多个高区分力的基础模型（如 Evo2、GENERator 系列）；同时 random_forest 可能因特征冗余和非线性深度不足，对跨工具一致性（高共识）与高噪声单工具（如 HyenaDNA）的权重分配不够精细，导致部分边界样本（FN）因缺少多模型投票支持而得分偏低，部分（FP）因保守性工具高分被过度放大。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了全部 15 个打分器中的 7 个，遗漏了多个高区分力的基础模型（如 Evo2、GENERator 系列）；同时 random_forest 可能因特征冗余和非线性深度不足，对跨工具一致性（高共识）与高噪声单工具（如 HyenaDNA）的权重分配不够精细，导致部分边界样本（FN）因缺少多模型投票支持而得分偏低，部分（FP）因保守性工具高分被过度放大。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前证据集缺失了关键的新一代基因组语言模型（Evo2, GENERator 系列），这些工具在捕获非保守性致病机制上优于传统保守性打分。补全证据并移除近零方差且无判别力的 HyenaDNA，能提供更全面且去噪的特征空间。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phyloP-241m\", \"phastCons-100v\", \"GPN-MSA\", \"NT\", \"NT-v2\", \"Evo2-1B-Base\", \"Evo2-7B-Base\", \"Evo2-7B\", \"GENERator-1B\", \"GENERator-3B\", \"GENERator-v2-1B\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_derived\", \"value\": [\"rank_mean\", \"z_std\", \"vote_pos_2\", \"z_top3\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"Random Forest 在处理强相关的线性特征（多个 MSA 工具）时容易产生局部过拟合，且对概率校准不佳，导致 0.45 的固定阈值不够稳健。切换到 Gradient Boosting（通常具有更强的特征选择能力和更好的泛化边界）并使用自动阈值搜索（tune mode），可以更精准地平衡 FN/FP。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 3, \"min_samples_leaf\": 50, \"l2_regularization\": 0.1}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6233
+}

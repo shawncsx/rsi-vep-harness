@@ -1,0 +1,12 @@
+{
+  "gen": 8,
+  "parent": "g5-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前Random Forest模型未使用HyenaDNA证据，该证据对假阳性（FP）具有显著的区分能力（FP均值明显低于全体均值），移除它导致FP难以被有效拦截。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前Random Forest模型未使用HyenaDNA证据，该证据对假阳性（FP）具有显著的区分能力（FP均值明显低于全体均值），移除它导致FP难以被有效拦截。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入HyenaDNA证据可增强模型对良性变异的识别能力，从而降低假阳性率\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"HyenaDNA\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过调整随机森林深度与叶子节点约束增加正则化，提升模型泛化能力并减少过拟合\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 8, \"min_samples_leaf\": 20}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6083
+}

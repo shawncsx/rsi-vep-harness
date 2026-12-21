@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据 CADD 并采用固定阈值规则，未利用其他 14 个高分歧度/互补性证据工具，且未进行特征预处理或概率校准，导致无法充分捕捉多工具一致性信号，限制了泛化能力和类别不平衡下的 F1 表现。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据 CADD 并采用固定阈值规则，未利用其他 14 个高分歧度/互补性证据工具，且未进行特征预处理或概率校准，导致无法充分捕捉多工具一致性信号，限制了泛化能力和类别不平衡下的 F1 表现。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"使用多证据融合 + 标准化预处理 + 逻辑回归 + 自动阈值调整可显著提升宏观 F1，因为不同打分器在保守性、语言模型信号等维度互补，且自动阈值可适配类别不平衡。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phyloP-241m\", \"GPN-MSA\", \"Evo2-7B-Base\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"引入派生一致性特征（如 z_mean、vote_pos_2）并采用梯度提升模型可更好地捕捉非线性交互与工具间一致/分歧模式，同时自动阈值调优可优化宏观 F1。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"GPN-MSA\", \"Evo2-7B-Base\", \"GENERator-v2-1B\", \"NT-v2\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_depth\": 4, \"learning_rate\": 0.08, \"min_samples_leaf\": 40}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

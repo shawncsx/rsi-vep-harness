@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型缺乏正则化（l2=0）导致树复杂度可能引入噪声过拟合，且证据集中缺少对蛋白质功能上下文至关重要的 CADD 之外的保守性/演化证据的多样化（如 phastCons 或 NT 系列）以补充线性不可分区域的信息；预测阳性率与真实阳性率高度一致（0.561 vs 0.563），但 benign 类的 F1 (0.9192) 低于 pathogenic 类，暗示模型对良性变异（特别是低评分但被误判为致病的长尾噪声）的区分度不足。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型缺乏正则化（l2=0）导致树复杂度可能引入噪声过拟合，且证据集中缺少对蛋白质功能上下文至关重要的 CADD 之外的保守性/演化证据的多样化（如 phastCons 或 NT 系列）以补充线性不可分区域的信息；预测阳性率与真实阳性率高度一致（0.561 vs 0.563），但 benign 类的 F1 (0.9192) 低于 pathogenic 类，暗示模型对良性变异（特别是低评分但被误判为致病的长尾噪声）的区分度不足。\",\n  \"candidates\": [\n    {\n     \"hypothesis\": \"引入正则化并增加演化保守性证据（phastCons）可提升模型对良性长尾噪声的鲁棒性，减少 FP。\",\n     \"ops\": [\n      {\n       \"op\": \"add_evidence\",\n       \"value\": \"phastCons-100v\"\n      },\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"gradient_boosting\",\n        \"params\": {\n         \"max_iter\": 200,\n         \"learning_rate\": 0.08,\n         \"max_depth\": 4,\n         \"min_samples_leaf\": 40,\n         \"l2_regularization\": 1.0\n        }\n       }\n      }\n     ]\n    },\n    {\n     \"hypothesis\": \"切换至随机森林模型以利用集成方法对高分维特征（含 derived）的非线性组合能力，通常比单棵梯度提升树在处理冗余/相关特征时泛化更稳，且配合秩变换可进一步抑制极端值影响。\",\n     \"ops\": [\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"random_forest\",\n        \"params\": {\n         \"n_estimators\": 300,\n         \"max_depth\": 15,\n         \"min_samples_leaf\": 5\n        }\n       }\n      },\n      {\n       \"op\": \"set_preprocess\",\n       \"key\": \"rank_transform\",\n       \"value\": true\n      }\n     ]\n    }\n   ]\n  }"
+  ],
+  "prompt_chars": 4996
+}

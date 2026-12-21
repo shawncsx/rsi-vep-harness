@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g7-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型 ensemble 中 gradient_boosting 复杂度较高且缺乏正则，导致对低分致病变异召回不足（FN）而对高分良性变异误判较多（FP）；同时 HyenaDNA 证据存在极小的非零异常值（-2.76e-08 vs 1.95e-07），对 rank 变换和均值计算产生干扰，且部分保守性指标（phyloP）在误报侧权重过大。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型 ensemble 中 gradient_boosting 复杂度较高且缺乏正则，导致对低分致病变异召回不足（FN）而对高分良性变异误判较多（FP）；同时 HyenaDNA 证据存在极小的非零异常值（-2.76e-08 vs 1.95e-07），对 rank 变换和均值计算产生干扰，且部分保守性指标（phyloP）在误报侧权重过大。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高噪声/异常值证据 HyenaDNA，并简化模型为单一 Gradient Boosting 以降低过拟合风险，同时增加 min_samples_leaf 以平滑决策边界，减少 FP。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 4, \"min_samples_leaf\": 60, \"l2_regularization\": 0.1}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": false}\n      ]\n    },\n    {\n      \"hypothesis\": \"保留 ensemble 但增强对 FP 的抑制，通过将模型权重偏向保守性较低的通用指标，并引入 clip 预处理以压缩极端分数对 rank_transform 的影响，利用 class_weight='balanced' 强制模型关注少数类（此处指更困难的样本），调整阈值至 0.55 以牺牲少量 Recall 换取更高 Precision，从而提升 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.55},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6103
+}

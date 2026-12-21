@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g6-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前宏观F1（0.9277）已较高，但阴性类F1（0.9191）略低于阳性类（0.9364），且预测阳性率（0.556）略低于真实阳性率（0.563），表明模型对良性变异的误报（FP=221）略多于漏报（FN=271的镜像），且可能存在过拟合或噪声证据的干扰。HyenaDNA 分数方差极低（std≈0），作为噪声特征会干扰模型；缺乏高方差证据（如NT）可能影响对特定保守性的捕捉。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前宏观F1（0.9277）已较高，但阴性类F1（0.9191）略低于阳性类（0.9364），且预测阳性率（0.556）略低于真实阳性率（0.563），表明模型对良性变异的误报（FP=221）略多于漏报（FN=271的镜像），且可能存在过拟合或噪声证据的干扰。HyenaDNA 分数方差极低（std≈0），作为噪声特征会干扰模型；缺乏高方差证据（如NT）可能影响对特定保守性的捕捉。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除几乎无信息的噪声证据 HyenaDNA，并加入高方差证据 NT（Nucleotide Transformer v1）以增强模型对保守性的捕捉，同时启用特征标准化以稳定梯度提升树的特征选择，降低过拟合风险。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"NT\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型（GBM）可能在复杂特征交互上存在轻微过拟合，导致阈值校准不佳。尝试切换为随机森林（RF），它通常对噪声更鲁棒，并通过降低最小叶子样本数来允许更精细的决策边界划分，同时保持阈值自动调优以平衡两类召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 500,\n              \"max_depth\": 8,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5099
+}

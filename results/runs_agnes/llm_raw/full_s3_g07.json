@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g4-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型使用标准梯度提升，但证据中存在尺度差异极大且噪声较高的工具（如HyenaDNA接近零方差，部分Evo2/GENERator方差较大），且标准z-score标准化对长尾分布不够鲁棒；同时固定阈值0.5可能未充分利用校准后的概率分布优化macro-F1。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型使用标准梯度提升，但证据中存在尺度差异极大且噪声较高的工具（如HyenaDNA接近零方差，部分Evo2/GENERator方差较大），且标准z-score标准化对长尾分布不够鲁棒；同时固定阈值0.5可能未充分利用校准后的概率分布优化macro-F1。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过排名变换使不同尺度的打分器分布对齐，降低异常值影响，并保留一致性特征，预期能改善边界样本（如FN中低分但部分工具高分，FP中部分工具高分但整体矛盾）的排序\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"vote_pos_1\",\n            \"vote_neg_1\",\n            \"rank_mean\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"HyenaDNA方差极小（std=2e-06），对梯度提升贡献接近噪声且可能干扰分裂，移除后让模型聚焦于更可靠的工具；同时增加正则化并调低学习率以减少过拟合，利用tune阈值模式在训练集上最优校准\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 80,\n              \"l2_regularization\": 1.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6440
+}

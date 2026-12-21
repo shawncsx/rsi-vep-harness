@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型过度依赖一致性高的通用保守性特征（如z_mean, z_max），导致对得分偏低的致病变异漏判(FN)和得分偏高的良性变异误判(FP)均较多；HyenaDNA几乎无信号(方差1e-6)，CADD和phyloP在FN/FP子集间区分度弱，需要增强模型对离散分布和异常值的鲁棒性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型过度依赖一致性高的通用保守性特征（如z_mean, z_max），导致对得分偏低的致病变异漏判(FN)和得分偏高的良性变异误判(FP)均较多；HyenaDNA几乎无信号(方差1e-6)，CADD和phyloP在FN/FP子集间区分度弱，需要增强模型对离散分布和异常值的鲁棒性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除零方差无效证据HyenaDNA，并启用标准差特征(z_std)和分位数特征(rank_mean)以捕捉跨工具一致性差异，同时改用随机森林代替梯度提升树以更好地处理非线性与交互效应\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"rank_mean\",\n            \"vote_pos_2\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10,\n              \"n_jobs\": -1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设线性加权无法捕捉工具间交互，且固定阈值0.53未达最优macro-F1；改用加权求和模型并手动降低保守性打分权重、提高GPN-MSA和GENERator权重，配合isotonic校准使概率更贴近真实致病频率\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"weighted_sum\",\n            \"params\": {\n              \"weights\": {\n                \"CADD\": 0.5,\n                \"phyloP-100v\": 0.4,\n                \"phyloP-241m\": 0.4,\n                \"phastCons-100v\": 0.3,\n                \"GPN-MSA\": 1.2,\n                \"NT\": 0.5,\n                \"NT-v2\": 0.5,\n                \"Evo2-1B-Base\": 0.6,\n                \"Evo2-7B-Base\": 0.7,\n                \"Evo2-7B\": 0.7,\n                \"GENERator-1B\": 0.9,\n                \"GENERator-3B\": 1.0,\n                \"GENERator-v2-1B\": 0.9,\n                \"GENERator-v2-3B\": 1.0,\n                \"HyenaDNA\": 0.0\n              },\n              \"intercept\": -1.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.45\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6148
+}

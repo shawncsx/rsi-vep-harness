@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前harness仅使用CADD单一证据且未标准化，忽略了其他高信息量工具（如GPN-MSA、Evo2系列）提供的互补保守性信号；同时固定的0.5阈值未考虑类别不平衡（阳性率56.3%但预测阳性率仅52.6%），导致敏感性偏低。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness仅使用CADD单一证据且未标准化，忽略了其他高信息量工具（如GPN-MSA、Evo2系列）提供的互补保守性信号；同时固定的0.5阈值未考虑类别不平衡（阳性率56.3%但预测阳性率仅52.6%），导致敏感性偏低。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多工具证据并通过逻辑回归融合，利用跨工具一致性提升判别力，同时启用阈值调优以平衡F1。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B-Base\", \"GENERator-v2-3B\", \"phyloP-241m\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升模型捕捉非线性交互并处理噪声，结合分位变换增强鲁棒性，通过校准概率改善阈值搜索空间。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"NT-v2\", \"Evo2-7B\", \"GENERator-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_std\", \"rank_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

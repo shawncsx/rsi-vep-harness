@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g6-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型存在过拟合迹象（max_iter=500, depth=5），且F1(benign)略低于F1(pathogenic)，表明对阴性样本的区分度不足；同时未引入高区分度的基因组语言模型（如GENERator-3B），导致部分FN漏判。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型存在过拟合迹象（max_iter=500, depth=5），且F1(benign)略低于F1(pathogenic)，表明对阴性样本的区分度不足；同时未引入高区分度的基因组语言模型（如GENERator-3B），导致部分FN漏判。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过简化模型复杂度（减少迭代和深度）并移除冗余/低噪证据（如HyenaDNA），增强泛化能力，从而改善benign类的Recall。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.1\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"引入更高阶的基因组语言模型（GENERator-3B）作为新证据，并启用秩变换预处理以缓解长尾分布影响，提升对边缘FN样本的捕捉能力。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-3B\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6318
+}

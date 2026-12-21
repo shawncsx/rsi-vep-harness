@@ -1,0 +1,1370 @@
+[
+  {
+    "hid": "g7-c0",
+    "gen": 7,
+    "parent": "g3-c1",
+    "origin": "llm",
+    "score": 0.92868,
+    "macro_f1": 0.92868,
+    "accuracy": 0.92965,
+    "auroc": 0.97897,
+    "n_evidence": 9,
+    "model_type": "ensemble",
+    "hypothesis": "通过引入更强的新一代基因组语言模型（GENERator-v2-3B, Evo2-7B-Base）并移除极度退化的 HyenaDNA（统计量近乎0，无信息量），扩充证据维度以提升模型对复杂突变模式的捕捉能力，同时利用 ensemble 模型（Logistic + GB）的多样性来降低单一模型族对噪声保守性特征（如 GPN-MSA 在 FP 中的过拟合）的敏感性。",
+    "diagnosis": "当前模型（GB 200轮）已接近性能平台（F1≈0.928），但失败样本显示保守性工具（phyloP, GPN-MSA）在假阳性（FP）中得分显著偏高（过报），而在假阴性（FN）中偏低。这表明模型主要受限于保守性工具的噪声，且当前证据集缺失了部分高泛化能力的最新基因组语言模型（如 GENERator-v2-3B, Evo2-7B-Base），导致特征覆盖不全。",
+    "diff": "evidence+phyloP-100v,GENERator-v2-1B,Evo2-7B-Base,NT-v2; derived:z_mean,z_std,z_max,vote_pos_2,rank_mean; model:gradient_boosting→ensemble",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "phyloP-100v",
+        "GENERator-v2-3B",
+        "GENERator-v2-1B",
+        "Evo2-7B-Base",
+        "Evo2-7B",
+        "NT-v2"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "z_max",
+        "vote_pos_2",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "ensemble",
+        "params": {
+          "member_a": "logistic",
+          "member_b": "gradient_boosting",
+          "weight_a": 0.5,
+          "C": 1.0,
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 5
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9286758244405644,
+      "f1_pathogenic": 0.9369976665802437,
+      "f1_benign": 0.9203539823008849,
+      "accuracy": 0.9296467863346844,
+      "auroc": 0.9789715215323005,
+      "auprc": 0.9818823260264289,
+      "precision_pathogenic": 0.9455782312925171,
+      "recall_pathogenic": 0.9285714285714286,
+      "pred_pos_rate": 0.5532715691951361,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.0531985648486031,
+      "tp": 3614,
+      "tn": 2808,
+      "fp": 208,
+      "fn": 278,
+      "n_errors": 486,
+      "error_rate": 0.07035321366531558,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 23.76,
+      "elapsed_s": 23.886,
+      "model_type": "ensemble",
+      "n_evidence": 9,
+      "n_derived": 5,
+      "config_chars": 563,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g8-c0",
+    "gen": 8,
+    "parent": "g7-c0",
+    "origin": "llm",
+    "score": 0.92861,
+    "macro_f1": 0.92861,
+    "accuracy": 0.92965,
+    "auroc": 0.97908,
+    "n_evidence": 9,
+    "model_type": "ensemble",
+    "hypothesis": "保留 ensemble 但增强对 FP 的抑制，通过将模型权重偏向保守性较低的通用指标，并引入 clip 预处理以压缩极端分数对 rank_transform 的影响，利用 class_weight='balanced' 强制模型关注少数类（此处指更困难的样本），调整阈值至 0.55 以牺牲少量 Recall 换取更高 Precision，从而提升 macro-F1。",
+    "diagnosis": "当前模型 ensemble 中 gradient_boosting 复杂度较高且缺乏正则，导致对低分致病变异召回不足（FN）而对高分良性变异误判较多（FP）；同时 HyenaDNA 证据存在极小的非零异常值（-2.76e-08 vs 1.95e-07），对 rank 变换和均值计算产生干扰，且部分保守性指标（phyloP）在误报侧权重过大。",
+    "diff": "preprocess:clip=[0.05, 0.95]; decision:threshold=0.55,threshold_mode=fixed,class_weight=balanced",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "phyloP-100v",
+        "GENERator-v2-3B",
+        "GENERator-v2-1B",
+        "Evo2-7B-Base",
+        "Evo2-7B",
+        "NT-v2"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": [
+          0.05,
+          0.95
+        ]
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "z_max",
+        "vote_pos_2",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "ensemble",
+        "params": {
+          "member_a": "logistic",
+          "member_b": "gradient_boosting",
+          "weight_a": 0.5,
+          "C": 1.0,
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 5
+        }
+      },
+      "decision": {
+        "threshold": 0.55,
+        "threshold_mode": "fixed",
+        "class_weight": "balanced",
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9286112344412634,
+      "f1_pathogenic": 0.9372093023255814,
+      "f1_benign": 0.9200131665569453,
+      "accuracy": 0.9296467863346844,
+      "auroc": 0.9790760088026585,
+      "auprc": 0.9819830635381556,
+      "precision_pathogenic": 0.9425675675675675,
+      "recall_pathogenic": 0.9319116135662898,
+      "pred_pos_rate": 0.5570353213665316,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05284468511737992,
+      "tp": 3627,
+      "tn": 2795,
+      "fp": 221,
+      "fn": 265,
+      "n_errors": 486,
+      "error_rate": 0.07035321366531558,
+      "ok": true,
+      "error": null,
+      "threshold": 0.55,
+      "fit_seconds": 32.112,
+      "elapsed_s": 32.316,
+      "model_type": "ensemble",
+      "n_evidence": 9,
+      "n_derived": 5,
+      "config_chars": 579,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": "balanced",
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g6-c1",
+    "gen": 6,
+    "parent": "g5-c0",
+    "origin": "llm",
+    "score": 0.92804,
+    "macro_f1": 0.92804,
+    "accuracy": 0.92907,
+    "auroc": 0.97717,
+    "n_evidence": 8,
+    "model_type": "random_forest",
+    "hypothesis": "保留现有证据集但引入所有高判别力工具（包括之前未用的phyloP-100v, GENERator-3B等），并使用随机森林替代梯度提升以更好地处理特征间的相关性和非线性交互，同时通过阈值微调平衡FN和FP。",
+    "diagnosis": "当前模型仅使用5个证据，且FN和FP在保守性工具（phyloP）和基础模型（Evo2, GENERator）上分布差异显著，但高噪声或冗余工具（HyenaDNA, NT-v2）未被充分过滤或降权。主要缺陷在于特征选择未最大化区分度，且模型复杂度（depth=6）可能导致对噪声敏感。",
+    "diff": "evidence+phyloP-100v,GENERator-3B,Evo2-7B-Base; model:gradient_boosting→random_forest",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B",
+        "phyloP-100v",
+        "GENERator-3B",
+        "Evo2-7B-Base"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "random_forest",
+        "params": {
+          "n_estimators": 400,
+          "max_depth": 15,
+          "min_samples_leaf": 10
+        }
+      },
+      "decision": {
+        "threshold": 0.52,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9280388946955185,
+      "f1_pathogenic": 0.9366433928109645,
+      "f1_benign": 0.9194343965800723,
+      "accuracy": 0.9290677475390852,
+      "auroc": 0.9771711713615088,
+      "auprc": 0.979887782054521,
+      "precision_pathogenic": 0.9427381572097866,
+      "recall_pathogenic": 0.9306269270298048,
+      "pred_pos_rate": 0.5561667631731326,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05415016836467196,
+      "tp": 3622,
+      "tn": 2796,
+      "fp": 220,
+      "fn": 270,
+      "n_errors": 490,
+      "error_rate": 0.07093225246091488,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5287,
+      "fit_seconds": 7.725,
+      "elapsed_s": 8.021,
+      "model_type": "random_forest",
+      "n_evidence": 8,
+      "n_derived": 4,
+      "config_chars": 470,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g10-c0",
+    "gen": 10,
+    "parent": "g7-c0",
+    "origin": "llm",
+    "score": 0.92803,
+    "macro_f1": 0.92803,
+    "accuracy": 0.92907,
+    "auroc": 0.97905,
+    "n_evidence": 9,
+    "model_type": "ensemble",
+    "hypothesis": "FP错误主要源于工具分数分布的重叠，通过引入分位截尾（clip）限制极端分数，并增加负向投票特征（vote_neg_1）来强化对良性变异的识别，从而降低假阳性。",
+    "diagnosis": "当前模型依赖rank_transform且阈值固定在0.5，导致对高置信度良性变异（FP）的区分力不足；FP样本在多个工具上分数偏高，说明缺乏对极端值的约束，且未利用负向投票特征识别良性变异。",
+    "diff": "preprocess:clip=[0.05, 0.95]; derived:z_mean,z_std,z_max,vote_pos_2,rank_mean,vote_neg_1",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "phyloP-100v",
+        "GENERator-v2-3B",
+        "GENERator-v2-1B",
+        "Evo2-7B-Base",
+        "Evo2-7B",
+        "NT-v2"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": [
+          0.05,
+          0.95
+        ]
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "z_max",
+        "vote_pos_2",
+        "rank_mean",
+        "vote_neg_1"
+      ],
+      "model": {
+        "type": "ensemble",
+        "params": {
+          "member_a": "logistic",
+          "member_b": "gradient_boosting",
+          "weight_a": 0.5,
+          "C": 1.0,
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 5
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9280338336145431,
+      "f1_pathogenic": 0.9366597724922441,
+      "f1_benign": 0.9194078947368421,
+      "accuracy": 0.9290677475390852,
+      "auroc": 0.9790501106125332,
+      "auprc": 0.9818931359156253,
+      "precision_pathogenic": 0.9425078043704475,
+      "recall_pathogenic": 0.9308838643371018,
+      "pred_pos_rate": 0.5564562825709323,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05293256729168878,
+      "tp": 3623,
+      "tn": 2795,
+      "fp": 221,
+      "fn": 269,
+      "n_errors": 490,
+      "error_rate": 0.07093225246091488,
+      "ok": true,
+      "error": null,
+      "threshold": 0.51,
+      "fit_seconds": 40.189,
+      "elapsed_s": 40.56,
+      "model_type": "ensemble",
+      "n_evidence": 9,
+      "n_derived": 6,
+      "config_chars": 585,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g1-c0",
+    "gen": 1,
+    "parent": "g0-seed",
+    "origin": "llm",
+    "score": 0.92782,
+    "macro_f1": 0.92782,
+    "accuracy": 0.92892,
+    "auroc": 0.97821,
+    "n_evidence": 5,
+    "model_type": "gradient_boosting",
+    "hypothesis": "引入多种互补证据（包括 GPN-MSA, phyloP, GENERator 系）并使用梯度提升模型（GBM）融合，利用工具间的一致性或非一致性（派生特征 z_std, z_max）来区分 CADD 漏报的致病变异和 CADD 误报的良性变异，同时启用概率校准（calibrate）以提高阈值搜索的鲁棒性。",
+    "diagnosis": "当前模型使用单一 CADD 阈值（0.5）进行判读，导致大量 CADD 与 CADD 不一致但 CADD 漏报的致病变异（FN，CADD 均值 2.23）被误判为良性，且未能利用其他工具（如 GENERator、phyloP）在 FN 和 FP 上的区分性（例如 GENERator-v2-3B FN 6.62 vs FP 5.66，phyloP-241m FN 3.81 vs FP 5.36）。",
+    "diff": "evidence+GPN-MSA,phyloP-241m,GENERator-v2-3B,Evo2-7B; preprocess:standardize=True; derived:z_mean,z_std,vote_pos_1,rank_mean; model:single_threshold→gradient_boosting; decision:threshold_mode=tune,calibrate=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.08,
+          "max_depth": 4,
+          "min_samples_leaf": 40,
+          "l2_regularization": 0.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9278172271858789,
+      "f1_pathogenic": 0.9367512559577483,
+      "f1_benign": 0.9188831984140096,
+      "accuracy": 0.9289229878401853,
+      "auroc": 0.978208930581946,
+      "auprc": 0.9809277223729519,
+      "precision_pathogenic": 0.9392921725652287,
+      "recall_pathogenic": 0.934224049331963,
+      "pred_pos_rate": 0.5603647944412276,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.053865780424536554,
+      "tp": 3636,
+      "tn": 2781,
+      "fp": 235,
+      "fn": 256,
+      "n_errors": 491,
+      "error_rate": 0.07107701215981471,
+      "ok": true,
+      "error": null,
+      "threshold": 0.55,
+      "fit_seconds": 7.752,
+      "elapsed_s": 7.792,
+      "model_type": "gradient_boosting",
+      "n_evidence": 5,
+      "n_derived": 4,
+      "config_chars": 470,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g3-c1",
+    "gen": 3,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.92782,
+    "macro_f1": 0.92782,
+    "accuracy": 0.92892,
+    "auroc": 0.97821,
+    "n_evidence": 5,
+    "model_type": "gradient_boosting",
+    "hypothesis": "假设对证据分数进行排名变换（rank_transform）可以消除不同工具间量纲和分布差异的影响，增强模型对保守性信号（phyloP/GPN-MSA）和深度模型信号（GENERator/Evo2）的线性融合能力。",
+    "diagnosis": "当前 harness 未启用分位数截尾（clip）处理极端的证据分数，导致高噪工具（如 GPN-MSA 和 GENERator 系列）的离群值干扰模型学习，使得假阳性（FP）中这些工具的分数依然偏高，模型对极端分数的鲁棒性不足。",
+    "diff": "preprocess:standardize=False,rank_transform=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.08,
+          "max_depth": 4,
+          "min_samples_leaf": 40,
+          "l2_regularization": 0.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9278172271858789,
+      "f1_pathogenic": 0.9367512559577483,
+      "f1_benign": 0.9188831984140096,
+      "accuracy": 0.9289229878401853,
+      "auroc": 0.978208930581946,
+      "auprc": 0.9809277223729519,
+      "precision_pathogenic": 0.9392921725652287,
+      "recall_pathogenic": 0.934224049331963,
+      "pred_pos_rate": 0.5603647944412276,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.053865780424536554,
+      "tp": 3636,
+      "tn": 2781,
+      "fp": 235,
+      "fn": 256,
+      "n_errors": 491,
+      "error_rate": 0.07107701215981471,
+      "ok": true,
+      "error": null,
+      "threshold": 0.55,
+      "fit_seconds": 9.705,
+      "elapsed_s": 9.788,
+      "model_type": "gradient_boosting",
+      "n_evidence": 5,
+      "n_derived": 4,
+      "config_chars": 470,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g9-c0",
+    "gen": 9,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.92782,
+    "macro_f1": 0.92782,
+    "accuracy": 0.92892,
+    "auroc": 0.97821,
+    "n_evidence": 5,
+    "model_type": "gradient_boosting",
+    "hypothesis": "启用 rank_transform 以抑制 CADD、GENERator 等长尾分布的离群值影响，改善对 FN（致病变异中分数偏低）的召回率，同时保持对 FP 的控制；保持现有 5 个证据和 GBM 模型，仅预处理改变。",
+    "diagnosis": "当前 harness 使用 5 个证据和 GBM 模型在 dev_eval 上 macro-F1 为 0.9278，FN(256) 略多于 FP(235)，且 GPN-MSA、phyloP-241m、GENERator-v2-3B 在 FN 子集中均值显著低于全量（如 GPN-MSA -1.33, GENERator-v2-3B -1.01），表明这些工具对漏判致病变异的判别力不足；同时 HyenaDNA 数值接近零（均值 -2.76e-08, 标准差 2e-06）且未在当前 evidence 中，若引入会因尺度异常主导 z_std 等派生特征，需避免或特殊处理；当前未启用 rank_transform，而 CADD/GENERator 等分布有长尾，可能加剧离群点影响。",
+    "diff": "preprocess:rank_transform=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.08,
+          "max_depth": 4,
+          "min_samples_leaf": 40,
+          "l2_regularization": 0.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9278172271858789,
+      "f1_pathogenic": 0.9367512559577483,
+      "f1_benign": 0.9188831984140096,
+      "accuracy": 0.9289229878401853,
+      "auroc": 0.978208930581946,
+      "auprc": 0.9809277223729519,
+      "precision_pathogenic": 0.9392921725652287,
+      "recall_pathogenic": 0.934224049331963,
+      "pred_pos_rate": 0.5603647944412276,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.053865780424536554,
+      "tp": 3636,
+      "tn": 2781,
+      "fp": 235,
+      "fn": 256,
+      "n_errors": 491,
+      "error_rate": 0.07107701215981471,
+      "ok": true,
+      "error": null,
+      "threshold": 0.55,
+      "fit_seconds": 12.094,
+      "elapsed_s": 12.182,
+      "model_type": "gradient_boosting",
+      "n_evidence": 5,
+      "n_derived": 4,
+      "config_chars": 469,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g5-c0",
+    "gen": 5,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.92758,
+    "macro_f1": 0.92758,
+    "accuracy": 0.92863,
+    "auroc": 0.97791,
+    "n_evidence": 5,
+    "model_type": "gradient_boosting",
+    "hypothesis": "当前梯度提升树参数（max_depth=4, min_samples_leaf=40）过于保守，限制了模型捕捉细微致病特征的能力；尝试增强模型复杂度并调整正则化，以更好地拟合高维基因组特征空间。",
+    "diagnosis": "当前模型依赖单一梯度提升树，可能在高维特征空间中出现过拟合或非线性交互捕捉不足；同时部分证据工具（如HyenaDNA）信噪比极低，干扰决策边界，且缺乏对极端分数的鲁棒处理。",
+    "diff": "model:gradient_boosting→gradient_boosting; decision:threshold=0.52",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 400,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "min_samples_leaf": 20,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.52,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9275752995237099,
+      "f1_pathogenic": 0.9363295880149812,
+      "f1_benign": 0.9188210110324386,
+      "accuracy": 0.9286334684423856,
+      "auroc": 0.9779114421611631,
+      "auprc": 0.9812099275234634,
+      "precision_pathogenic": 0.9413139444300181,
+      "recall_pathogenic": 0.9313977389516958,
+      "pred_pos_rate": 0.557469600463231,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05393736612286187,
+      "tp": 3625,
+      "tn": 2790,
+      "fp": 226,
+      "fn": 267,
+      "n_errors": 493,
+      "error_rate": 0.07136653155761435,
+      "ok": true,
+      "error": null,
+      "threshold": 0.52,
+      "fit_seconds": 36.354,
+      "elapsed_s": 36.458,
+      "model_type": "gradient_boosting",
+      "n_evidence": 5,
+      "n_derived": 4,
+      "config_chars": 471,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g9-c1",
+    "gen": 9,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.92736,
+    "macro_f1": 0.92736,
+    "accuracy": 0.92834,
+    "auroc": 0.97831,
+    "n_evidence": 7,
+    "model_type": "gradient_boosting",
+    "hypothesis": "当前 evidence 缺少 phyloP-100v（在 FN 中均值 2.05 比 all 低 2.00，FP 中均值 4.98 比 all 高 0.93，判别力最强）和 Evo2-7B-Base，加入它们能提升对漏判致病和误报良性的区分能力；同时移除低信噪比的 HyenaDNA（若之前有引入），改用 7 个证据并调整 GBM 的 l2_regularization 防止过拟合新特征。",
+    "diagnosis": "当前 harness 使用 5 个证据和 GBM 模型在 dev_eval 上 macro-F1 为 0.9278，FN(256) 略多于 FP(235)，且 GPN-MSA、phyloP-241m、GENERator-v2-3B 在 FN 子集中均值显著低于全量（如 GPN-MSA -1.33, GENERator-v2-3B -1.01），表明这些工具对漏判致病变异的判别力不足；同时 HyenaDNA 数值接近零（均值 -2.76e-08, 标准差 2e-06）且未在当前 evidence 中，若引入会因尺度异常主导 z_std 等派生特征，需避免或特殊处理；当前未启用 rank_transform，而 CADD/GENERator 等分布有长尾，可能加剧离群点影响。",
+    "diff": "evidence+phyloP-100v,Evo2-7B-Base; model:gradient_boosting→gradient_boosting",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "phyloP-100v",
+        "GENERator-v2-3B",
+        "Evo2-7B",
+        "Evo2-7B-Base"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 5,
+          "min_samples_leaf": 30,
+          "l2_regularization": 0.05
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9273624551798589,
+      "f1_pathogenic": 0.9358059914407989,
+      "f1_benign": 0.918918918918919,
+      "accuracy": 0.928343949044586,
+      "auroc": 0.9783089878987299,
+      "auprc": 0.9810104126790665,
+      "precision_pathogenic": 0.9447499345378372,
+      "recall_pathogenic": 0.9270298047276464,
+      "pred_pos_rate": 0.5528372900984366,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.053188930915204276,
+      "tp": 3608,
+      "tn": 2805,
+      "fp": 211,
+      "fn": 284,
+      "n_errors": 495,
+      "error_rate": 0.07165605095541401,
+      "ok": true,
+      "error": null,
+      "threshold": 0.55,
+      "fit_seconds": 29.317,
+      "elapsed_s": 29.589,
+      "model_type": "gradient_boosting",
+      "n_evidence": 7,
+      "n_derived": 4,
+      "config_chars": 502,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g2-c1",
+    "gen": 2,
+    "parent": "g0-seed",
+    "origin": "llm",
+    "score": 0.92674,
+    "macro_f1": 0.92674,
+    "accuracy": 0.92805,
+    "auroc": 0.97889,
+    "n_evidence": 7,
+    "model_type": "gradient_boosting",
+    "hypothesis": "使用梯度提升树（GBDT）捕获非线性交互效应。鉴于基础模型（GENERator, Evo2）与传统注释（CADD, phyloP）可能存在非线性互补关系，且 CADD 在 FP 中异常高，树模型可以通过分裂深度限制和正则化避免过拟合噪声高的特征，同时通过调整阈值平衡 FN/FP。",
+    "diagnosis": "当前 harness 仅依赖 CADD 单一证据且未进行标准化或复杂的模型融合，导致对复杂变异效应信息的利用不足；由于 CADD 在假阳性（FP）样本中得分显著偏高，说明单阈值策略容易产生过度报警，且未利用其他工具（如 phyloP, GPN-MSA 或基础模型）的互补信息来降低误报。",
+    "diff": "evidence+phyloP-100v,phyloP-241m,GPN-MSA,NT-v2,Evo2-7B,GENERator-v2-3B; preprocess:rank_transform=True; model:single_threshold→gradient_boosting; decision:threshold=0.45",
+    "config": {
+      "evidence": [
+        "CADD",
+        "phyloP-100v",
+        "phyloP-241m",
+        "GPN-MSA",
+        "NT-v2",
+        "Evo2-7B",
+        "GENERator-v2-3B"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "min_samples_leaf": 50,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.45,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9267351078884454,
+      "f1_pathogenic": 0.9365666879387364,
+      "f1_benign": 0.9169035278381542,
+      "accuracy": 0.9280544296467863,
+      "auroc": 0.9788869264573183,
+      "auprc": 0.9833614773342949,
+      "precision_pathogenic": 0.9305097641389805,
+      "recall_pathogenic": 0.9427029804727647,
+      "pred_pos_rate": 0.570787492762015,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05335060774584988,
+      "tp": 3669,
+      "tn": 2742,
+      "fp": 274,
+      "fn": 223,
+      "n_errors": 497,
+      "error_rate": 0.07194557035321367,
+      "ok": true,
+      "error": null,
+      "threshold": 0.45,
+      "fit_seconds": 3.151,
+      "elapsed_s": 3.242,
+      "model_type": "gradient_boosting",
+      "n_evidence": 7,
+      "n_derived": 0,
+      "config_chars": 453,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g6-c0",
+    "gen": 6,
+    "parent": "g5-c0",
+    "origin": "llm",
+    "score": 0.92674,
+    "macro_f1": 0.92674,
+    "accuracy": 0.92776,
+    "auroc": 0.97751,
+    "n_evidence": 7,
+    "model_type": "gradient_boosting",
+    "hypothesis": "通过剔除冗余/低信噪比证据（HyenaDNA, NT, NT-v2, phastCons）并引入高区分度的保守性工具（phyloP-100v），配合rank变换处理长尾分布，减少噪声对梯度提升模型的干扰，提升召回率。",
+    "diagnosis": "当前模型仅使用5个证据，且FN和FP在保守性工具（phyloP）和基础模型（Evo2, GENERator）上分布差异显著，但高噪声或冗余工具（HyenaDNA, NT-v2）未被充分过滤或降权。主要缺陷在于特征选择未最大化区分度，且模型复杂度（depth=6）可能导致对噪声敏感。",
+    "diff": "evidence+phyloP-100v,GENERator-3B; preprocess:standardize=False,rank_transform=True; model:gradient_boosting→gradient_boosting",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "phyloP-241m",
+        "Evo2-7B",
+        "GENERator-v2-3B",
+        "GENERator-3B"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 5,
+          "min_samples_leaf": 30,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.52,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9267350954372655,
+      "f1_pathogenic": 0.9354212501617705,
+      "f1_benign": 0.9180489407127607,
+      "accuracy": 0.9277649102489867,
+      "auroc": 0.9775124481695432,
+      "auprc": 0.9802931066618932,
+      "precision_pathogenic": 0.9423728813559322,
+      "recall_pathogenic": 0.9285714285714286,
+      "pred_pos_rate": 0.5551534452808338,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05427860645451739,
+      "tp": 3614,
+      "tn": 2795,
+      "fp": 221,
+      "fn": 278,
+      "n_errors": 499,
+      "error_rate": 0.07223508975101332,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 27.927,
+      "elapsed_s": 28.046,
+      "model_type": "gradient_boosting",
+      "n_evidence": 7,
+      "n_derived": 4,
+      "config_chars": 502,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g4-c1",
+    "gen": 4,
+    "parent": "g2-c1",
+    "origin": "llm",
+    "score": 0.92654,
+    "macro_f1": 0.92654,
+    "accuracy": 0.92791,
+    "auroc": 0.97908,
+    "n_evidence": 8,
+    "model_type": "gradient_boosting",
+    "hypothesis": "启用阈值调优模式（tune）并利用dev_fit集自动寻找最优macro-F1阈值，可以精确平衡FP和FN，提升整体表现。",
+    "diagnosis": "当前harness主要缺陷在于缺乏跨工具一致性特征且模型未对概率输出进行校准，导致在边界样本上判断不够鲁稳，尤其是FP略多于FN，说明模型可能存在过度自信或阈值偏差。",
+    "diff": "evidence+GENERator-3B; decision:threshold_mode=tune",
+    "config": {
+      "evidence": [
+        "CADD",
+        "phyloP-100v",
+        "phyloP-241m",
+        "GPN-MSA",
+        "NT-v2",
+        "Evo2-7B",
+        "GENERator-v2-3B",
+        "GENERator-3B"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "min_samples_leaf": 50,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.45,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9265437479047938,
+      "f1_pathogenic": 0.9365605095541402,
+      "f1_benign": 0.9165269862554475,
+      "accuracy": 0.9279096699478865,
+      "auroc": 0.9790765625468553,
+      "auprc": 0.9833010170868681,
+      "precision_pathogenic": 0.9287518948964123,
+      "recall_pathogenic": 0.9445015416238438,
+      "pred_pos_rate": 0.5729588882455124,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05322445476033178,
+      "tp": 3676,
+      "tn": 2734,
+      "fp": 282,
+      "fn": 216,
+      "n_errors": 498,
+      "error_rate": 0.07209033005211349,
+      "ok": true,
+      "error": null,
+      "threshold": 0.43,
+      "fit_seconds": 4.696,
+      "elapsed_s": 4.791,
+      "model_type": "gradient_boosting",
+      "n_evidence": 8,
+      "n_derived": 0,
+      "config_chars": 468,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g3-c0",
+    "gen": 3,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.92634,
+    "macro_f1": 0.92634,
+    "accuracy": 0.92733,
+    "auroc": 0.97812,
+    "n_evidence": 5,
+    "model_type": "gradient_boosting",
+    "hypothesis": "假设启用分位数截尾可以削弱离群点对模型的干扰，从而降低由 GPN-MSA 和 GENERator 系列工具过度打分导致的假阳性。",
+    "diagnosis": "当前 harness 未启用分位数截尾（clip）处理极端的证据分数，导致高噪工具（如 GPN-MSA 和 GENERator 系列）的离群值干扰模型学习，使得假阳性（FP）中这些工具的分数依然偏高，模型对极端分数的鲁棒性不足。",
+    "diff": "preprocess:clip=[0.05, 0.95]",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": [
+          0.05,
+          0.95
+        ]
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "vote_pos_1",
+        "rank_mean"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.08,
+          "max_depth": 4,
+          "min_samples_leaf": 40,
+          "l2_regularization": 0.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.926337769020542,
+      "f1_pathogenic": 0.9348897535667964,
+      "f1_benign": 0.9177857844742876,
+      "accuracy": 0.9273306311522872,
+      "auroc": 0.9781161145354274,
+      "auprc": 0.9809495489728687,
+      "precision_pathogenic": 0.9439497118910424,
+      "recall_pathogenic": 0.9260020554984584,
+      "pred_pos_rate": 0.5526925303995368,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05387480920723468,
+      "tp": 3604,
+      "tn": 2802,
+      "fp": 214,
+      "fn": 288,
+      "n_errors": 502,
+      "error_rate": 0.0726693688477128,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5057,
+      "fit_seconds": 16.093,
+      "elapsed_s": 16.16,
+      "model_type": "gradient_boosting",
+      "n_evidence": 5,
+      "n_derived": 4,
+      "config_chars": 478,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g7-c1",
+    "gen": 7,
+    "parent": "g3-c1",
+    "origin": "llm",
+    "score": 0.92626,
+    "macro_f1": 0.92626,
+    "accuracy": 0.92733,
+    "auroc": 0.97859,
+    "n_evidence": 5,
+    "model_type": "gradient_boosting",
+    "hypothesis": "假设主要瓶颈在于保守性工具（phyloP, GPN-MSA）在 FP 子集中的高分导致的假阳性。通过开启标准化（standardize）以统一不同量纲工具（CADD 与 Evo2/GENE 系列）的尺度，并微调决策阈值向良性侧偏移（降低阈值），以牺牲少量召回率换取更高的特异度，从而平衡 macro-F1。",
+    "diagnosis": "当前模型（GB 200轮）已接近性能平台（F1≈0.928），但失败样本显示保守性工具（phyloP, GPN-MSA）在假阳性（FP）中得分显著偏高（过报），而在假阴性（FN）中偏低。这表明模型主要受限于保守性工具的噪声，且当前证据集缺失了部分高泛化能力的最新基因组语言模型（如 GENERator-v2-3B, Evo2-7B-Base），导致特征覆盖不全。",
+    "diff": "preprocess:standardize=True; derived:z_mean,z_std,z_top3,vote_pos_1; model:gradient_boosting→gradient_boosting; decision:threshold=0.45",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-241m",
+        "GENERator-v2-3B",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_mean",
+        "z_std",
+        "z_top3",
+        "vote_pos_1"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 400,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 50,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.45,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9262557621590668,
+      "f1_pathogenic": 0.9351588736760527,
+      "f1_benign": 0.917352650642081,
+      "accuracy": 0.9273306311522872,
+      "auroc": 0.9785911418648333,
+      "auprc": 0.9811929182636296,
+      "precision_pathogenic": 0.9402597402597402,
+      "recall_pathogenic": 0.9301130524152107,
+      "pred_pos_rate": 0.5573248407643312,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05388829506139797,
+      "tp": 3620,
+      "tn": 2786,
+      "fp": 230,
+      "fn": 272,
+      "n_errors": 502,
+      "error_rate": 0.0726693688477128,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 18.659,
+      "elapsed_s": 18.884,
+      "model_type": "gradient_boosting",
+      "n_evidence": 5,
+      "n_derived": 4,
+      "config_chars": 467,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g4-c0",
+    "gen": 4,
+    "parent": "g2-c1",
+    "origin": "llm",
+    "score": 0.92565,
+    "macro_f1": 0.92565,
+    "accuracy": 0.92704,
+    "auroc": 0.97899,
+    "n_evidence": 7,
+    "model_type": "gradient_boosting",
+    "hypothesis": "引入跨工具一致性派生特征（如z_std, vote_pos_1）能帮助模型识别证据冲突的样本，从而降低FP和FN。",
+    "diagnosis": "当前harness主要缺陷在于缺乏跨工具一致性特征且模型未对概率输出进行校准，导致在边界样本上判断不够鲁稳，尤其是FP略多于FN，说明模型可能存在过度自信或阈值偏差。",
+    "diff": "derived:z_max,z_mean,z_std,vote_pos_1; decision:calibrate=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "phyloP-100v",
+        "phyloP-241m",
+        "GPN-MSA",
+        "NT-v2",
+        "Evo2-7B",
+        "GENERator-v2-3B"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "z_std",
+        "vote_pos_1"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "min_samples_leaf": 50,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.45,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9256527447927504,
+      "f1_pathogenic": 0.9358125318390219,
+      "f1_benign": 0.9154929577464789,
+      "accuracy": 0.9270411117544876,
+      "auroc": 0.9789885598152778,
+      "auprc": 0.9818912587669806,
+      "precision_pathogenic": 0.9277777777777778,
+      "recall_pathogenic": 0.9439876670092497,
+      "pred_pos_rate": 0.5732484076433121,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05339531287171624,
+      "tp": 3674,
+      "tn": 2730,
+      "fp": 286,
+      "fn": 218,
+      "n_errors": 504,
+      "error_rate": 0.07295888824551244,
+      "ok": true,
+      "error": null,
+      "threshold": 0.45,
+      "fit_seconds": 11.822,
+      "elapsed_s": 11.945,
+      "model_type": "gradient_boosting",
+      "n_evidence": 7,
+      "n_derived": 4,
+      "config_chars": 492,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g2-c0",
+    "gen": 2,
+    "parent": "g0-seed",
+    "origin": "llm",
+    "score": 0.9183,
+    "macro_f1": 0.9183,
+    "accuracy": 0.91951,
+    "auroc": 0.97619,
+    "n_evidence": 5,
+    "model_type": "logistic",
+    "hypothesis": "引入多证据融合与逻辑回归模型。利用 15 个工具的互补信息（特别是高 FP 敏感度的 phyloP 和低 FP 的 GENERator 系列），通过 L2 逻辑回归学习最优线性权重，替代单阈值，旨在通过多源证据的一致性降低假阳性并提升召回率。",
+    "diagnosis": "当前 harness 仅依赖 CADD 单一证据且未进行标准化或复杂的模型融合，导致对复杂变异效应信息的利用不足；由于 CADD 在假阳性（FP）样本中得分显著偏高，说明单阈值策略容易产生过度报警，且未利用其他工具（如 phyloP, GPN-MSA 或基础模型）的互补信息来降低误报。",
+    "diff": "evidence+phyloP-100v,GPN-MSA,Evo2-7B,GENERator-3B; preprocess:standardize=True; model:single_threshold→logistic; decision:threshold_mode=tune",
+    "config": {
+      "evidence": [
+        "CADD",
+        "phyloP-100v",
+        "GPN-MSA",
+        "Evo2-7B",
+        "GENERator-3B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "logistic",
+        "params": {
+          "C": 1.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9182998202567456,
+      "f1_pathogenic": 0.928258064516129,
+      "f1_benign": 0.9083415759973623,
+      "accuracy": 0.9195136074116966,
+      "auroc": 0.9761949629383267,
+      "auprc": 0.9811302661191866,
+      "precision_pathogenic": 0.932348367029549,
+      "recall_pathogenic": 0.9242034943473793,
+      "pred_pos_rate": 0.5584829183555298,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.058383515367336415,
+      "tp": 3597,
+      "tn": 2755,
+      "fp": 261,
+      "fn": 295,
+      "n_errors": 556,
+      "error_rate": 0.08048639258830341,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5958,
+      "fit_seconds": 0.731,
+      "elapsed_s": 0.763,
+      "model_type": "logistic",
+      "n_evidence": 5,
+      "n_derived": 0,
+      "config_chars": 319,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": false
+    }
+  }
+]

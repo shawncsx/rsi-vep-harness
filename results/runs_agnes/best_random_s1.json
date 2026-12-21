@@ -1,0 +1,34 @@
+{
+  "evidence": [
+    "CADD",
+    "phyloP-241m",
+    "Evo2-1B-Base",
+    "GENERator-v2-1B"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [
+    "z_top3"
+  ],
+  "model": {
+    "type": "ensemble",
+    "params": {
+      "member_a": "logistic",
+      "member_b": "gradient_boosting",
+      "weight_a": 0.5,
+      "C": 1.0,
+      "max_iter": 200,
+      "learning_rate": 0.08,
+      "max_depth": 4
+    }
+  },
+  "decision": {
+    "threshold": 0.537,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

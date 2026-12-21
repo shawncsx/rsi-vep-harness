@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 GPN-MSA"
+  ],
+  "diagnosis": "模型在低置信度区域存在过拟合与阈值偏移，导致假阳性略高于假阴性；同时部分高方差的保守性/语言模型证据（如 phyloP、GPN-MSA）贡献了噪声，削弱了判别边界。",
+  "raw_responses": [
+    "{\"diagnosis\":\"模型在低置信度区域存在过拟合与阈值偏移，导致假阳性略高于假阴性；同时部分高方差的保守性/语言模型证据（如 phyloP、GPN-MSA）贡献了噪声，削弱了判别边界。\",\"candidates\":[{\"hypothesis\":\"通过移除高方差且与 CADD 高度相关的保守性证据（phyloP、GPN-MSA），并启用等概率校准来平滑预测分布，从而降低假阳性率。\",\"ops\":[{\"op\":\"remove_evidence\",\"value\":\"phyloP-100v\"},{\"op\":\"remove_evidence\",\"value\":\"phyloP-241m\"},{\"op\":\"remove_evidence\",\"value\":\"GPN-MSA\"},{\"op\":\"set_decision\",\"key\":\"calibrate\",\"value\":true}]},{\"hypothesis\":\"通过增加模型复杂度并引入更多派生一致性特征，使决策树能够捕捉非线性交互，从而召回更多假阴性致病变异。\",\"ops\":[{\"op\":\"set_derived\",\"value\":[\"z_mean\",\"z_std\",\"rank_mean\",\"z_max\",\"z_top3\"]},{\"op\":\"set_model\",\"value\":{\"type\":\"gradient_boosting\",\"params\":{\"max_iter\":800,\"learning_rate\":0.05,\"max_depth\":6,\"min_samples_leaf\":50,\"l2_regularization\":0.5}}},{\"op\":\"set_decision\",\"key\":\"class_weight\",\"value\":\"balanced\"},{\"op\":\"set_decision\",\"key\":\"threshold_mode\",\"value\":\"tune\"}]}]}"
+  ],
+  "prompt_chars": 6035
+}

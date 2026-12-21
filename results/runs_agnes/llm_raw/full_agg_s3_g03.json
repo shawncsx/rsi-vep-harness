@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在致病变异上的召回率（0.9301）略低于良性变异的特异性导致的误报问题（F1=0.9190），且 FN 样本中 phyloP 和 GENERator 系列分数显著偏低，说明高保守性/高影响分数的证据权重不足；同时 HyenaDNA 信号极弱（方差~1e-12），可能引入噪声或稀释有效特征，需清理低效证据并强化高判别力工具的贡献。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在致病变异上的召回率（0.9301）略低于良性变异的特异性导致的误报问题（F1=0.9190），且 FN 样本中 phyloP 和 GENERator 系列分数显著偏低，说明高保守性/高影响分数的证据权重不足；同时 HyenaDNA 信号极弱（方差~1e-12），可能引入噪声或稀释有效特征，需清理低效证据并强化高判别力工具的贡献。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"HyenaDNA 几乎无方差（std ~ 1e-6），对模型贡献接近噪声；移除该低效证据可提升特征空间信噪比，使 GB 模型更聚焦于有判别力的工具（如 CADD, GENERator, phyloP），预期改善 F1(benign) 并稳定整体性能。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40, \"l2_regularization\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"FN 分析显示 GENERator-v2-3B 和 phyloP-241m 在漏判致病集中分数偏低，暗示线性 GB 对这些高权重保守性/影响信号的交互捕捉不足；切换至加权线性模型（weighted_sum）并显式提升这些高判别力工具的权重，可同时增强致病召回并减少良性误报，且逻辑更透明易调优。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"phyloP-241m\": 1.2, \"GENERator-v2-3B\": 1.2, \"GPN-MSA\": 1.0, \"HyenaDNA\": 0.0, \"NT\": 0.8, \"NT-v2\": 0.8, \"Evo2-7B\": 1.0, \"GENERator-3B\": 1.1, \"GENERator-v2-1B\": 1.0, \"Evo2-1B-Base\": 0.9, \"Evo2-7B-Base\": 1.0, \"phyloP-100v\": 1.1, \"phastCons-100v\": 0.8, \"GENERator-1B\": 1.0}, \"intercept\": -2.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6169
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅使用 CADD 且为标准阈值逻辑回归，导致无法捕捉多工具证据的一致性（一致性差或工具间冲突导致误判），且缺乏非线性特征融合能力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅使用 CADD 且为标准阈值逻辑回归，导致无法捕捉多工具证据的一致性（一致性差或工具间冲突导致误判），且缺乏非线性特征融合能力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过融合多个证据工具并启用非线性模型（树模型）以捕捉复杂的相互作用，同时利用 rank_transform 消除不同工具间量纲差异对模型的影响\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"phyloP-100v\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_std\",\n            \"vote_pos_2\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"tree\",\n            \"params\": {\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 20\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"通过引入保守性指标（phyloP）与高容量基础模型（Evo2/GNERator）进行逻辑回归融合，利用正则化防止过拟合，并针对当前偏向 pathogenic 的阈值策略（F1_benign < F1_pathogenic）调整阈值\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"GPN-MSA\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"rank_mean\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.45\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6067
+}

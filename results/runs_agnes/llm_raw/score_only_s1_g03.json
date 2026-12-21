@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型（L2 逻辑回归，C=0.5）可能因过强正则化及线性假设未能充分捕捉非线性模式，导致 F1(benign) 相对 F1(pathogenic) 偏低；同时当前仅使用 5 个证据工具，缺失了多个具有较强信号的高维工具（如 NT 系列、Evo2 基础版等）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型（L2 逻辑回归，C=0.5）可能因过强正则化及线性假设未能充分捕捉非线性模式，导致 F1(benign) 相对 F1(pathogenic) 偏低；同时当前仅使用 5 个证据工具，缺失了多个具有较强信号的高维工具（如 NT 系列、Evo2 基础版等）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"假设当前证据集不完整且线性模型表达力不足，增加工具数量并切换为随机森林（Random Forest）模型，利用非线性交互提升整体分类性能。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"NT\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-1B-Base\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设当前逻辑回归的正则化系数（C=0.5）过大导致欠拟合，且未充分利用跨工具一致性特征，通过放宽正则化并引入更多派生特征（如 z_max, z_min）来优化特征空间。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GPN-MSA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phyloP-241m\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"z_max\",\n            \"z_min\",\n            \"rank_mean\",\n            \"vote_pos_1\",\n            \"vote_neg_1\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 10.0\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4789
+}

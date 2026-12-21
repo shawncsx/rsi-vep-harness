@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前harness主要受限于特征冗余与缺乏非线性交互，尽管AUROC高达0.977，但F1(benign)较低（0.9167）且FP数（253）略多于FN（249），表明在保守性分数（phyloP, GPN-MSA）上存在过度报警，且未充分利用基础模型间的互补性（如Evo2与GENERator在FN上的低分表现）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness主要受限于特征冗余与缺乏非线性交互，尽管AUROC高达0.977，但F1(benign)较低（0.9167）且FP数（253）略多于FN（249），表明在保守性分数（phyloP, GPN-MSA）上存在过度报警，且未充分利用基础模型间的互补性（如Evo2与GENERator在FN上的低分表现）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多基因组基础模型证据并增加派生特征以捕捉工具间的一致性（一致性特征有助于区分真正的致病突变与假阳性保守性噪声），同时保持梯度提升模型以利用非线性关系。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-1B-Base\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-v2-1B\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"z_max\",\n            \"rank_mean\",\n            \"vote_pos_1\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设当前FP主要源于保守性分数（phyloP, GPN-MSA）的线性过度权重，改用逻辑回归（L2正则化）替代梯度提升，并通过分位截尾（clip）限制极端保守性分数的影响，同时微调阈值以平衡F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.05,\n            0.95\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.52\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6036
+}

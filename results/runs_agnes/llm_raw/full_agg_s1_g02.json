@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 主要缺陷在于证据筛选过于狭窄，未充分利用高信息量的进化保守性指标（如 phyloP-241m 和 GPN-MSA），且缺乏跨工具一致性特征（derived features），导致模型对噪声工具的泛化能力不足，难以区分低分致病变异和高分配性变异。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 主要缺陷在于证据筛选过于狭窄，未充分利用高信息量的进化保守性指标（如 phyloP-241m 和 GPN-MSA），且缺乏跨工具一致性特征（derived features），导致模型对噪声工具的泛化能力不足，难以区分低分致病变异和高分配性变异。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高判别力的进化保守性证据（phyloP-241m, GPN-MSA）和跨工具一致性派生特征，能增强模型对变异致病性的区分度，降低假阳性率。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-241m\"},\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_top3\", \"z_std\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"切换至随机森林模型以更好地处理非线性交互，并启用概率校准（calibration）以稳定阈值判断，从而提升整体 macro-F1 并解决阈值敏感性。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5975
+}

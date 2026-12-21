@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g6-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 ensemble 不支持参数 n_estimators；允许：['member_a', 'member_b', 'weight_a', 'C', 'max_iter', 'learning_rate', 'max_depth']"
+  ],
+  "diagnosis": "当前 harness 对保守性证据（phyloP/phastCons）和大型基因组 LM 证据（Evo2/GENERator）赋予过高权重，导致高保守性良性变异被误判为致病性（FP 集中区），同时部分致病性变异因保守性证据不足而被低估（FN 集中区）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 对保守性证据（phyloP/phastCons）和大型基因组 LM 证据（Evo2/GENERator）赋予过高权重，导致高保守性良性变异被误判为致病性（FP 集中区），同时部分致病性变异因保守性证据不足而被低估（FN 集中区）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"FP 主要由保守性证据（phyloP-100v, phyloP-241m, phastCons-100v）对良性变异的过度评分导致。移除这些保守性证据，依赖 CADD 和 GPN-MSA 等整合了蛋白/调控信息的打分器，可以显著减少良性变异的误报。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"NT\",\n            \"NT-v2\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.1,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.5\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"FN 中部分样本的 CADD 和 LM 分数较低，但可能因缺失了特定尺度的保守性信息（如 HyenaDNA 的极端小值或 phyloP 的细微差异）而被漏掉。当前 rank_transform 可能掩盖了分数尾部的区分度。保留全量证据，取消 rank_transform 并启用分位截尾（clip）以控制异常值，同时使用随机森林作为集成成员，利用其对非线性交互和异常值的鲁棒性来捕获边缘病例。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.01,\n            0.99\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.4,\n              \"C\": 2.0,\n              \"max_iter\": 500,\n              \"n_estimators\": 500,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6324
+}

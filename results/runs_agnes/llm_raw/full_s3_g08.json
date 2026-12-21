@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前随机森林模型在dev_eval上的FN和FP样本分布显示，对于某些边界样本（如CADD低但GENERator高的FN，或CADD中但Evo2/GENERator高的FP），模型可能过度依赖单一或少数高分工具的线性组合，缺乏对跨工具一致性的非线性捕捉。此外，HyenaDNA的分数方差极小（std ~2e-6），对特征贡献几乎为噪声，且标准正态化可能放大了其他工具的尺度差异，导致模型对异常值敏感。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前随机森林模型在dev_eval上的FN和FP样本分布显示，对于某些边界样本（如CADD低但GENERator高的FN，或CADD中但Evo2/GENERator高的FP），模型可能过度依赖单一或少数高分工具的线性组合，缺乏对跨工具一致性的非线性捕捉。此外，HyenaDNA的分数方差极小（std ~2e-6），对特征贡献几乎为噪声，且标准正态化可能放大了其他工具的尺度差异，导致模型对异常值敏感。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入排名变换（rank_transform）来压缩各工具分数中的长尾分布和离群值影响，使不同量纲的工具（如CADD与GENERator）在融合时具有更可比的非线性特征，同时移除方差极小的HyenaDNA以减少噪声干扰。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"随机森林在处理15个高维且相关性高的特征时可能产生过拟合或特征重要性失衡，尝试切换到梯度提升模型（Gradient Boosting），其正则化参数（l2）和叶节点最小样本数能更好地控制复杂度，同时保留跨工具一致性特征（z_std, vote系列）以强化一致性信号。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40, \"l2_regularization\": 0.0}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"z_min\", \"z_std\", \"vote_pos_1\", \"vote_neg_1\", \"z_top3\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6361
+}

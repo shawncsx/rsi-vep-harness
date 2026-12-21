@@ -1,0 +1,12 @@
+{
+  "gen": 8,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型未利用全部 15 个证据工具，且未使用 rank 变换以增强对噪声敏感工具的鲁棒性，导致部分信息未充分利用，限制了 F1 的提升空间。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型未利用全部 15 个证据工具，且未使用 rank 变换以增强对噪声敏感工具的鲁棒性，导致部分信息未充分利用，限制了 F1 的提升空间。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前 evidence 列表仅包含 6 个工具，遗漏了多个高性能的基因组语言模型（如 HyenaDNA, NT, Evo2 系列等），扩展证据集以提供更多维度的保守性与功能注释信息可能提升区分度。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT\",\n            \"NT-v2\",\n            \"HyenaDNA\",\n            \"Evo2-1B-Base\",\n            \"Evo2-7B-Base\",\n            \"Evo2-7B\",\n            \"GENERator-1B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-1B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树缺乏 L2 正则化，可能在复杂特征空间中过拟合噪声特征；引入 L2 正则化并启用校准可以提高概率估计的可靠性，从而优化阈值调优后的 macro-F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4996
+}

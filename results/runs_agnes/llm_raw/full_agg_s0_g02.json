@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅依赖 CADD 单一证据且未进行标准化或复杂的模型融合，导致对复杂变异效应信息的利用不足；由于 CADD 在假阳性（FP）样本中得分显著偏高，说明单阈值策略容易产生过度报警，且未利用其他工具（如 phyloP, GPN-MSA 或基础模型）的互补信息来降低误报。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅依赖 CADD 单一证据且未进行标准化或复杂的模型融合，导致对复杂变异效应信息的利用不足；由于 CADD 在假阳性（FP）样本中得分显著偏高，说明单阈值策略容易产生过度报警，且未利用其他工具（如 phyloP, GPN-MSA 或基础模型）的互补信息来降低误报。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多证据融合与逻辑回归模型。利用 15 个工具的互补信息（特别是高 FP 敏感度的 phyloP 和低 FP 的 GENERator 系列），通过 L2 逻辑回归学习最优线性权重，替代单阈值，旨在通过多源证据的一致性降低假阳性并提升召回率。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"GPN-MSA\", \"Evo2-7B\", \"GENERator-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升树（GBDT）捕获非线性交互效应。鉴于基础模型（GENERator, Evo2）与传统注释（CADD, phyloP）可能存在非线性互补关系，且 CADD 在 FP 中异常高，树模型可以通过分裂深度限制和正则化避免过拟合噪声高的特征，同时通过调整阈值平衡 FN/FP。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phyloP-241m\", \"GPN-MSA\", \"NT-v2\", \"Evo2-7B\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 4, \"min_samples_leaf\": 50, \"l2_regularization\": 0.1}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "HyenaDNA的数值范围极小（~0 vs 其他工具~5），即使经过rank_transform也仅提供极弱的线性信号，可能被模型误用或稀释有效权重；此外，FN（漏诊）在保守性证据（phyloP）和语言模型证据（GPN-MSA）上均值均显著低于总体，说明当前模型对高保守性致病变异的召回不足，而FP（误诊）在相同证据上均值较高，提示需要对高保守性区域进行更精细的非线性区分，当前单一GBM模型可能缺乏足够的特征交互能力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"HyenaDNA的数值范围极小（~0 vs 其他工具~5），即使经过rank_transform也仅提供极弱的线性信号，可能被模型误用或稀释有效权重；此外，FN（漏诊）在保守性证据（phyloP）和语言模型证据（GPN-MSA）上均值均显著低于总体，说明当前模型对高保守性致病变异的召回不足，而FP（误诊）在相同证据上均值较高，提示需要对高保守性区域进行更精细的非线性区分，当前单一GBM模型可能缺乏足够的特征交互能力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"HyenaDNA由于量纲异常（均值接近0，标准差极小）引入了噪声或偏差，移除它可以让模型更聚焦于其他有区分度的工具，从而改善FP。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"FN在保守性证据上的均值偏低表明当前GBM模型可能过拟合了语言模型的某些局部模式而忽略了全局保守性信号。通过改用随机森林（RF），其集成性质和对噪声的鲁棒性可能更好地利用保守性特征，从而召回更多致病变异，同时保持对FP的控制。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 200,\n              \"max_depth\": 10,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6148
+}

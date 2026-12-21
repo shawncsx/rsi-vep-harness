@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "主要缺陷在于特征工程忽略了 HyenaDNA 的有效性（统计噪声）以及不同模型家族的处理特性差异；当前模型为随机森林，未充分利用线性可分性或集成稳定性，且未针对 Benign 类 F1 较低的问题进行针对性的阈值或特征调整。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"主要缺陷在于特征工程忽略了 HyenaDNA 的有效性（统计噪声）以及不同模型家族的处理特性差异；当前模型为随机森林，未充分利用线性可分性或集成稳定性，且未针对 Benign 类 F1 较低的问题进行针对性的阈值或特征调整。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"HyenaDNA 的训练集标准差极小（2.00e-06），在标准化过程中其 z-score 会变得极度敏感且包含噪声，干扰了随机森林的分裂；同时，将模型切换为梯度提升（Gradient Boosting）通常在处理结构化表格数据时能比随机森林获得更高的精度，且通过保留对数特征或调整参数能更好地拟合非线性边界。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 30\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 Benign 类的 F1 (0.9190) 低于 Pathogenic 类，说明模型在判定 Benign 时存在较多误报 (FP) 或漏报，且随机森林对特征尺度不敏感但受高维共线性影响。引入 rank_transform 可以消除原始分数分布的长尾效应，使线性模型或逻辑回归能够更稳健地捕捉各证据的单调贡献，同时利用集成模型（Logistic + RF）来平衡线性可分性与非线性交互。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.4\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6376
+}

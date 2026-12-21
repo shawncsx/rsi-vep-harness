@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g4-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：set_decision.key 非法"
+  ],
+  "diagnosis": "模型对保守性证据过拟合且未引入所有可用证据（如缺失CADD、部分Evo变体），且未利用跨工具一致性特征来抑制假阳性，导致在保守性分数高但致病性低的区域产生错误。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"模型对保守性证据过拟合且未引入所有可用证据（如缺失CADD、部分Evo变体），且未利用跨工具一致性特征来抑制假阳性，导致在保守性分数高但致病性低的区域产生错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入全量证据并强化跨工具一致性特征，利用证据间的协同/互斥关系修正假阳性，同时通过随机森林替代梯度提升来增加线性假设，降低对单一特征组合的过拟合。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT\",\n            \"NT-v2\",\n            \"HyenaDNA\",\n            \"Evo2-1B-Base\",\n            \"Evo2-7B-Base\",\n            \"Evo2-7B\",\n            \"GENERator-1B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-1B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"z_std\",\n            \"z_top3\",\n            \"vote_pos_2\",\n            \"rank_mean\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 8,\n              \"min_samples_leaf\": 20\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用带L2正则的逻辑回归作为更平滑的线性融合器，配合保守的分位截尾以抑制离群点影响，并显式开启类别平衡权重以缓解致病性样本在局部区域的漏判（FN）问题。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-1B\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.05,\n            0.95\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6292
+}

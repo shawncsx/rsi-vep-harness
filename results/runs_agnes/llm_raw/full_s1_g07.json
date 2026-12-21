@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g4-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型（GB）虽已引入部分生成模型作为证据，但未充分利用高分辨率基因组模型（如 GENERator v2）与保守性工具的组合特征；决策阈值（0.51）导致假阳性略高于假阴性（FP=246, FN=259），且未启用概率校准，模型输出概率与真实风险存在偏差。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型（GB）虽已引入部分生成模型作为证据，但未充分利用高分辨率基因组模型（如 GENERator v2）与保守性工具的组合特征；决策阈值（0.51）导致假阳性略高于假阴性（FP=246, FN=259），且未启用概率校准，模型输出概率与真实风险存在偏差。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"生成式基因组模型（GENERator-v2 系列）比旧版本具有更强的捕捉致病性能力，补充缺失的 GENERator-v2-1B 可提升证据密度；同时启用 Isotonic 校准可修正概率偏移，使阈值调整更有效。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-v2-1B\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型在边界区域区分度不足，导致 FP 和 FN 数量接近。通过增强正则化（减小过拟合风险）并微调学习率，同时手动将阈值从 0.51 降低至 0.48，以优先提升 recall(pathogenic)，从而在类别平衡的数据集上优化 macro-F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 80,\n              \"l2_regularization\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.48\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6293
+}

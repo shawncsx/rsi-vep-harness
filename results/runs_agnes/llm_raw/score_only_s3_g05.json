@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前RF模型虽拟合良好（AUROC 0.9781），但预测阳性率略高于真实值且benign类F1较低，提示在难例区间存在过拟合或概率校准偏差，导致阈值附近的误判（272 FN vs 228 FP）分布不平衡。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前RF模型虽拟合良好（AUROC 0.9781），但预测阳性率略高于真实值且benign类F1较低，提示在难例区间存在过拟合或概率校准偏差，导致阈值附近的误判（272 FN vs 228 FP）分布不平衡。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"随机森林作为非参数集成易产生过度自信的预测分布，导致阈值微调失效。改用梯度提升（Gradient Boosting）作为弱学习器，其内置正则化与对单调特征（如z_max, CADD）的处理更稳健，有助于修正概率分布并优化F1阈值。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前的派生特征（如z_mean, z_std）与原始14个证据工具存在高度共线性，且部分弱工具（如HyenaDNA虽未在当前evidence列表中，但假设存在类似冗余）可能引入噪声。通过移除高度相关的同源模型（如保留一个规模的GENERator/Evo2，移除其他），并启用类别权重平衡，可提升benign类的召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"phyloP-100v\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"NT-v2\"\n          ]\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5097
+}

@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g1-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 random_forest 不支持参数 max_features；允许：['n_estimators', 'max_depth', 'min_samples_leaf']"
+  ],
+  "diagnosis": "当前 harness 的 F1(benign) (0.9194) 略低于 F1(pathogenic) (0.9374)，且预测阳性率 (0.562) 与真实阳性率 (0.563) 几乎一致，说明主要损失来自两类错误数接近（FN=248, FP=239）。梯度提升树在无 L2 正则化、max_depth=4、learning_rate=0.08 的配置下可能略微过拟合或欠拟合边界样本；同时 12 个证据工具的尺度差异大（如 CADD 均值 2.59/标准差 1.77 vs GENERator-v2-3B 均值 5.58/标准差 5.40），未做标准化可能削弱跨工具一致性特征的有效性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 的 F1(benign) (0.9194) 略低于 F1(pathogenic) (0.9374)，且预测阳性率 (0.562) 与真实阳性率 (0.563) 几乎一致，说明主要损失来自两类错误数接近（FN=248, FP=239）。梯度提升树在无 L2 正则化、max_depth=4、learning_rate=0.08 的配置下可能略微过拟合或欠拟合边界样本；同时 12 个证据工具的尺度差异大（如 CADD 均值 2.59/标准差 1.77 vs GENERator-v2-3B 均值 5.58/标准差 5.40），未做标准化可能削弱跨工具一致性特征的有效性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"启用 z-score 标准化可减小不同打分器量纲差异带来的噪声，使 derived 特征（z_std, z_mean 等）更稳定，从而改善 benign 类召回，提升 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树未施加正则化（l2=0.0），且 max_iter=200 可能让模型在边界样本上拟合过度，导致 FP 略高；切换为带 L2 正则的随机森林并调优阈值可平衡两类错误。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 10, \"max_features\": 0.7}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5081
+}

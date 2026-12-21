@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前harness对FP（假阳性）的控制不足，部分工具（如CADD、GPN-MSA、GENERator系列）在良性变异上分数过高，导致误报率高；同时模型复杂度（梯度提升树）可能对噪声特征过拟合，且缺少概率校准。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness对FP（假阳性）的控制不足，部分工具（如CADD、GPN-MSA、GENERator系列）在良性变异上分数过高，导致误报率高；同时模型复杂度（梯度提升树）可能对噪声特征过拟合，且缺少概率校准。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入概率校准（isotonic regression）并微调决策阈值，使模型输出概率更贴合真实致病概率，从而更精准地平衡FN与FP，提升macro-F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.55\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"移除表现最差、接近零值且噪声大的证据工具（HyenaDNA），并简化模型为逻辑回归以降低过拟合风险，同时增加对FP敏感的保守性特征权重，减少在良性变异上的误报。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6149
+}

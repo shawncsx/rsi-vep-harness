@@ -1,0 +1,27 @@
+{
+  "evidence": [
+    "CADD"
+  ],
+  "preprocess": {
+    "standardize": false,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [
+    "z_min"
+  ],
+  "model": {
+    "type": "single_threshold",
+    "params": {
+      "score": "CADD",
+      "direction": 1,
+      "value": 3.0
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "模型对高置信度良性变异（FP）中 GPN-MSA、CADD 和 phyloP 的过度报警抑制不足，同时当前 rank_transform 可能削弱了这些关键工具在高分段的区分度；集成模型（logistic+RF）在边界区域的概率校准不够锐利，导致 FP 略多于 FN，拉低了 benign 类的 F1。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"模型对高置信度良性变异（FP）中 GPN-MSA、CADD 和 phyloP 的过度报警抑制不足，同时当前 rank_transform 可能削弱了这些关键工具在高分段的区分度；集成模型（logistic+RF）在边界区域的概率校准不够锐利，导致 FP 略多于 FN，拉低了 benign 类的 F1。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入分位截尾（clip）以压缩 GPN-MSA、CADD、phyloP 等工具在极端高分段的噪声放大效应，并切换至更擅长捕捉非线性交互与边界锐化的梯度提升（gradient_boosting）模型，以同时降低 FP 并提升边界致病变异的召回，从而优化 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 4, \"min_samples_leaf\": 50, \"l2_regularization\": 0.01}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 derived 特征（z_mean, z_max, vote_pos_2）不足以区分高保守性良性变异（如 FP 中 GPN-MSA 高分但致病性低）。增加跨工具一致性/离散度特征（z_std, rank_mean），并使用带概率校准的随机森林（random_forest）来平滑极端预测值，从而降低高置信度 FP，提高 benign 类的 F1 和整体 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"z_std\", \"rank_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 500, \"max_depth\": 12, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6156
+}

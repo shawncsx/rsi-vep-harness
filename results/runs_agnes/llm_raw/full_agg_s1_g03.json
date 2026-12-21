@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g1-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前harness对假阳性（FP）的惩罚不足（FP=243 > FN=254的相对比例），且HyenaDNA特征尺度异常小（接近0）可能被秩变换过度放大或产生噪声，同时缺乏跨工具一致性特征来捕捉工具间的协同信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness对假阳性（FP）的惩罚不足（FP=243 > FN=254的相对比例），且HyenaDNA特征尺度异常小（接近0）可能被秩变换过度放大或产生噪声，同时缺乏跨工具一致性特征来捕捉工具间的协同信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"HyenaDNA 的特征值（~0）在 rank_transform 下可能因分布退化产生不稳定的排名，引入噪声。移除该工具并添加 derived 特征以提升特征稳定性。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_1\"]},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 GBM 可能欠拟合复杂交互，且阈值调优未充分利用。尝试 ensemble 模型结合 logistic 和 GBM 的优势，并使用调优阈值以平衡宏 F1。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"logistic\", \"member_b\": \"gradient_boosting\", \"weight_a\": 0.5, \"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5975
+}

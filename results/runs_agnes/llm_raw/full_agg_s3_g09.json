@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g5-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前使用 rank_transform 破坏了原始分数的相对强度信息（高置信度区分能力），且模型仅使用 z 相关派生特征，导致在 FN 样本上关键工具（如 phyloP）得分偏低时无法有效区分，而在 FP 样本上过度依赖高估的工具。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前使用 rank_transform 破坏了原始分数的相对强度信息（高置信度区分能力），且模型仅使用 z 相关派生特征，导致在 FN 样本上关键工具（如 phyloP）得分偏低时无法有效区分，而在 FP 样本上过度依赖高估的工具。\",\n  \"candidates\": [\n   {\n    \"hypothesis\": \"启用 standardize (z-score) 并移除 rank_transform，保留原始尺度中的长尾信息，同时加入 NT 和 NT-v2 证据。FN 样本中 NT 的均值差较大，FP 中 NT-v2 反而低于 all，可能通过区分度提升 F1。\",\n    \"ops\": [\n     {\n      \"op\": \"set_preprocess\",\n      \"key\": \"standardize\",\n      \"value\": true\n     },\n     {\n      \"op\": \"set_preprocess\",\n      \"key\": \"rank_transform\",\n      \"value\": false\n     },\n     {\n      \"op\": \"add_evidence\",\n      \"value\": \"NT\"\n     },\n     {\n      \"op\": \"add_evidence\",\n      \"value\": \"NT-v2\"\n     }\n    ]\n   },\n   {\n    \"hypothesis\": \"HyenaDNA 的变异极小（均值~0，标准差~1e-06），作为特征可能引入噪声或无效维度。移除 HyenaDNA 以简化特征空间，并尝试 ensemble 模型以提升泛化能力，利用不同学习器的互补性。\",\n    \"ops\": [\n     {\n      \"op\": \"remove_evidence\",\n      \"value\": \"HyenaDNA\"\n     },\n     {\n      \"op\": \"set_model\",\n      \"value\": {\n       \"type\": \"ensemble\",\n       \"params\": {\n        \"member_a\": \"logistic\",\n        \"member_b\": \"random_forest\",\n        \"weight_a\": 0.5,\n        \"C\": 1.0,\n        \"max_iter\": 200,\n        \"learning_rate\": 0.08,\n        \"max_depth\": 4\n       }\n      }\n     }\n    ]\n   }\n  ]\n }"
+  ],
+  "prompt_chars": 6083
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据 CADD 和硬阈值，丢弃了 14 个可用的基因组语言模型保守性信号；失败样本显示 CADD 在边缘区间（2.8-4.3）存在较多误判，而多个 Evo/GENERator 模型在这些案例中能提供额外的区分度，且 AUROC 有提升空间。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据 CADD 和硬阈值，丢弃了 14 个可用的基因组语言模型保守性信号；失败样本显示 CADD 在边缘区间（2.8-4.3）存在较多误判，而多个 Evo/GENERator 模型在这些案例中能提供额外的区分度，且 AUROC 有提升空间。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多个独立的基因组基础模型证据并启用标准化，通过线性模型融合可以捕获不同模型间的互补保守性信号，减少 CADD 单工具的边缘误判。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"GPN-MSA\",\n            \"Evo2-7B-Base\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升树模型对多证据和非线性交互进行建模，并启用阈值调优，以适应不同打分器量纲差异和非线性边界，从而提高在保守性与致病性复杂关联下的判别能力。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"GPN-MSA\",\n            \"NT-v2\",\n            \"Evo2-7B\",\n            \"GENERator-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6067
+}

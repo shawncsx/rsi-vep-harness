@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g3-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：模型 random_forest 不支持参数 max_features；允许：['n_estimators', 'max_depth', 'min_samples_leaf']"
+  ],
+  "diagnosis": "当前模型在 F 分数极高但真值为良性（FP）和 F 分数极低但真值为致病（FN）的样本上表现不佳，表明线性/浅层模型对跨工具一致性特征的利用不足，且阈值调优可能受类间不平衡影响导致召回率偏向一侧。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在 F 分数极高但真值为良性（FP）和 F 分数极低但真值为致病（FN）的样本上表现不佳，表明线性/浅层模型对跨工具一致性特征的利用不足，且阈值调优可能受类间不平衡影响导致召回率偏向一侧。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"增加对跨工具分歧度（z_std）和共识度（vote_pos/neg）的显式建模，并使用随机森林捕捉非线性交互，以更鲁棒地处理 FP 中工具不一致的情况。\",\n      \"ops\": [\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"vote_pos_1\",\n            \"vote_neg_1\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 20,\n              \"max_features\": \"sqrt\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树可能过拟合了噪声分数，通过移除低信噪比的 HyenaDNA 和保留更稳定的保守性分数，结合逻辑回归的强正则化，提升泛化能力并减少 FP。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6409
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型受限于梯度提升树的非概率输出特性及未启用的校准，导致在决策阈值附近的概率估计偏差较大；此外，证据中缺乏对保守性信号（如 phyloP/GPN）与语言模型信号（如 GENERator）的交互特征，且未启用标准化可能限制了高方差特征的有效性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型受限于梯度提升树的非概率输出特性及未启用的校准，导致在决策阈值附近的概率估计偏差较大；此外，证据中缺乏对保守性信号（如 phyloP/GPN）与语言模型信号（如 GENERator）的交互特征，且未启用标准化可能限制了高方差特征的有效性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过启用概率校准（Isotonic）并增加跨证据一致性特征（z_std, vote_neg_1），修正GBT模型在分类边界处的概率失真，从而优化macro-F1的阈值选择。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"vote_pos_2\",\n            \"vote_neg_1\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"引入标准化预处理以平衡不同量纲的打分器，并切换到对数线性模型（Logistic Regression），利用全局线性可加性捕捉保守性与预测打分之间的互补关系，避免GBT可能存在的局部过拟合。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6148
+}

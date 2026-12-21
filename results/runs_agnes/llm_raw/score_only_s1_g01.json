@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅依赖单一 CADD 阈值且模型能力弱，未利用 15 个工具的互补信息、跨工具一致性派生特征及概率校准，导致决策阈值固定且 recall 偏低。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅依赖单一 CADD 阈值且模型能力弱，未利用 15 个工具的互补信息、跨工具一致性派生特征及概率校准，导致决策阈值固定且 recall 偏低。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多工具证据、z-score 标准化、跨工具一致性派生特征（z_mean/z_std），并升级为正则化逻辑回归 + 在 dev_fit 上自动搜索最优 macro-F1 阈值，以提升特征表达与判别力\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"phyloP-100v\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"rank_mean\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升树自动捕捉非线性与工具间交互，结合 rank_transform 抑制分数量纲与离群值影响，并通过类权重平衡与概率校准降低预测阳性率偏差\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"Evo2-1B-Base\",\n            \"GENERator-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

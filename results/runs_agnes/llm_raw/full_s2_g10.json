@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g9-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型（gradient_boosting）在跨工具一致性特征（z_std, rank_mean）的交互上存在欠拟合，且HyenaDNA工具因量级极小（std~1e-6）在标准化后引入大量噪声或无效信号，导致FP在保守性中等（phyloP 1.8-3.2）但基础模型高分（GENERator/Evo2 > 5）的样本上过度预测致病。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型（gradient_boosting）在跨工具一致性特征（z_std, rank_mean）的交互上存在欠拟合，且HyenaDNA工具因量级极小（std~1e-6）在标准化后引入大量噪声或无效信号，导致FP在保守性中等（phyloP 1.8-3.2）但基础模型高分（GENERator/Evo2 > 5）的样本上过度预测致病。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低效且噪声大的HyenaDNA工具，并增加随机森林作为集成成员以捕获非线性交互，同时放宽正则化以更好地拟合复杂模式。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"random_forest\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.6,\n              \"weight_b\": 0.4\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"通过分位截尾（clip）抑制极端分数对z-score的扭曲效应，并降低模型复杂度（减少迭代数和深度）以防止对噪声过拟合，从而减少FP。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.02,\n            0.98\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.1\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6323
+}

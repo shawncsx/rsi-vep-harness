@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型对假阳性（FP）的控制不足，因为多个保守性工具（如 phyloP, GPN-MSA）在良性变异上得分偏高，而现有 rank_transform 可能未能有效抑制这些高方差工具的尾部效应；同时，梯度提升模型缺乏正则化，可能导致对特定工具组合的过拟合，未能充分区分那些在多个保守性指标上同时异常但实际为良性的变异。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型对假阳性（FP）的控制不足，因为多个保守性工具（如 phyloP, GPN-MSA）在良性变异上得分偏高，而现有 rank_transform 可能未能有效抑制这些高方差工具的尾部效应；同时，梯度提升模型缺乏正则化，可能导致对特定工具组合的过拟合，未能充分区分那些在多个保守性指标上同时异常但实际为良性的变异。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入 L2 正则化并调整阈值模式，以抑制对高方差保守性工具的过拟合，减少假阳性错误。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.55\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"启用概率校准（isotonic）以修正模型输出概率与真实后验概率之间的偏差，特别是针对高置信度但错误的预测区域，从而提升 macro-F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6022
+}

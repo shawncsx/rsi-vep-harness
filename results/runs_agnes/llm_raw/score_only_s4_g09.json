@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g7-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：模型 ensemble 不支持参数 weight_b；允许：['member_a', 'member_b', 'weight_a', 'C', 'max_iter', 'learning_rate', 'max_depth']"
+  ],
+  "diagnosis": "当前模型虽 AUROC 较高，但 macro-F1 在两类间不均衡（Benign F1 较低），且使用了大量高冗余的进化保守性指标。主要缺陷在于缺乏对长尾分布噪声的抑制（未使用 clip）以及集成中线性模型与树模型的权重未针对类别不平衡优化，导致 Benign 类的召回率偏低。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型虽 AUROC 较高，但 macro-F1 在两类间不均衡（Benign F1 较低），且使用了大量高冗余的进化保守性指标。主要缺陷在于缺乏对长尾分布噪声的抑制（未使用 clip）以及集成中线性模型与树模型的权重未针对类别不平衡优化，导致 Benign 类的召回率偏低。\",\n  \"candidates\": [\n   {\n    \"hypothesis\": \"通过引入分位截尾（clip）预处理去除极端的零样本打分噪声，并保留所有证据但增加对长尾的抑制，可以稳定 Benign 类的预测，提升 Benign 的 Recall 进而改善 macro-F1。\",\n    \"ops\": [\n     {\n      \"op\": \"set_preprocess\",\n      \"key\": \"clip\",\n      \"value\": [\n        0.01,\n        0.99\n      ]\n    },\n    {\n      \"op\": \"set_model\",\n      \"value\": {\n        \"type\": \"ensemble\",\n        \"params\": {\n          \"member_a\": \"logistic\",\n          \"member_b\": \"gradient_boosting\",\n          \"weight_a\": 0.7,\n          \"weight_b\": 0.3,\n          \"C\": 5.0,\n          \"max_iter\": 300,\n          \"learning_rate\": 0.05,\n          \"max_depth\": 3,\n          \"min_samples_leaf\": 50\n        }\n      }\n    }\n   ]\n  },\n  {\n    \"hypothesis\": \"当前的证据集存在大量同质化的基因组语言模型（Evo2, GENERator, GPN），增加了维数且可能引入共线性噪声。精简证据集至核心判别力较强的工具，并切换为单一的梯度提升模型（避免集成中的线性分量在非线性数据上的表现瓶颈），同时启用校准以优化概率分布，有助于更精准地定位 Benign 阈值。\",\n    \"ops\": [\n     {\n      \"op\": \"set_evidence\",\n      \"value\": [\n        \"CADD\",\n        \"phyloP-100v\",\n        \"phastCons-100v\",\n        \"GPN-MSA\",\n        \"Evo2-7B\",\n        \"GENERator-v2-3B\",\n        \"NT-v2\"\n      ]\n     },\n     {\n      \"op\": \"set_model\",\n      \"value\": {\n        \"type\": \"gradient_boosting\",\n        \"params\": {\n          \"max_iter\": 400,\n          \"learning_rate\": 0.03,\n          \"max_depth\": 4,\n          \"min_samples_leaf\": 30,\n          \"l2_regularization\": 1.0\n        }\n      }\n     },\n     {\n      \"op\": \"set_decision\",\n      \"key\": \"calibrate\",\n      \"value\": true\n     }\n    ]\n   }\n  ]\n}"
+  ],
+  "prompt_chars": 5015
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前使用逻辑回归模型，假设了证据的线性可分性，但基因组变异分数间存在复杂非线性交互与量纲差异；且未对离群值进行截尾（clip），导致少数极端分数可能扭曲模型边界，造成 F1(benign) 略低于 F1(pathogenic)。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前使用逻辑回归模型，假设了证据的线性可分性，但基因组变异分数间存在复杂非线性交互与量纲差异；且未对离群值进行截尾（clip），导致少数极端分数可能扭曲模型边界，造成 F1(benign) 略低于 F1(pathogenic)。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"线性模型无法捕获非线性效应，引入梯度提升树可建模工具间的交互与非线性模式；同时使用截尾处理防止离群值干扰。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.01,\n            0.99\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前证据集缺少 phastCons 概率性保守指标，加入其可补充保守性视角；使用随机森林集成对噪声鲁棒性更强，且能处理不同量纲的特征。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phastCons-100v\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 200,\n              \"max_depth\": 10,\n              \"min_samples_leaf\": 5\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4861
+}

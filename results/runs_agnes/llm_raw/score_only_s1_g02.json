@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 主要依赖 CADD 和通用保守性指标，对基因组语言模型（GLM）的丰富证据利用不足，且线性 logistic 模型对 GLM 分数分布的长尾和噪声敏感，导致在 F1 平衡上未达最优。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 主要依赖 CADD 和通用保守性指标，对基因组语言模型（GLM）的丰富证据利用不足，且线性 logistic 模型对 GLM 分数分布的长尾和噪声敏感，导致在 F1 平衡上未达最优。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多高性能 GLM（如 GENERator-v2-3B, Evo2-7B-Base）并使用 rank_transform 预处理，可以消除不同打分器间的尺度差异并增强鲁棒性，从而提升对致病变异的区分能力。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-v2-3B\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-7B-Base\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用 gradient_boosting 模型替代 logistic，利用其非线性交互特征捕捉能力（如 CADD 与保守性指标的交互），并调整阈值模式以更好地平衡宏F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.55\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4789
+}

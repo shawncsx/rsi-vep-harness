@@ -1,0 +1,14 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前系统仅依赖单一 CADD 证据且未使用标准化与跨工具一致性特征，导致模型表达力不足；失败样本显示 CADD 高分但其他基因组模型（如 GENERator/Evo2）低分的假阳性及 CADD 低分但多种保守性指标高的假阴性，说明需要融合多源证据并引入非线性交互来捕捉工具间的互补与冲突信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前系统仅依赖单一 CADD 证据且未使用标准化与跨工具一致性特征，导致模型表达力不足；失败样本显示 CADD 高分但其他基因组模型（如 GENERator/Evo2）低分的假阳性及 CADD 低分但多种保守性指标高的假阴性，说明需要融合多源证据并引入非线性交互来捕捉工具间的互补与冲突信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"假设：通过融合所有 15 个证据工具、引入跨工具一致性派生特征（z_mean, z_max, z_std）并升级为逻辑回归模型，能利用证据间的互补性减少假阳性（其他工具否决 CADD 高分）和假阴性（其他工具支持 CADD 低分）。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT\",\n            \"NT-v2\",\n            \"HyenaDNA\",\n            \"Evo2-1B-Base\",\n            \"Evo2-7B-Base\",\n            \"Evo2-7B\",\n            \"GENERator-1B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-1B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设：假设：基于统计量观察，HyenaDNA 的方差接近 0（0.00）且分布极端，可能引入噪声或无效特征；而 Evo2/GENERator 等大模型在失败样本中表现出比 CADD 更强的判别力（FN 样本中这些工具分数极高）。通过剔除无效证据、保留高判别力证据并调整阈值至 0.45 以平衡召回率与精确率，可提升 F1。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 50\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.45\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6076
+}

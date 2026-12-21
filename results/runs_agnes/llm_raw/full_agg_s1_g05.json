@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 存在特征冗余与模型过拟合风险：仅使用 7 个证据且包含高相关性的多工具组合（如多个 GENERator/Evo2），未利用全部 15 个工具的信息增益（特别是 phyloP/phastCons 在 FP 子集中的高区分度）；同时模型缺乏正则化（l2=0.0），在处理高维噪声特征时可能导致泛化能力不足，且 HyenaDNA 特征近乎无效（接近 0）未被过滤。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 存在特征冗余与模型过拟合风险：仅使用 7 个证据且包含高相关性的多工具组合（如多个 GENERator/Evo2），未利用全部 15 个工具的信息增益（特别是 phyloP/phastCons 在 FP 子集中的高区分度）；同时模型缺乏正则化（l2=0.0），在处理高维噪声特征时可能导致泛化能力不足，且 HyenaDNA 特征近乎无效（接近 0）未被过滤。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入全量 15 个证据工具以利用 phyloP-100v/241m 和 GPN-MSA 在假阳性（FP）样本上的高分区分度，同时增加 L2 正则化以抑制高维特征带来的过拟合，并移除几乎无效的 HyenaDNA 特征。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT\",\n            \"NT-v2\",\n            \"Evo2-1B-Base\",\n            \"Evo2-7B-Base\",\n            \"Evo2-7B\",\n            \"GENERator-1B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-1B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型可能对异常值敏感且未充分校准概率。通过启用分位数截尾（clip）预处理来限制极端高分（如 GPN-MSA 的 95% 分位以上）对 FP 的误导，并开启概率校准（calibrate）以修正模型输出概率与真实频率之间的偏差，从而更准确地设定决策阈值。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.05,\n            0.95\n          ]\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6022
+}

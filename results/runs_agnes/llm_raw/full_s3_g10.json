@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g7-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "HyenaDNA 信号极弱（方差极小），且在 FN 样本中未提供有效贡献，可能导致梯度提升树在分裂节点时浪费计算或引入噪声；此外，当前模型未启用特征标准化，虽 rank_transform 处理了偏态分布，但部分工具（如 GENERator）的原始尺度差异仍可能影响树模型的分裂效率或后续可能的线性集成效果。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"HyenaDNA 信号极弱（方差极小），且在 FN 样本中未提供有效贡献，可能导致梯度提升树在分裂节点时浪费计算或引入噪声；此外，当前模型未启用特征标准化，虽 rank_transform 处理了偏态分布，但部分工具（如 GENERator）的原始尺度差异仍可能影响树模型的分裂效率或后续可能的线性集成效果。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除噪声源 HyenaDNA 并启用标准化预处理，以提升特征空间的几何一致性，帮助模型更有效地捕捉其他高信噪比证据（如 CADD 和 Evo2）的组合模式，从而减少因特征尺度不一致导致的误判。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升模型参数（max_iter=300, lr=0.05）可能存在轻微的欠拟合或分裂不精准，通过增加迭代次数和微调学习率，并降低最小叶子节点样本数以增加模型对局部复杂模式的敏感度（针对那些处于决策边界附近的 FP/FN 样本），同时保留 HyenaDNA 但通过更细致的正则化避免过拟合。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.5\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6426
+}

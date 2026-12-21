@@ -1,0 +1,49 @@
+{
+  "evidence": [
+    "CADD",
+    "phyloP-100v",
+    "phyloP-241m",
+    "phastCons-100v",
+    "GPN-MSA",
+    "NT-v2",
+    "Evo2-1B-Base",
+    "Evo2-7B-Base",
+    "GENERator-1B",
+    "GENERator-3B",
+    "GENERator-v2-1B",
+    "GENERator-v2-3B",
+    "HyenaDNA",
+    "Evo2-7B"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": [
+      0.02,
+      0.98
+    ]
+  },
+  "derived": [
+    "z_max",
+    "z_mean",
+    "z_std",
+    "vote_pos_1",
+    "rank_mean"
+  ],
+  "model": {
+    "type": "gradient_boosting",
+    "params": {
+      "max_iter": 200,
+      "learning_rate": 0.08,
+      "max_depth": 4,
+      "min_samples_leaf": 40,
+      "l2_regularization": 0.0
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

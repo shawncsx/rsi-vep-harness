@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g6-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型对高保守性区域的良性变异误判严重（FP 集中在 phyloP-100v > 8 且 GPN-MSA > 7 的区域），同时遗漏了部分低 CADD 分数但高 GPN-MSA 信号的致病变异（FN 中 GPN-MSA > 4 但 CADD < 2）。这表明仅靠标准 z-score 无法有效区分极端保守区域的噪声信号，且梯度提升树未能充分捕捉 GPN-MSA 与 CADD 的非线性交互关系，导致在重叠区域决策边界模糊。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型对高保守性区域的良性变异误判严重（FP 集中在 phyloP-100v > 8 且 GPN-MSA > 7 的区域），同时遗漏了部分低 CADD 分数但高 GPN-MSA 信号的致病变异（FN 中 GPN-MSA > 4 但 CADD < 2）。这表明仅靠标准 z-score 无法有效区分极端保守区域的噪声信号，且梯度提升树未能充分捕捉 GPN-MSA 与 CADD 的非线性交互关系，导致在重叠区域决策边界模糊。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过启用 rank_transform 将各工具分数转换为训练集经验分位数，消除不同量纲（如 HyenaDNA 接近 0 vs GENERator 高达 13）带来的尺度偏差，使跨工具一致性特征（z_std, vote_pos）更能反映真实的证据分歧而非数值噪声，从而改善极端区域的判读。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"vote_pos_2\",\n            \"vote_neg_1\",\n            \"rank_mean\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 FP 主要源于过度依赖单一保守性指标（phyloP/GPN-MSA），而 FN 则因 CADD 低估了部分功能性变异。通过移除噪声极大且区分度低的 HyenaDNA（std≈2e-6），并将模型替换为 ensemble（logistic + gradient_boosting）以结合线性可分性与非线性交互，能更稳健地平衡 FP 和 FN。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.6,\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 30\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6316
+}

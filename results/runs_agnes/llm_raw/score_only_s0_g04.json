@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g1-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 使用 5 个证据 + 简单派生特征（z_mean, z_max, vote_pos_2）+ 逻辑回归，F1 略低于归档最优 0.9286。主要缺陷是证据覆盖不足（缺失多个独立工具）且派生特征维度较窄，未充分捕捉跨工具一致性信号（如分歧度 z_std、保守性工具间的交互）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用 5 个证据 + 简单派生特征（z_mean, z_max, vote_pos_2）+ 逻辑回归，F1 略低于归档最优 0.9286。主要缺陷是证据覆盖不足（缺失多个独立工具）且派生特征维度较窄，未充分捕捉跨工具一致性信号（如分歧度 z_std、保守性工具间的交互）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前 evidence 集合较小（5/15），缺少 phyloP-100v、phastCons-100v、NT、Evo2-1B 等高价值工具。扩大证据集 + 增加 z_std 与 vote_neg_1 等分歧/一致性特征，可为 logistic 模型提供更丰富的跨工具一致性信号，从而减少 FP 和 FN。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B-Base\", \"GENERator-v2-3B\", \"phyloP-241m\", \"phyloP-100v\", \"phastCons-100v\", \"NT-v2\", \"Evo2-1B-Base\", \"GENERator-v2-1B\"]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"z_min\", \"z_std\", \"vote_pos_2\", \"vote_neg_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.3}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.55}\n      ]\n    },\n    {\n      \"hypothesis\": \"逻辑回归可能无法充分利用多个相关基因组 LM 证据（Evo2、GENERator、GPN 之间高度共线）的非线性交互。切换到梯度提升模型可自动学习工具间的交互与阈值效应，同时保留 rank_transform 以减轻不同尺度 LM 打分的分布差异影响，有望进一步降低宏 F1 损失。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-1B\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"z_top3\", \"vote_pos_2\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 4, \"min_samples_leaf\": 50, \"l2_regularization\": 1e-4}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.5}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4795
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单个 CADD 工具且未做特征融合，限制了模型上限；由于当前模型是 single_threshold，其他证据工具未被使用，导致无法利用多工具一致性信息，且未启用阈值调优机制。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单个 CADD 工具且未做特征融合，限制了模型上限；由于当前模型是 single_threshold，其他证据工具未被使用，导致无法利用多工具一致性信息，且未启用阈值调优机制。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入多证据工具和机器学习模型（Logistic Regression），利用特征融合和自动阈值调优来提升泛化能力和 macro-F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"phyloP-100v\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升树（Gradient Boosting）处理非线性关系和缺失值（虽然这里没提缺失，但GB通常更稳健），并添加派生特征（z_mean, z_max）以捕捉跨工具一致性，同时启用阈值调优。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"Evo2-7B-Base\",\n            \"NT-v2\",\n            \"GENERator-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

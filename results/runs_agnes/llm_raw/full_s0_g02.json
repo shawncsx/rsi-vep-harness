@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前harness仅使用单个工具CADD的固定阈值，未利用15个异构证据源的互补信息，导致对非典型变异（如保守性低但蛋白效应显著或反之）的分类边界模糊，模型表达能力和特征融合能力严重不足。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness仅使用单个工具CADD的固定阈值，未利用15个异构证据源的互补信息，导致对非典型变异（如保守性低但蛋白效应显著或反之）的分类边界模糊，模型表达能力和特征融合能力严重不足。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多证据融合与线性模型，利用各工具在不同维度（保守性、蛋白结构、基因组语言模型）的互补信号，并通过标准化处理消除量纲差异，提升对中间地带变异的判别力。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\", \"GENERator-3B\", \"phyloP-100v\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升树自动捕捉特征间的非线性交互关系，并增加派生特征（如一致性指标）以显式编码工具间的共识度，从而降低由单一噪声工具导致的误判。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\", \"GENERator-3B\", \"phyloP-100v\", \"NT-v2\"]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 5, \"min_samples_leaf\": 30, \"l2_regularization\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6070
+}

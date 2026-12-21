@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g4-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前使用随机森林且阈值固定在0.5附近，虽然宏观F1不错，但由于各工具量纲差异大（如CADD 2.56 vs GPN-MSA 5.72），未做标准化导致模型难以捕捉跨工具的一致性特征。FP和FN子集在保守性工具（phyloP）和生成式工具（GENERator）上分布有显著差异，但当前预处理（仅rank_transform）和模型复杂度限制了这种差异的利用。HyenaDNA 均值接近 0 且方差极小，几乎无信息量。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前使用随机森林且阈值固定在0.5附近，虽然宏观F1不错，但由于各工具量纲差异大（如CADD 2.56 vs GPN-MSA 5.72），未做标准化导致模型难以捕捉跨工具的一致性特征。FP和FN子集在保守性工具（phyloP）和生成式工具（GENERator）上分布有显著差异，但当前预处理（仅rank_transform）和模型复杂度限制了这种差异的利用。HyenaDNA 均值接近 0 且方差极小，几乎无信息量。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入跨工具一致性特征（z_std, vote_pos_2）并切换至梯度提升模型，以更好地捕捉非线性交互和工具间的一致性信号，从而降低FP（过度报警）和FN（漏判）。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"vote_pos_2\",\n            \"vote_neg_1\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 20\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"移除几乎无信息的 HyenaDNA，简化特征空间；同时使用集成模型（Logistic + RandomForest）结合概率校准，以提高泛化能力和决策阈值的鲁棒性，特别是针对良性变异的误报。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.4,\n              \"C\": 1.0,\n              \"max_depth\": 6\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.5\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6093
+}

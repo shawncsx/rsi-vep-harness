@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g6-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型过度依赖高噪声工具，导致假阳性（FP）偏高；同时缺乏概率校准，阈值调整未能有效降低误判。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型过度依赖高噪声工具，导致假阳性（FP）偏高；同时缺乏概率校准，阈值调整未能有效降低误判。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除贡献度低且噪声大的工具（HyenaDNA, NT），启用概率校准，以提升整体判读的精确率并减少FP。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"remove_evidence\", \"value\": \"NT\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用集成模型融合逻辑回归与梯度提升，增强模型对线性与非线性模式的捕捉能力，并通过调整阈值寻找更优的F1平衡点。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"logistic\", \"member_b\": \"gradient_boosting\", \"weight_a\": 0.5, \"C\": 1.0, \"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6081
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅使用 CADD 单一证据且未做任何预处理或校准，而 FP 统计显示 CADD 在假阳性样本中均值显著偏高（+0.99），说明单一阈值 3.0 无法区分高 CADD 分数的良性变异，且缺乏多证据融合来抑制误报。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅使用 CADD 单一证据且未做任何预处理或校准，而 FP 统计显示 CADD 在假阳性样本中均值显著偏高（+0.99），说明单一阈值 3.0 无法区分高 CADD 分数的良性变异，且缺乏多证据融合来抑制误报。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多证据加权融合并启用标准化，利用其他工具（如 GENERator-v2-3B, GPN-MSA）在 FN 子集上均值偏高的特性来召回漏判致病突变，同时通过加权逻辑回归降低 CADD 的权重以减少 FP。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"phyloP-100v\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升模型对全量15个证据工具进行非线性融合，结合 rank_transform 消除不同工具间的尺度差异和尾部噪声，并通过调优阈值和校准概率提升 macro-F1 平衡。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_depth\": 4,\n              \"learning_rate\": 0.05,\n              \"max_iter\": 300\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

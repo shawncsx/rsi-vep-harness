@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 4 个证据工具，遗漏了多个高分辨率基因组语言模型（如 Evo2, GENERator, NT），导致对致病变异的召回率受限（FN 较多）；且当前梯度提升树模型可能存在过拟合或特征利用不充分的问题，未利用派生一致性特征。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 4 个证据工具，遗漏了多个高分辨率基因组语言模型（如 Evo2, GENERator, NT），导致对致病变异的召回率受限（FN 较多）；且当前梯度提升树模型可能存在过拟合或特征利用不充分的问题，未利用派生一致性特征。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"增加证据工具的数量（特别是 Evo2 和 GENERator 系列）可以捕捉 CADD 和 GPN-MSA 遗漏的致病信号，提高对 pathogenic 的召回率，从而提升 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 50, \"l2_regularization\": 1.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用跨工具一致性派生特征（如 z_max, z_mean）可以强化高置信度判读，同时引入逻辑回归作为对比模型可能比复杂的树模型在 15 个高维特征上更稳健或提供互补的信息，通过调整阈值进一步优化 F1。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.55},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6204
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g4-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用了 7/15 个证据工具（缺少 phastCons、HyenaDNA、NT 系列等），且模型正则化过强（l2=0.0001, min_samples_leaf=50）导致偏差偏大；benign 类 F1 偏低（0.9201 vs pathogenic 0.9372）提示阈值略偏乐观，同时缺失保守性后验概率类证据可能限制对良性变异的区分度。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了 7/15 个证据工具（缺少 phastCons、HyenaDNA、NT 系列等），且模型正则化过强（l2=0.0001, min_samples_leaf=50）导致偏差偏大；benign 类 F1 偏低（0.9201 vs pathogenic 0.9372）提示阈值略偏乐观，同时缺失保守性后验概率类证据可能限制对良性变异的区分度。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"补充高信息量证据（phastCons-100v 后验保守概率、NT-v2、Evo2-1B-Base、GENERator-1B、phyloP-100v）并降低正则化强度，使模型能更充分地利用跨工具一致性信号以提升 benign 识别精度。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"Evo2-7B-Base\",\n            \"GENERator-v2-3B\",\n            \"phyloP-241m\",\n            \"Evo2-7B\",\n            \"GENERator-v2-1B\",\n            \"phastCons-100v\",\n            \"NT-v2\",\n            \"Evo2-1B-Base\",\n            \"GENERator-1B\",\n            \"phyloP-100v\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树在 15 维特征上可能欠拟合；切换到 logistic 回归配合 rank_transform + 适度 L2 正则，能更好地利用线性可分的跨工具均值/方差特征，同时降低对噪声单工具的高阶交互依赖。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_top3\",\n            \"z_std\",\n            \"rank_mean\"\n          ]\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4973
+}

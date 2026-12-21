@@ -1,0 +1,530 @@
+{
+  "tag": "oneshot_s2",
+  "method": "oneshot",
+  "seed": 2,
+  "n_candidates_requested": 6,
+  "n_candidates_valid": 4,
+  "llm_errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA",
+    "候选4 非法：weighted_sum 权重键非法 intercept"
+  ],
+  "diagnosis": "Current harness relies exclusively on CADD with a fixed single-threshold rule, ignoring strong complementary evidence from GNNs and multi-species models; failures include FP on variants with very high CADD but lower GNN scores, and FN on pathogenic variants with borderline CADD but high GNN support, indicating low model expressiveness and poor feature utilization.",
+  "seed_dev_metrics": {
+    "n": 6908,
+    "macro_f1": 0.8972723183249499,
+    "f1_pathogenic": 0.9064327485380117,
+    "f1_benign": 0.8881118881118881,
+    "accuracy": 0.8980891719745223,
+    "auroc": 0.9626447572521747,
+    "auprc": 0.9673153535250159,
+    "precision_pathogenic": 0.9388766519823789,
+    "recall_pathogenic": 0.8761562178828366,
+    "pred_pos_rate": 0.5257672264041691,
+    "true_pos_rate": 0.5634047481181239,
+    "brier": 0.07939726074330261,
+    "tp": 3410,
+    "tn": 2794,
+    "fp": 222,
+    "fn": 482,
+    "n_errors": 704,
+    "error_rate": 0.10191082802547771,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.002,
+    "elapsed_s": 0.026,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "seed_test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.8961338710929738,
+    "f1_pathogenic": 0.9059486150759972,
+    "f1_benign": 0.8863191271099505,
+    "accuracy": 0.8970613072116197,
+    "auroc": 0.9606126646313976,
+    "auprc": 0.9650907958981745,
+    "precision_pathogenic": 0.9336832061068703,
+    "recall_pathogenic": 0.8798141765322943,
+    "pred_pos_rate": 0.530991386590103,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.0798430690462132,
+    "tp": 5871,
+    "tn": 4752,
+    "fp": 417,
+    "fn": 802,
+    "n_errors": 1219,
+    "error_rate": 0.10293869278838035,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.003,
+    "elapsed_s": 0.04,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "candidates": [
+    {
+      "hid": "os-c0",
+      "hypothesis": "Incorporating GNN/evolutionary evidence (GPN-MSA, Evo2, GENERator) and using a flexible gradient-boosting model will reduce both FP (high CADD, low GNN) and FN (borderline CADD, high GNN) by learning non-linear interactions between tools.",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "GPN-MSA",
+            "Evo2-7B-Base",
+            "GENERator-v2-3B"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "gradient_boosting",
+            "params": {
+              "max_iter": 300,
+              "learning_rate": 0.05,
+              "max_depth": 4,
+              "min_samples_leaf": 50
+            }
+          }
+        }
+      ],
+      "diff": "evidence+GPN-MSA,Evo2-7B-Base,GENERator-v2-3B; preprocess:standardize=True; model:single_threshold→gradient_boosting",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9232289333553727,
+        "f1_pathogenic": 0.9328531000771804,
+        "f1_benign": 0.913604766633565,
+        "accuracy": 0.9244354371742907,
+        "auroc": 0.9775135130622292,
+        "auprc": 0.981930859519485,
+        "precision_pathogenic": 0.9340546110252447,
+        "recall_pathogenic": 0.9316546762589928,
+        "pred_pos_rate": 0.5619571511291257,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.055462429254672,
+        "tp": 3626,
+        "tn": 2760,
+        "fp": 256,
+        "fn": 266,
+        "n_errors": 522,
+        "error_rate": 0.07556456282570932,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 1.702,
+        "elapsed_s": 1.772,
+        "model_type": "gradient_boosting",
+        "n_evidence": 4,
+        "n_derived": 0,
+        "config_chars": 418,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "Evo2-7B-Base",
+          "GENERator-v2-3B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 300,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "min_samples_leaf": 50,
+            "l2_regularization": 0.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c1",
+      "hypothesis": "The fixed threshold of 0.5 likely causes suboptimal F1, as shown by high predicted positive rate. Using 'tune' threshold mode on the training set will calibrate the decision boundary specifically to maximize macro-F1.",
+      "ops": [
+        {
+          "op": "set_decision",
+          "key": "threshold_mode",
+          "value": "tune"
+        }
+      ],
+      "diff": "decision:threshold_mode=tune",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9076325865968986,
+        "f1_pathogenic": 0.9192386831275721,
+        "f1_benign": 0.8960264900662251,
+        "accuracy": 0.9090909090909091,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9201853759011328,
+        "recall_pathogenic": 0.9182939362795478,
+        "pred_pos_rate": 0.5622466705269253,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3574,
+        "tn": 2706,
+        "fp": 310,
+        "fn": 318,
+        "n_errors": 628,
+        "error_rate": 0.09090909090909091,
+        "ok": true,
+        "error": null,
+        "threshold": 0.3335,
+        "fit_seconds": 0.93,
+        "elapsed_s": 0.971,
+        "model_type": "single_threshold",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 312,
+        "preprocessed": false,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c2",
+      "hypothesis": "A random forest model is more robust to feature scaling and can capture interactions between conservation (phyloP/phastCons) and GNN scores better than a linear model, addressing the FPs where high CADD contradicts low GNN signals.",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "phyloP-241m",
+            "Evo2-1B-Base",
+            "GENERator-3B"
+          ]
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "random_forest",
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 15,
+              "min_samples_leaf": 10
+            }
+          }
+        }
+      ],
+      "diff": "evidence+phyloP-241m,Evo2-1B-Base,GENERator-3B; model:single_threshold→random_forest",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9195964465412237,
+        "f1_pathogenic": 0.9300717213114754,
+        "f1_benign": 0.9091211717709721,
+        "accuracy": 0.9209612044006948,
+        "auroc": 0.9737992525646023,
+        "auprc": 0.9774645046279968,
+        "precision_pathogenic": 0.9272216547497446,
+        "recall_pathogenic": 0.932939362795478,
+        "pred_pos_rate": 0.5668789808917197,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05860811433457811,
+        "tp": 3631,
+        "tn": 2731,
+        "fp": 285,
+        "fn": 261,
+        "n_errors": 546,
+        "error_rate": 0.07903879559930516,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 2.01,
+        "elapsed_s": 2.409,
+        "model_type": "random_forest",
+        "n_evidence": 4,
+        "n_derived": 0,
+        "config_chars": 372,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base",
+          "GENERator-3B"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "random_forest",
+          "params": {
+            "n_estimators": 500,
+            "max_depth": 15,
+            "min_samples_leaf": 10
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c3",
+      "hypothesis": "Logistic regression with L2 regularization provides a stable baseline that avoids overfitting to the dev set while utilizing the full feature space of top tools, offering a safer alternative to complex tree ensembles.",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "GPN-MSA",
+            "phyloP-100v",
+            "GENERator-v2-3B"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "logistic",
+            "params": {
+              "C": 0.5
+            }
+          }
+        }
+      ],
+      "diff": "evidence+GPN-MSA,phyloP-100v,GENERator-v2-3B; preprocess:standardize=True; model:single_threshold→logistic",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9186566308554713,
+        "f1_pathogenic": 0.9299961885402109,
+        "f1_benign": 0.9073170731707317,
+        "accuracy": 0.9202374059061957,
+        "auroc": 0.9761089196092918,
+        "auprc": 0.9811884971405612,
+        "precision_pathogenic": 0.9198291027896457,
+        "recall_pathogenic": 0.9403905447070915,
+        "pred_pos_rate": 0.5759988419224088,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05843051002013092,
+        "tp": 3660,
+        "tn": 2697,
+        "fp": 319,
+        "fn": 232,
+        "n_errors": 551,
+        "error_rate": 0.07976259409380429,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.156,
+        "elapsed_s": 0.213,
+        "model_type": "logistic",
+        "n_evidence": 4,
+        "n_derived": 0,
+        "config_chars": 312,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "phyloP-100v",
+          "GENERator-v2-3B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "logistic",
+          "params": {
+            "C": 0.5
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    }
+  ],
+  "best": {
+    "hid": "os-c0",
+    "dev_metrics": {
+      "n": 6908,
+      "macro_f1": 0.9232289333553727,
+      "f1_pathogenic": 0.9328531000771804,
+      "f1_benign": 0.913604766633565,
+      "accuracy": 0.9244354371742907,
+      "auroc": 0.9775135130622292,
+      "auprc": 0.981930859519485,
+      "precision_pathogenic": 0.9340546110252447,
+      "recall_pathogenic": 0.9316546762589928,
+      "pred_pos_rate": 0.5619571511291257,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.055462429254672,
+      "tp": 3626,
+      "tn": 2760,
+      "fp": 256,
+      "fn": 266,
+      "n_errors": 522,
+      "error_rate": 0.07556456282570932,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 1.702,
+      "elapsed_s": 1.772,
+      "model_type": "gradient_boosting",
+      "n_evidence": 4,
+      "n_derived": 0,
+      "config_chars": 418,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": false
+    },
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "Evo2-7B-Base",
+        "GENERator-v2-3B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 4,
+          "min_samples_leaf": 50,
+          "l2_regularization": 0.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    }
+  },
+  "test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.9245545454922781,
+    "f1_pathogenic": 0.9344678310195551,
+    "f1_benign": 0.914641259965001,
+    "accuracy": 0.9258571187299443,
+    "auroc": 0.9766091626767686,
+    "auprc": 0.9815225719377855,
+    "precision_pathogenic": 0.9308550185873606,
+    "recall_pathogenic": 0.938108796643189,
+    "pred_pos_rate": 0.5678939368349941,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.0562335078421412,
+    "tp": 6260,
+    "tn": 4704,
+    "fp": 465,
+    "fn": 413,
+    "n_errors": 878,
+    "error_rate": 0.07414288127005574,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 4.873,
+    "elapsed_s": 4.985,
+    "model_type": "gradient_boosting",
+    "n_evidence": 4,
+    "n_derived": 0,
+    "config_chars": 418,
+    "preprocessed": true,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "llm_usage": {
+    "calls": 1,
+    "prompt_tokens": 7753,
+    "completion_tokens": 1257,
+    "total_time_s": 14.36,
+    "errors": 0
+  },
+  "wall_s": 24.8
+}

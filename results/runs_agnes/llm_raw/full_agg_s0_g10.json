@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g7-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 ensemble 不支持参数 n_estimators；允许：['member_a', 'member_b', 'weight_a', 'C', 'max_iter', 'learning_rate', 'max_depth']"
+  ],
+  "diagnosis": "当前模型依赖rank_transform且阈值固定在0.5，导致对高置信度良性变异（FP）的区分力不足；FP样本在多个工具上分数偏高，说明缺乏对极端值的约束，且未利用负向投票特征识别良性变异。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型依赖rank_transform且阈值固定在0.5，导致对高置信度良性变异（FP）的区分力不足；FP样本在多个工具上分数偏高，说明缺乏对极端值的约束，且未利用负向投票特征识别良性变异。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"FP错误主要源于工具分数分布的重叠，通过引入分位截尾（clip）限制极端分数，并增加负向投票特征（vote_neg_1）来强化对良性变异的识别，从而降低假阳性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.05,\n            0.95\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"z_max\",\n            \"vote_pos_2\",\n            \"rank_mean\",\n            \"vote_neg_1\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"FN错误表明模型对低分致病变异召回不足，当前ensemble权重平均可能稀释了高判别力工具的信号；改用随机森林作为成员B可以捕捉非线性交互，并调整阈值至0.45以提高敏感性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.4,\n              \"C\": 1.0,\n              \"n_estimators\": 300\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.45\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6103
+}

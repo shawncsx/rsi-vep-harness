@@ -1,0 +1,1815 @@
+{
+  "tag": "random_s1",
+  "method": "random",
+  "seed": 1,
+  "gens": 10,
+  "n_candidates": 2,
+  "llm_model": null,
+  "wall_s": 53.9,
+  "history": [
+    {
+      "event": "gen_summary",
+      "gen": 1,
+      "parent": "g0-seed",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.8895506694282986,
+      "gen_max_f1": 0.9131314860435089,
+      "archive_best_f1": 0.9131314860435089,
+      "archive_best_hid": "g1-c1",
+      "archive_size": 3,
+      "elapsed_s": 1.7,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 2,
+      "parent": "g1-c1",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9151327624060237,
+      "gen_max_f1": 0.9161608266869105,
+      "archive_best_f1": 0.9161608266869105,
+      "archive_best_hid": "g2-c1",
+      "archive_size": 5,
+      "elapsed_s": 6.3,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 3,
+      "parent": "g2-c1",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9013705962508631,
+      "gen_max_f1": 0.9167639404020542,
+      "archive_best_f1": 0.9167639404020542,
+      "archive_best_hid": "g3-c0",
+      "archive_size": 7,
+      "elapsed_s": 11.5,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 4,
+      "parent": "g2-c0",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9106151258312657,
+      "gen_max_f1": 0.914700667893737,
+      "archive_best_f1": 0.9167639404020542,
+      "archive_best_hid": "g3-c0",
+      "archive_size": 9,
+      "elapsed_s": 21.9,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 5,
+      "parent": "g3-c0",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9117615153613189,
+      "gen_max_f1": 0.912872284123484,
+      "archive_best_f1": 0.9167639404020542,
+      "archive_best_hid": "g3-c0",
+      "archive_size": 11,
+      "elapsed_s": 27.4,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 6,
+      "parent": "g3-c0",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9036241206108332,
+      "gen_max_f1": 0.9166076611536069,
+      "archive_best_f1": 0.9167639404020542,
+      "archive_best_hid": "g3-c0",
+      "archive_size": 13,
+      "elapsed_s": 34.9,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 7,
+      "parent": "g4-c0",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9123774832639528,
+      "gen_max_f1": 0.9125485523347977,
+      "archive_best_f1": 0.9167639404020542,
+      "archive_best_hid": "g3-c0",
+      "archive_size": 15,
+      "elapsed_s": 40.3,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 8,
+      "parent": "g4-c0",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9035727375135665,
+      "gen_max_f1": 0.9120385326803562,
+      "archive_best_f1": 0.9167639404020542,
+      "archive_best_hid": "g3-c0",
+      "archive_size": 16,
+      "elapsed_s": 45.4,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 9,
+      "parent": "g3-c0",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9151855898771863,
+      "gen_max_f1": 0.9204375162955294,
+      "archive_best_f1": 0.9204375162955294,
+      "archive_best_hid": "g9-c1",
+      "archive_size": 16,
+      "elapsed_s": 48.3,
+      "llm_attempts": 0,
+      "llm_errors": []
+    },
+    {
+      "event": "gen_summary",
+      "gen": 10,
+      "parent": "g9-c1",
+      "n_llm_outputs": 2,
+      "n_invalid_or_dup": 0,
+      "gen_mean_f1": 0.9201028683394111,
+      "gen_max_f1": 0.9201028683394111,
+      "archive_best_f1": 0.9204375162955294,
+      "archive_best_hid": "g9-c1",
+      "archive_size": 16,
+      "elapsed_s": 52.0,
+      "llm_attempts": 0,
+      "llm_errors": []
+    }
+  ],
+  "best": {
+    "hid": "g9-c1",
+    "gen": 9,
+    "dev_metrics": {
+      "n": 6908,
+      "macro_f1": 0.9204375162955294,
+      "f1_pathogenic": 0.9304001029203653,
+      "f1_benign": 0.9104749296706933,
+      "accuracy": 0.921685002895194,
+      "auroc": 0.9744479425932537,
+      "auprc": 0.9798963491330432,
+      "precision_pathogenic": 0.9317186292192734,
+      "recall_pathogenic": 0.9290853031860226,
+      "pred_pos_rate": 0.5618123914302259,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05826293884679928,
+      "tp": 3616,
+      "tn": 2751,
+      "fp": 265,
+      "fn": 276,
+      "n_errors": 541,
+      "error_rate": 0.07831499710480602,
+      "ok": true,
+      "error": null,
+      "threshold": 0.537,
+      "fit_seconds": 2.72,
+      "elapsed_s": 2.823,
+      "model_type": "ensemble",
+      "n_evidence": 4,
+      "n_derived": 1,
+      "config_chars": 457,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": false
+    },
+    "config": {
+      "evidence": [
+        "CADD",
+        "phyloP-241m",
+        "Evo2-1B-Base",
+        "GENERator-v2-1B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_top3"
+      ],
+      "model": {
+        "type": "ensemble",
+        "params": {
+          "member_a": "logistic",
+          "member_b": "gradient_boosting",
+          "weight_a": 0.5,
+          "C": 1.0,
+          "max_iter": 200,
+          "learning_rate": 0.08,
+          "max_depth": 4
+        }
+      },
+      "decision": {
+        "threshold": 0.537,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    }
+  },
+  "test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.9191939271414,
+    "f1_pathogenic": 0.9299344066785927,
+    "f1_benign": 0.9084534476042072,
+    "accuracy": 0.9206215166357035,
+    "auroc": 0.9735424301063728,
+    "auprc": 0.979185816826986,
+    "precision_pathogenic": 0.9251075189084977,
+    "recall_pathogenic": 0.9348119286677656,
+    "pred_pos_rate": 0.5694139503462253,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.059637612901311476,
+    "tp": 6238,
+    "tn": 4664,
+    "fp": 505,
+    "fn": 435,
+    "n_errors": 940,
+    "error_rate": 0.07937848336429656,
+    "ok": true,
+    "error": null,
+    "threshold": 0.537,
+    "fit_seconds": 1.792,
+    "elapsed_s": 1.867,
+    "model_type": "ensemble",
+    "n_evidence": 4,
+    "n_derived": 1,
+    "config_chars": 457,
+    "preprocessed": true,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "seed_test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.8961338710929738,
+    "f1_pathogenic": 0.9059486150759972,
+    "f1_benign": 0.8863191271099505,
+    "accuracy": 0.8970613072116197,
+    "auroc": 0.9606126646313976,
+    "auprc": 0.9650907958981745,
+    "precision_pathogenic": 0.9336832061068703,
+    "recall_pathogenic": 0.8798141765322943,
+    "pred_pos_rate": 0.530991386590103,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.0798430690462132,
+    "tp": 5871,
+    "tn": 4752,
+    "fp": 417,
+    "fn": 802,
+    "n_errors": 1219,
+    "error_rate": 0.10293869278838035,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.003,
+    "elapsed_s": 0.029,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "archive": [
+    {
+      "hid": "g9-c1",
+      "gen": 9,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.92044,
+      "macro_f1": 0.92044,
+      "accuracy": 0.92169,
+      "auroc": 0.97445,
+      "n_evidence": 4,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence+GENERator-v2-1B"
+    },
+    {
+      "hid": "g10-c0",
+      "gen": 10,
+      "parent": "g9-c1",
+      "origin": "random",
+      "score": 0.9201,
+      "macro_f1": 0.9201,
+      "accuracy": 0.92125,
+      "auroc": 0.97413,
+      "n_evidence": 4,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:rank_transform=True"
+    },
+    {
+      "hid": "g10-c1",
+      "gen": 10,
+      "parent": "g9-c1",
+      "origin": "random",
+      "score": 0.9201,
+      "macro_f1": 0.9201,
+      "accuracy": 0.92125,
+      "auroc": 0.97413,
+      "n_evidence": 4,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:standardize=False,rank_transform=True"
+    },
+    {
+      "hid": "g3-c0",
+      "gen": 3,
+      "parent": "g2-c1",
+      "origin": "random",
+      "score": 0.91676,
+      "macro_f1": 0.91676,
+      "accuracy": 0.91807,
+      "auroc": 0.97014,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "derived:z_top3; decision:threshold=0.537"
+    },
+    {
+      "hid": "g6-c1",
+      "gen": 6,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.91661,
+      "macro_f1": 0.91661,
+      "accuracy": 0.91792,
+      "auroc": 0.9702,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:standardize=False,clip=[0.001, 0.99]"
+    },
+    {
+      "hid": "g2-c1",
+      "gen": 2,
+      "parent": "g1-c1",
+      "origin": "random",
+      "score": 0.91616,
+      "macro_f1": 0.91616,
+      "accuracy": 0.91763,
+      "auroc": 0.97032,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence+Evo2-1B-Base; preprocess:standardize=True"
+    },
+    {
+      "hid": "g4-c0",
+      "gen": 4,
+      "parent": "g2-c0",
+      "origin": "random",
+      "score": 0.9147,
+      "macro_f1": 0.9147,
+      "accuracy": 0.91618,
+      "auroc": 0.96553,
+      "n_evidence": 2,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:clip=[0.01, 0.95]"
+    },
+    {
+      "hid": "g2-c0",
+      "gen": 2,
+      "parent": "g1-c1",
+      "origin": "random",
+      "score": 0.9141,
+      "macro_f1": 0.9141,
+      "accuracy": 0.91561,
+      "auroc": 0.96566,
+      "n_evidence": 2,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:standardize=True; model:ensemble→gradient_boosting"
+    },
+    {
+      "hid": "g1-c1",
+      "gen": 1,
+      "parent": "g0-seed",
+      "origin": "random",
+      "score": 0.91313,
+      "macro_f1": 0.91313,
+      "accuracy": 0.91474,
+      "auroc": 0.96577,
+      "n_evidence": 2,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence+phyloP-241m; model:single_threshold→ensemble"
+    },
+    {
+      "hid": "g5-c1",
+      "gen": 5,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.91287,
+      "macro_f1": 0.91287,
+      "accuracy": 0.91416,
+      "auroc": 0.96756,
+      "n_evidence": 3,
+      "model_type": "random_forest",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:clip=[0.05, 0.999]; model:ensemble→random_forest"
+    },
+    {
+      "hid": "g7-c1",
+      "gen": 7,
+      "parent": "g4-c0",
+      "origin": "random",
+      "score": 0.91255,
+      "macro_f1": 0.91255,
+      "accuracy": 0.91416,
+      "auroc": 0.9658,
+      "n_evidence": 2,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "model:gradient_boosting→ensemble"
+    },
+    {
+      "hid": "g7-c0",
+      "gen": 7,
+      "parent": "g4-c0",
+      "origin": "random",
+      "score": 0.91221,
+      "macro_f1": 0.91221,
+      "accuracy": 0.91372,
+      "auroc": 0.96496,
+      "n_evidence": 2,
+      "model_type": "random_forest",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "model:gradient_boosting→random_forest"
+    },
+    {
+      "hid": "g8-c1",
+      "gen": 8,
+      "parent": "g4-c0",
+      "origin": "random",
+      "score": 0.91204,
+      "macro_f1": 0.91204,
+      "accuracy": 0.91343,
+      "auroc": 0.96553,
+      "n_evidence": 2,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "decision:threshold_mode=tune"
+    },
+    {
+      "hid": "g5-c0",
+      "gen": 5,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.91065,
+      "macro_f1": 0.91065,
+      "accuracy": 0.91314,
+      "auroc": 0.97014,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "decision:threshold=0.32"
+    },
+    {
+      "hid": "g9-c0",
+      "gen": 9,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.90993,
+      "macro_f1": 0.90993,
+      "accuracy": 0.91112,
+      "auroc": 0.96775,
+      "n_evidence": 3,
+      "model_type": "logistic",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "model:ensemble→logistic; decision:class_weight=balanced"
+    },
+    {
+      "hid": "g4-c1",
+      "gen": 4,
+      "parent": "g2-c0",
+      "origin": "random",
+      "score": 0.90653,
+      "macro_f1": 0.90653,
+      "accuracy": 0.90808,
+      "auroc": 0.96172,
+      "n_evidence": 1,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence-phyloP-241m; decision:threshold_mode=tune"
+    }
+  ],
+  "archive_full": [
+    {
+      "hid": "g9-c1",
+      "gen": 9,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.92044,
+      "macro_f1": 0.92044,
+      "accuracy": 0.92169,
+      "auroc": 0.97445,
+      "n_evidence": 4,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence+GENERator-v2-1B",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base",
+          "GENERator-v2-1B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9204375162955294,
+        "f1_pathogenic": 0.9304001029203653,
+        "f1_benign": 0.9104749296706933,
+        "accuracy": 0.921685002895194,
+        "auroc": 0.9744479425932537,
+        "auprc": 0.9798963491330432,
+        "precision_pathogenic": 0.9317186292192734,
+        "recall_pathogenic": 0.9290853031860226,
+        "pred_pos_rate": 0.5618123914302259,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05826293884679928,
+        "tp": 3616,
+        "tn": 2751,
+        "fp": 265,
+        "fn": 276,
+        "n_errors": 541,
+        "error_rate": 0.07831499710480602,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 2.72,
+        "elapsed_s": 2.823,
+        "model_type": "ensemble",
+        "n_evidence": 4,
+        "n_derived": 1,
+        "config_chars": 457,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g10-c0",
+      "gen": 10,
+      "parent": "g9-c1",
+      "origin": "random",
+      "score": 0.9201,
+      "macro_f1": 0.9201,
+      "accuracy": 0.92125,
+      "auroc": 0.97413,
+      "n_evidence": 4,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:rank_transform=True",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base",
+          "GENERator-v2-1B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": true,
+          "clip": null
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9201028683394111,
+        "f1_pathogenic": 0.9296794208893485,
+        "f1_benign": 0.9105263157894737,
+        "accuracy": 0.9212507237984945,
+        "auroc": 0.9741258338535689,
+        "auprc": 0.9792461290886296,
+        "precision_pathogenic": 0.9354838709677419,
+        "recall_pathogenic": 0.9239465570400822,
+        "pred_pos_rate": 0.5564562825709323,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05829316725404564,
+        "tp": 3596,
+        "tn": 2768,
+        "fp": 248,
+        "fn": 296,
+        "n_errors": 544,
+        "error_rate": 0.0787492762015055,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 2.072,
+        "elapsed_s": 2.127,
+        "model_type": "ensemble",
+        "n_evidence": 4,
+        "n_derived": 1,
+        "config_chars": 456,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g10-c1",
+      "gen": 10,
+      "parent": "g9-c1",
+      "origin": "random",
+      "score": 0.9201,
+      "macro_f1": 0.9201,
+      "accuracy": 0.92125,
+      "auroc": 0.97413,
+      "n_evidence": 4,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:standardize=False,rank_transform=True",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base",
+          "GENERator-v2-1B"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": true,
+          "clip": null
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9201028683394111,
+        "f1_pathogenic": 0.9296794208893485,
+        "f1_benign": 0.9105263157894737,
+        "accuracy": 0.9212507237984945,
+        "auroc": 0.9741258338535689,
+        "auprc": 0.9792461290886296,
+        "precision_pathogenic": 0.9354838709677419,
+        "recall_pathogenic": 0.9239465570400822,
+        "pred_pos_rate": 0.5564562825709323,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05829316725404564,
+        "tp": 3596,
+        "tn": 2768,
+        "fp": 248,
+        "fn": 296,
+        "n_errors": 544,
+        "error_rate": 0.0787492762015055,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 1.44,
+        "elapsed_s": 1.501,
+        "model_type": "ensemble",
+        "n_evidence": 4,
+        "n_derived": 1,
+        "config_chars": 457,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g3-c0",
+      "gen": 3,
+      "parent": "g2-c1",
+      "origin": "random",
+      "score": 0.91676,
+      "macro_f1": 0.91676,
+      "accuracy": 0.91807,
+      "auroc": 0.97014,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "derived:z_top3; decision:threshold=0.537",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9167639404020542,
+        "f1_pathogenic": 0.9271744724652599,
+        "f1_benign": 0.9063534083388485,
+        "accuracy": 0.9180660104226983,
+        "auroc": 0.9701440723131992,
+        "auprc": 0.9757936585386883,
+        "precision_pathogenic": 0.9286082474226804,
+        "recall_pathogenic": 0.9257451181911613,
+        "pred_pos_rate": 0.561667631731326,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.062217724887019585,
+        "tp": 3603,
+        "tn": 2739,
+        "fp": 277,
+        "fn": 289,
+        "n_errors": 566,
+        "error_rate": 0.08193398957730168,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 2.133,
+        "elapsed_s": 2.236,
+        "model_type": "ensemble",
+        "n_evidence": 3,
+        "n_derived": 1,
+        "config_chars": 438,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g6-c1",
+      "gen": 6,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.91661,
+      "macro_f1": 0.91661,
+      "accuracy": 0.91792,
+      "auroc": 0.9702,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:standardize=False,clip=[0.001, 0.99]",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": [
+            0.001,
+            0.99
+          ]
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9166076611536069,
+        "f1_pathogenic": 0.9270739549839229,
+        "f1_benign": 0.9061413673232909,
+        "accuracy": 0.9179212507237985,
+        "auroc": 0.970202513623811,
+        "auprc": 0.9758216695430463,
+        "precision_pathogenic": 0.9281483389132115,
+        "recall_pathogenic": 0.9260020554984584,
+        "pred_pos_rate": 0.5621019108280255,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06212894777526037,
+        "tp": 3604,
+        "tn": 2737,
+        "fp": 279,
+        "fn": 288,
+        "n_errors": 567,
+        "error_rate": 0.0820787492762015,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 4.436,
+        "elapsed_s": 4.597,
+        "model_type": "ensemble",
+        "n_evidence": 3,
+        "n_derived": 1,
+        "config_chars": 448,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g2-c1",
+      "gen": 2,
+      "parent": "g1-c1",
+      "origin": "random",
+      "score": 0.91616,
+      "macro_f1": 0.91616,
+      "accuracy": 0.91763,
+      "auroc": 0.97032,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence+Evo2-1B-Base; preprocess:standardize=True",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9161608266869105,
+        "f1_pathogenic": 0.9272657548255145,
+        "f1_benign": 0.9050558985483064,
+        "accuracy": 0.9176317313259988,
+        "auroc": 0.9703241669642687,
+        "auprc": 0.9759504184572543,
+        "precision_pathogenic": 0.922665988298143,
+        "recall_pathogenic": 0.9319116135662898,
+        "pred_pos_rate": 0.5690503763752172,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06186209839015392,
+        "tp": 3627,
+        "tn": 2712,
+        "fp": 304,
+        "fn": 265,
+        "n_errors": 569,
+        "error_rate": 0.08236826867400115,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 3.13,
+        "elapsed_s": 3.231,
+        "model_type": "ensemble",
+        "n_evidence": 3,
+        "n_derived": 0,
+        "config_chars": 428,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g4-c0",
+      "gen": 4,
+      "parent": "g2-c0",
+      "origin": "random",
+      "score": 0.9147,
+      "macro_f1": 0.9147,
+      "accuracy": 0.91618,
+      "auroc": 0.96553,
+      "n_evidence": 2,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:clip=[0.01, 0.95]",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": [
+            0.01,
+            0.95
+          ]
+        },
+        "derived": [],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 200,
+            "learning_rate": 0.2282,
+            "max_depth": 4,
+            "min_samples_leaf": 488,
+            "l2_regularization": 3.1743
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.914700667893737,
+        "f1_pathogenic": 0.9259496099245428,
+        "f1_benign": 0.9034517258629314,
+        "accuracy": 0.9161841343370006,
+        "auroc": 0.9655341092794578,
+        "auprc": 0.969585259968967,
+        "precision_pathogenic": 0.9218232747644513,
+        "recall_pathogenic": 0.9301130524152107,
+        "pred_pos_rate": 0.5684713375796179,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06482602422089766,
+        "tp": 3620,
+        "tn": 2709,
+        "fp": 307,
+        "fn": 272,
+        "n_errors": 579,
+        "error_rate": 0.08381586566299942,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 5.251,
+        "elapsed_s": 5.488,
+        "model_type": "gradient_boosting",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 401,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g2-c0",
+      "gen": 2,
+      "parent": "g1-c1",
+      "origin": "random",
+      "score": 0.9141,
+      "macro_f1": 0.9141,
+      "accuracy": 0.91561,
+      "auroc": 0.96566,
+      "n_evidence": 2,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:standardize=True; model:ensemble→gradient_boosting",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 200,
+            "learning_rate": 0.2282,
+            "max_depth": 4,
+            "min_samples_leaf": 488,
+            "l2_regularization": 3.1743
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9141046981251371,
+        "f1_pathogenic": 0.9254571026722925,
+        "f1_benign": 0.9027522935779817,
+        "accuracy": 0.9156050955414012,
+        "auroc": 0.9656648355056008,
+        "auprc": 0.9698730064089753,
+        "precision_pathogenic": 0.921099516416391,
+        "recall_pathogenic": 0.9298561151079137,
+        "pred_pos_rate": 0.5687608569774175,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06487462078709495,
+        "tp": 3619,
+        "tn": 2706,
+        "fp": 310,
+        "fn": 273,
+        "n_errors": 583,
+        "error_rate": 0.08439490445859872,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 1.304,
+        "elapsed_s": 1.368,
+        "model_type": "gradient_boosting",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 393,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g1-c1",
+      "gen": 1,
+      "parent": "g0-seed",
+      "origin": "random",
+      "score": 0.91313,
+      "macro_f1": 0.91313,
+      "accuracy": 0.91474,
+      "auroc": 0.96577,
+      "n_evidence": 2,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence+phyloP-241m; model:single_threshold→ensemble",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9131314860435089,
+        "f1_pathogenic": 0.9249394673123487,
+        "f1_benign": 0.9013235047746692,
+        "accuracy": 0.9147365373480023,
+        "auroc": 0.9657703450729376,
+        "auprc": 0.9702593107782613,
+        "precision_pathogenic": 0.9175726927939317,
+        "recall_pathogenic": 0.9324254881808839,
+        "pred_pos_rate": 0.572524609148813,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06541873040027954,
+        "tp": 3629,
+        "tn": 2690,
+        "fp": 326,
+        "fn": 263,
+        "n_errors": 589,
+        "error_rate": 0.08526346265199769,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 1.539,
+        "elapsed_s": 1.593,
+        "model_type": "ensemble",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 413,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g5-c1",
+      "gen": 5,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.91287,
+      "macro_f1": 0.91287,
+      "accuracy": 0.91416,
+      "auroc": 0.96756,
+      "n_evidence": 3,
+      "model_type": "random_forest",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "preprocess:clip=[0.05, 0.999]; model:ensemble→random_forest",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": [
+            0.05,
+            0.999
+          ]
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "random_forest",
+          "params": {
+            "n_estimators": 433,
+            "max_depth": 23,
+            "min_samples_leaf": 5
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.912872284123484,
+        "f1_pathogenic": 0.9234542403511037,
+        "f1_benign": 0.9022903278958643,
+        "accuracy": 0.914157498552403,
+        "auroc": 0.9675648596318095,
+        "auprc": 0.9722700862875111,
+        "precision_pathogenic": 0.9278858625162127,
+        "recall_pathogenic": 0.9190647482014388,
+        "pred_pos_rate": 0.5580486392588303,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06399068089369071,
+        "tp": 3577,
+        "tn": 2738,
+        "fp": 278,
+        "fn": 315,
+        "n_errors": 593,
+        "error_rate": 0.08584250144759699,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 2.007,
+        "elapsed_s": 2.286,
+        "model_type": "random_forest",
+        "n_evidence": 3,
+        "n_derived": 1,
+        "config_chars": 373,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g7-c1",
+      "gen": 7,
+      "parent": "g4-c0",
+      "origin": "random",
+      "score": 0.91255,
+      "macro_f1": 0.91255,
+      "accuracy": 0.91416,
+      "auroc": 0.9658,
+      "n_evidence": 2,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "model:gradient_boosting→ensemble",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": [
+            0.01,
+            0.95
+          ]
+        },
+        "derived": [],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9125485523347977,
+        "f1_pathogenic": 0.9244104525175271,
+        "f1_benign": 0.9006866521520683,
+        "accuracy": 0.914157498552403,
+        "auroc": 0.9657950505832545,
+        "auprc": 0.9701469000190006,
+        "precision_pathogenic": 0.9172780166961801,
+        "recall_pathogenic": 0.9316546762589928,
+        "pred_pos_rate": 0.5722350897510133,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06532300837637428,
+        "tp": 3626,
+        "tn": 2689,
+        "fp": 327,
+        "fn": 266,
+        "n_errors": 593,
+        "error_rate": 0.08584250144759699,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 3.365,
+        "elapsed_s": 3.467,
+        "model_type": "ensemble",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 420,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g7-c0",
+      "gen": 7,
+      "parent": "g4-c0",
+      "origin": "random",
+      "score": 0.91221,
+      "macro_f1": 0.91221,
+      "accuracy": 0.91372,
+      "auroc": 0.96496,
+      "n_evidence": 2,
+      "model_type": "random_forest",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "model:gradient_boosting→random_forest",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": [
+            0.01,
+            0.95
+          ]
+        },
+        "derived": [],
+        "model": {
+          "type": "random_forest",
+          "params": {
+            "n_estimators": 411,
+            "max_depth": 10,
+            "min_samples_leaf": 5
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9122064141931081,
+        "f1_pathogenic": 0.9237461617195496,
+        "f1_benign": 0.9006666666666666,
+        "accuracy": 0.9137232194557036,
+        "auroc": 0.964962091524204,
+        "auprc": 0.9693255433609227,
+        "precision_pathogenic": 0.9199796126401631,
+        "recall_pathogenic": 0.9275436793422405,
+        "pred_pos_rate": 0.5680370584829183,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06604569176248438,
+        "tp": 3610,
+        "tn": 2702,
+        "fp": 314,
+        "fn": 282,
+        "n_errors": 596,
+        "error_rate": 0.08627678054429647,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 1.573,
+        "elapsed_s": 1.936,
+        "model_type": "random_forest",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 346,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g8-c1",
+      "gen": 8,
+      "parent": "g4-c0",
+      "origin": "random",
+      "score": 0.91204,
+      "macro_f1": 0.91204,
+      "accuracy": 0.91343,
+      "auroc": 0.96553,
+      "n_evidence": 2,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "decision:threshold_mode=tune",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": [
+            0.01,
+            0.95
+          ]
+        },
+        "derived": [],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 200,
+            "learning_rate": 0.2282,
+            "max_depth": 4,
+            "min_samples_leaf": 488,
+            "l2_regularization": 3.1743
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9120385326803562,
+        "f1_pathogenic": 0.9231164823862176,
+        "f1_benign": 0.9009605829744949,
+        "accuracy": 0.9134337000579039,
+        "auroc": 0.9655341092794578,
+        "auprc": 0.969585259968967,
+        "precision_pathogenic": 0.9238291302110139,
+        "recall_pathogenic": 0.9224049331963001,
+        "pred_pos_rate": 0.562536189924725,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06482602422089766,
+        "tp": 3590,
+        "tn": 2720,
+        "fp": 296,
+        "fn": 302,
+        "n_errors": 598,
+        "error_rate": 0.08656629994209612,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5256,
+        "fit_seconds": 2.665,
+        "elapsed_s": 2.74,
+        "model_type": "gradient_boosting",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 400,
+        "preprocessed": true,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g5-c0",
+      "gen": 5,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.91065,
+      "macro_f1": 0.91065,
+      "accuracy": 0.91314,
+      "auroc": 0.97014,
+      "n_evidence": 3,
+      "model_type": "ensemble",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "decision:threshold=0.32",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "gradient_boosting",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.32,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9106507465991538,
+        "f1_pathogenic": 0.925576779955346,
+        "f1_benign": 0.8957247132429614,
+        "accuracy": 0.9131441806601043,
+        "auroc": 0.9701440723131992,
+        "auprc": 0.9757936585386883,
+        "precision_pathogenic": 0.8947242206235012,
+        "recall_pathogenic": 0.9586330935251799,
+        "pred_pos_rate": 0.6036479444122756,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.062217724887019585,
+        "tp": 3731,
+        "tn": 2577,
+        "fp": 439,
+        "fn": 161,
+        "n_errors": 600,
+        "error_rate": 0.08685581933989578,
+        "ok": true,
+        "error": null,
+        "threshold": 0.32,
+        "fit_seconds": 3.051,
+        "elapsed_s": 3.165,
+        "model_type": "ensemble",
+        "n_evidence": 3,
+        "n_derived": 1,
+        "config_chars": 437,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g9-c0",
+      "gen": 9,
+      "parent": "g3-c0",
+      "origin": "random",
+      "score": 0.90993,
+      "macro_f1": 0.90993,
+      "accuracy": 0.91112,
+      "auroc": 0.96775,
+      "n_evidence": 3,
+      "model_type": "logistic",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "model:ensemble→logistic; decision:class_weight=balanced",
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-241m",
+          "Evo2-1B-Base"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_top3"
+        ],
+        "model": {
+          "type": "logistic",
+          "params": {
+            "C": 0.5406
+          }
+        },
+        "decision": {
+          "threshold": 0.537,
+          "threshold_mode": "fixed",
+          "class_weight": "balanced",
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9099336634588433,
+        "f1_pathogenic": 0.9202597402597402,
+        "f1_benign": 0.8996075866579464,
+        "accuracy": 0.9111175448755067,
+        "auroc": 0.9677452524528312,
+        "auprc": 0.9739143301170958,
+        "precision_pathogenic": 0.9304096638655462,
+        "recall_pathogenic": 0.9103288797533402,
+        "pred_pos_rate": 0.5512449334105385,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06613601667681404,
+        "tp": 3543,
+        "tn": 2751,
+        "fp": 265,
+        "fn": 349,
+        "n_errors": 614,
+        "error_rate": 0.08888245512449335,
+        "ok": true,
+        "error": null,
+        "threshold": 0.537,
+        "fit_seconds": 0.045,
+        "elapsed_s": 0.087,
+        "model_type": "logistic",
+        "n_evidence": 3,
+        "n_derived": 1,
+        "config_chars": 317,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    {
+      "hid": "g4-c1",
+      "gen": 4,
+      "parent": "g2-c0",
+      "origin": "random",
+      "score": 0.90653,
+      "macro_f1": 0.90653,
+      "accuracy": 0.90808,
+      "auroc": 0.96172,
+      "n_evidence": 1,
+      "model_type": "gradient_boosting",
+      "hypothesis": "random edit",
+      "diagnosis": "random",
+      "diff": "evidence-phyloP-241m; decision:threshold_mode=tune",
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 200,
+            "learning_rate": 0.2282,
+            "max_depth": 4,
+            "min_samples_leaf": 488,
+            "l2_regularization": 3.1743
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      },
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9065295837687943,
+        "f1_pathogenic": 0.9185584199050917,
+        "f1_benign": 0.8945007476324971,
+        "accuracy": 0.9080775911986103,
+        "auroc": 0.9617222620160787,
+        "auprc": 0.9639024232499079,
+        "precision_pathogenic": 0.9170294494238156,
+        "recall_pathogenic": 0.9200924974306269,
+        "pred_pos_rate": 0.5652866242038217,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06908531513193641,
+        "tp": 3581,
+        "tn": 2692,
+        "fp": 324,
+        "fn": 311,
+        "n_errors": 635,
+        "error_rate": 0.09192240880138969,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 4.673,
+        "elapsed_s": 4.957,
+        "model_type": "gradient_boosting",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 377,
+        "preprocessed": true,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      }
+    }
+  ],
+  "llm_usage": null,
+  "llm_usage_run": null
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前harness仅使用CADD单一证据，且阈值设定在3.0（接近CADD均值2.59但未充分考虑分布差异），导致对保守性强的良性变异（FP）和保守性弱的致病变异（FN）区分不足。需要引入多证据融合以捕获互补信息，并调整阈值或采用动态校准策略以优化macro-F1。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness仅使用CADD单一证据，且阈值设定在3.0（接近CADD均值2.59但未充分考虑分布差异），导致对保守性强的良性变异（FP）和保守性弱的致病变异（FN）区分不足。需要引入多证据融合以捕获互补信息，并调整阈值或采用动态校准策略以优化macro-F1。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高可靠性的保守性证据（phyloP/GPN-MSA）并采用逻辑回归融合，利用保守性与蛋白质注释的互补性减少单证据噪声，同时通过阈值调整平衡FN/FP。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"GPN-MSA\", \"Evo2-7B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升模型处理非线性关系，引入更多基因组语言模型证据（GENERator系列）以捕获深层序列效应，并启用阈值自动搜索以适配类别不平衡。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"GENERator-v2-3B\", \"Evo2-7B-Base\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.01, 0.99]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 150, \"learning_rate\": 0.05, \"max_depth\": 3, \"min_samples_leaf\": 50}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6073
+}

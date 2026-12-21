@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型使用了6个证据工具，但其中HyenaDNA信号极弱（标准差为2e-06），且部分工具（如phyloP系列）相关性高但可能引入噪声，导致模型在平衡两类F1时略有欠缺（Benign F1 0.9192低于Pathogenic 0.9370）。此外，当前特征集包含较多的原始z分数和一致性特征，可能过于复杂，导致在泛化到dev_eval时存在轻微过拟合或阈值调整空间未充分利用。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型使用了6个证据工具，但其中HyenaDNA信号极弱（标准差为2e-06），且部分工具（如phyloP系列）相关性高但可能引入噪声，导致模型在平衡两类F1时略有欠缺（Benign F1 0.9192低于Pathogenic 0.9370）。此外，当前特征集包含较多的原始z分数和一致性特征，可能过于复杂，导致在泛化到dev_eval时存在轻微过拟合或阈值调整空间未充分利用。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除噪声源HyenaDNA并精简证据集合至高信噪比的核心工具（CADD + 几个强LLM/保守性指标），同时增加正则化以防止过拟合，提升Benign类的识别能力。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"phyloP-100v\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前macro-F1瓶颈在于Benign F1较低，可能是阈值未针对特定类别误差充分优化，或者概率校准不足。启用概率校准以修正输出分布的偏斜，并重新调整阈值以优化宏观F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4995
+}

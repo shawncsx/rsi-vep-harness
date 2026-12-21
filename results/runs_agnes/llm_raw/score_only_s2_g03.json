@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "模型存在欠拟合与特征尺度失配风险：GB树模型虽然能捕捉非线性，但各工具量纲差异巨大（如CADD与phyloP），未标准化导致特征贡献度不均；且固定阈值0.5未针对macro-F1进行微调，导致良性类F1略低于致病类。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"模型存在欠拟合与特征尺度失配风险：GB树模型虽然能捕捉非线性，但各工具量纲差异巨大（如CADD与phyloP），未标准化导致特征贡献度不均；且固定阈值0.5未针对macro-F1进行微调，导致良性类F1略低于致病类。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入z-score标准化以统一不同量纲工具的特征尺度，并启用阈值自动搜索以优化macro-F1平衡，消除固定阈值带来的偏差。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"替换为集成模型以增强鲁棒性并减少单棵树过拟合风险，同时添加秩变换处理长尾分布，利用概率校准进一步改善决策边界。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0,\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5080
+}

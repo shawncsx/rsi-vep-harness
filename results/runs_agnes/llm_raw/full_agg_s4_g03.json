@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型（高正则化梯度提升）与特征集组合在 dev_eval 上已接近平台，但 FN 样本在多个保守性证据（phyloP, GPN-MSA）上得分偏低，FP 样本在多个 LM 证据上得分偏高。主要缺陷在于未能充分利用证据间的冗余与互补性，特别是缺乏对高方差 LM 证据的鲁棒聚合，且高正则化可能抑制了非线性交互效应。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型（高正则化梯度提升）与特征集组合在 dev_eval 上已接近平台，但 FN 样本在多个保守性证据（phyloP, GPN-MSA）上得分偏低，FP 样本在多个 LM 证据上得分偏高。主要缺陷在于未能充分利用证据间的冗余与互补性，特别是缺乏对高方差 LM 证据的鲁棒聚合，且高正则化可能抑制了非线性交互效应。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除噪声极大的 HyenaDNA 证据并增加鲁棒的统计派生特征（如 z_max, vote_pos_1），让模型更依赖一致性较高的证据子集，从而减少由单一异常分数导致的误判。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"rank_mean\",\n            \"z_max\",\n            \"vote_pos_1\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树参数（max_iter=400, l2=2.0）可能过于保守，导致欠拟合。尝试使用集成模型（ensemble）结合逻辑回归（线性交互）和随机森林（非线性交互），以更灵活的方式捕捉不同工具间的互补关系，降低对单一复杂模型过拟合或欠拟合的风险。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0,\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6035
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 9,
+  "parent": "g4-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在 F1(benign) 上存在瓶颈（0.9189 vs 0.9363），且 AUROC(0.979) 与 macro-F1(0.9276) 之间存在较大差距，表明线性特征融合（z-score 均值/离散度）可能限制了区分度。同时，部分工具（如 Evo2-7B 与 Evo2-7B-Base）存在高度冗余，稀释了有效信息密度。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在 F1(benign) 上存在瓶颈（0.9189 vs 0.9363），且 AUROC(0.979) 与 macro-F1(0.9276) 之间存在较大差距，表明线性特征融合（z-score 均值/离散度）可能限制了区分度。同时，部分工具（如 Evo2-7B 与 Evo2-7B-Base）存在高度冗余，稀释了有效信息密度。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"去除高度冗余的 Evo2 基础/指令版本，引入稳健的特征变换（分位数截尾）以抑制离群点对树模型叶子节点的干扰，并增加树的分裂深度以提升对良性类（benign）中复杂边界模式的捕捉能力。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"Evo2-7B-Base\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.05,\n            0.95\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.5\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升模型可能对噪声敏感，尝试切换到随机森林集成，利用其对特征变换的不敏感性和随机性来降低过拟合风险。同时，增加派生特征 `z_range`（最大值减最小值）以显式表达证据间的一致性/不一致性，并调整阈值模式为固定 0.5 以观察校准概率的稳定性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_min\",\n            \"z_std\",\n            \"vote_pos_1\",\n            \"rank_mean\"\n          ]\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.5\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5152
+}

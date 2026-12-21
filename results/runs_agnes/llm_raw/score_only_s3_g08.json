@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g4-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 random_forest 不支持参数 max_features；允许：['n_estimators', 'max_depth', 'min_samples_leaf']"
+  ],
+  "diagnosis": "当前模型过度依赖基于Z分数的一致性特征（如vote_pos, z_std），导致在保守性评分（phyloP/phastCons）与深度学习分数（Evo2/GENERator）量纲不同步时，对少数“高致病但低保守”或“低致病但高保守”的边缘案例误判；同时AUROC与F1的差距较小，表明模型已接近数据固有噪声上限，需通过变换分数分布形态（Rank Transform）来增强线性可分性并抑制长尾噪声。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型过度依赖基于Z分数的一致性特征（如vote_pos, z_std），导致在保守性评分（phyloP/phastCons）与深度学习分数（Evo2/GENERator）量纲不同步时，对少数“高致病但低保守”或“低致病但高保守”的边缘案例误判；同时AUROC与F1的差距较小，表明模型已接近数据固有噪声上限，需通过变换分数分布形态（Rank Transform）来增强线性可分性并抑制长尾噪声。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"将预处理从Z-score切换为Rank Transform，以统一15个不同量纲工具的分布形态，消除深度学习打分的长尾效应，使模型能更稳健地利用跨工具一致性特征。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.5\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型在平衡类别上表现略弱（F1_benign < F1_path），且固定阈值0.53可能不是最优；尝试切换为随机森林以利用其非参数特性捕捉非线性交互，并配合校准与阈值微调来最大化Macro-F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 500,\n              \"max_depth\": 15,\n              \"min_samples_leaf\": 20,\n              \"max_features\": \"sqrt\"\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.48\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": false\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5152
+}

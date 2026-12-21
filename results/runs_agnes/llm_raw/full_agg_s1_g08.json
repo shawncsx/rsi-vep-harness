@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g6-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 已接近性能平台，主要瓶颈在于模型对 15 维证据中的冗余和噪声特征缺乏充分正则化，且集成中随机森林权重偏高可能平滑了梯度提升模型捕捉非线性交互的优势。此外，部分证据工具（如 HyenaDNA）方差极小，对模型贡献接近噪声。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 已接近性能平台，主要瓶颈在于模型对 15 维证据中的冗余和噪声特征缺乏充分正则化，且集成中随机森林权重偏高可能平滑了梯度提升模型捕捉非线性交互的优势。此外，部分证据工具（如 HyenaDNA）方差极小，对模型贡献接近噪声。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除方差极低的 HyenaDNA 证据并降低随机森林权重、增强梯度提升模型权重，让模型更依赖能区分 FN/FP 的高信号非线性特征（如 Evo2-7B 和 GPN-MSA），从而提升对边缘案例的判别力。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"random_forest\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.4,\n              \"C\": 1.0,\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"引入 rank_mean 派生特征以捕捉证据工具的整体一致性排名，并将预处理改为标准正态化以稳定 MLP 或线性模型的数值尺度，尝试用更强的线性可分性捕捉被非线性模型忽略的微弱信号。\",\n      \"ops\": [\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"z_top3\",\n            \"z_std\",\n            \"rank_mean\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 5.0\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6058
+}

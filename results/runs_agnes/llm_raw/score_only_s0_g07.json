@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g5-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前线性模型在接近平台期的性能受限于高维基因组语言模型特征中的噪声与多重共线性，导致泛化误差略高；增加非线性交互或正则化更强的非线性模型，以及引入更多互补的保守性证据，可能进一步降低 FN/FP。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前线性模型在接近平台期的性能受限于高维基因组语言模型特征中的噪声与多重共线性，导致泛化误差略高；增加非线性交互或正则化更强的非线性模型，以及引入更多互补的保守性证据，可能进一步降低 FN/FP。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"逻辑回归无法捕捉特征间的非线性交互效应，且对高维噪声敏感；引入正则化的梯度提升模型（Gradient Boosting）通常能更好地处理此类特征，同时保留所有现有证据。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"NT-v2\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前证据集中缺少 Nucleotide Transformer 系列，补充这一类基于 DNA 序列的模型能增加证据多样性；同时尝试集成学习（Ensemble）结合逻辑回归和随机森林，以平衡线性与树模型的优缺点，提升稳定性。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"NT\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0,\n              \"max_iter\": 200\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4851
+}

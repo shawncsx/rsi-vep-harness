@@ -1,0 +1,17 @@
+{
+  "gen": 5,
+  "parent": "g4-c1",
+  "method": "full_agg",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：evidence 中不存在 HyenaDNA",
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "模型对保守性证据过度敏感导致FP偏高（如GPN-MSA, phyloP在FP集均值显著更高），且缺乏对噪声证据（如HyenaDNA）的过滤，导致决策边界被拉宽。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness在F1(benign)上表现较差（0.9155 vs 0.9351），且FP数量（268）略高于FN（239），表明模型在区分高一致性证据下的良性变异方面存在不足。现有梯度提升模型深度较浅（max_depth=3）且正则化较强，可能限制了其捕捉复杂交互特征（如跨工具一致性 z_std）的能力，而HyenaDNA信号噪声极大且无区分度，正在干扰决策。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除噪声证据（HyenaDNA）并增加模型复杂度（加深梯度提升树），让模型更好地学习跨工具一致性特征（z_std）和高分辨率证据的交互，从而减少因个别工具误报导致的FP。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型可能存在概率校准偏差，导致阈值搜索（tune模式）并非全局最优。启用Isotonic校准可以修正概率分布，特别是对于边界样本，同时移除NT-v2（其FN/FP表现均不理想且与其他NT系工具冗余）以提升特征信噪比。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"NT-v2\"},\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"模型对保守性证据过度敏感导致FP偏高（如GPN-MSA, phyloP在FP集均值显著更高），且缺乏对噪声证据（如HyenaDNA）的过滤，导致决策边界被拉宽。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除冗余且无用的证据HyenaDNA（均值接近0，波动极小），并移除表现较差的NT-v2（在FN集显著偏低，FP集却偏高，方向性较差），以降噪并提升泛化性。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"NT-v2\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前Gradient Boosting可能过拟合了个别噪声特征，改用更稳健的Random Forest模型，并移除低信噪比的NT-v2证据，利用集成学习的稳定性减少FP。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"NT-v2\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6148
+}

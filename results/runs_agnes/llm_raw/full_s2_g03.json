@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g2-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在 CADD 低分但进化保守性或 GPN-MSA 高分的区域存在假阴性，同时对 CADD 中等分数区域存在假阳性，表明当前特征空间未能充分捕获不同工具间的互补信息，且模型可能过度依赖 CADD 等强工具而忽略了多工具一致性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在 CADD 低分但进化保守性或 GPN-MSA 高分的区域存在假阴性，同时对 CADD 中等分数区域存在假阳性，表明当前特征空间未能充分捕获不同工具间的互补信息，且模型可能过度依赖 CADD 等强工具而忽略了多工具一致性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入跨工具一致性派生特征（如 z_std, vote_pos_1）有助于区分“单一工具高分但其他工具低分”的噪声样本与“多工具一致高分”的真正致病样本，从而减少 FP 并改善 FN 中因 CADD 低分导致的漏检。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\", \"vote_pos_1\", \"rank_mean\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树深度较浅且正则化较强，可能欠拟合于捕捉复杂的非线性交互；切换至随机森林或增加集成模型的复杂度，并调整阈值以平衡 F1，可能提升对边界样本的判别力。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 400, \"max_depth\": 15, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6226
+}

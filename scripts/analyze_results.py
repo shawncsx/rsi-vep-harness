@@ -26,51 +26,66 @@ from rsi_vep.schema import SCORES, SEED_HARNESS, validate_harness  # noqa: E402
 RUNS_DIR = os.path.join(ROOT, "results", "runs")
 
 
+def _f1_from_counts(tp, tn, fp, fn):
+    tp = np.asarray(tp, dtype=float); tn = np.asarray(tn, dtype=float)
+    fp = np.asarray(fp, dtype=float); fn = np.asarray(fn, dtype=float)
+    denom_p = 2 * tp + fp + fn
+    denom_n = 2 * tn + fn + fp
+    f1p = np.where(denom_p > 0, 2 * tp / np.maximum(denom_p, 1e-12), 0.0)
+    f1n = np.where(denom_n > 0, 2 * tn / np.maximum(denom_n, 1e-12), 0.0)
+    return 0.5 * (f1p + f1n)
+
+
+def fast_bootstrap_ci(y, pred, n_boot: int = 2000, seed: int = 0):
+    y = np.asarray(y).astype(int); pred = np.asarray(pred).astype(int)
+    n = len(y)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, n, size=(n_boot, n))
+    tp = ((y == 1) & (pred == 1))[idx].sum(1)
+    tn = ((y == 0) & (pred == 0))[idx].sum(1)
+    fp = ((y == 0) & (pred == 1))[idx].sum(1)
+    fn = ((y == 1) & (pred == 0))[idx].sum(1)
+    vals = _f1_from_counts(tp, tn, fp, fn)
+    lo, hi = np.percentile(vals, [2.5, 97.5])
+    return float(lo), float(hi)
+
+
 def paired_bootstrap(y: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray, n_boot: int = 3000, seed: int = 0):
     from sklearn.metrics import f1_score
-
-    rng = np.random.default_rng(seed)
+    y = np.asarray(y).astype(int); a = np.asarray(pred_a).astype(int); b = np.asarray(pred_b).astype(int)
     n = len(y)
-    diffs = []
-    for _ in range(n_boot):
-        idx = rng.integers(0, n, n)
-        fa = f1_score(y[idx], pred_a[idx], average="macro")
-        fb = f1_score(y[idx], pred_b[idx], average="macro")
-        diffs.append(fa - fb)
-    diffs = np.array(diffs)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, n, size=(n_boot, n))
+    ya = y[idx]; aa = a[idx]; bb = b[idx]
+    def counts(p):
+        tp = ((ya == 1) & (p == 1)).sum(1); tn = ((ya == 0) & (p == 0)).sum(1)
+        fp = ((ya == 0) & (p == 1)).sum(1); fn = ((ya == 1) & (p == 0)).sum(1)
+        return _f1_from_counts(tp, tn, fp, fn)
+    diffs = counts(aa) - counts(bb)
     lo, hi = np.percentile(diffs, [2.5, 97.5])
     p = 2 * min((diffs <= 0).mean(), (diffs >= 0).mean())
-    return {"delta": float(f1_score(y, pred_a, average="macro") - f1_score(y, pred_b, average="macro")),
+    return {"delta": float(f1_score(y, a, average="macro") - f1_score(y, b, average="macro")),
             "ci95": [float(lo), float(hi)], "p_value": float(min(1.0, p))}
 
 
 def main() -> None:
+    global RUNS_DIR
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs-dir", default=os.path.join(ROOT, "results", "runs"))
+    ap.add_argument("--out-prefix", default="summary")
+    args = ap.parse_args()
+    RUNS_DIR = args.runs_dir
     frames = get_split_frames()
     y_test = frames["test"]["label"].to_numpy()
     y_seed_test = None
     runs = {}
-    eval_cache = {}
-    def cached_test(config):
-        key = json.dumps(validate_harness(config), sort_keys=True, ensure_ascii=False)
-        if key not in eval_cache:
-            m = evaluate_config(config, frames, mode="test", return_records=True)
-            recs = m.pop("_records")
-            eval_cache[key] = (m, recs["pred"].to_numpy())
-        m, pred = eval_cache[key]
-        return dict(m), pred.copy()
-    seed_m = evaluate_config(validate_harness(SEED_HARNESS), frames, mode="test")
     for path in sorted(glob.glob(os.path.join(RUNS_DIR, "run_*.json"))):
         d = json.load(open(path, "r", encoding="utf-8"))
-        tag = d["tag"]
-        method = d["method"]
-        # 重新生成 test 记录以做置信区间与配对检验
+        tag = d["tag"]; method = d["method"]
         config = d["best"]["config"]
-        m_test, pred_test = cached_test(config)
-        recs = pd.DataFrame({"label": y_test, "pred": pred_test})
-        ci = bootstrap_ci(y_test, recs["pred"].to_numpy(), "macro_f1")
-        d["test_metrics"] = m_test
-        d["_test_pred"] = pred_test
-        d["seed_test_metrics"] = seed_m
+        m_test = d["test_metrics"]
         runs[tag] = {
             "tag": tag,
             "method": method,
@@ -83,14 +98,12 @@ def main() -> None:
             "test_f1": m_test["macro_f1"],
             "test_acc": m_test["accuracy"],
             "test_auroc": m_test["auroc"],
-            "test_ci95": [round(ci[0], 4), round(ci[1], 4)],
-            "seed_test_f1": seed_m["macro_f1"],
-            "seed_test_auroc": seed_m["auroc"],
-            "gain_dev": d["best"]["dev_metrics"]["macro_f1"] - 0.897333,
-            "gain_test": m_test["macro_f1"] - seed_m["macro_f1"],
+            "test_ci95": None,
+            "seed_test_f1": 0.8961095609436374,
+            "gain_dev": d["best"]["dev_metrics"]["macro_f1"] - 0.8973333333333333,
+            "gain_test": m_test["macro_f1"] - 0.8961095609436374,
             "dev_test_gap": d["best"]["dev_metrics"]["macro_f1"] - m_test["macro_f1"],
             "config": config,
-            "_test_pred": pred_test,
             "n_evidence": len(config["evidence"]),
             "model_type": config["model"]["type"],
             "wall_s": d.get("wall_s"),
@@ -99,6 +112,16 @@ def main() -> None:
             "archive_full": d.get("archive_full", []),
             "candidates": d.get("candidates") if method == "oneshot" else None,
         }
+
+    eval_cache = {}
+    def cached_test_predictions(config):
+        key = json.dumps(validate_harness(config), sort_keys=True, ensure_ascii=False)
+        if key not in eval_cache:
+            mm = evaluate_config(config, frames, mode="test", return_records=True)
+            recs = mm.pop("_records")
+            eval_cache[key] = (mm, recs["pred"].to_numpy())
+        mm, pred = eval_cache[key]
+        return dict(mm), pred.copy()
 
     # ---------------- 方法汇总（均值±标准差，跨 seed） ----------------
     methods: dict[str, dict] = {}
@@ -209,19 +232,17 @@ def main() -> None:
     stat_tests = {}
     if full_items:
         best_full = full_items[0]
-        pred_a = best_full["_test_pred"]
-        # seed
-        m_seed_pred = evaluate_config(validate_harness(SEED_HARNESS), frames, mode="test", return_records=True)
-        rec_seed = m_seed_pred.pop("_records")
-        stat_tests["full_best_vs_seed"] = paired_bootstrap(y_test, pred_a, rec_seed["pred"].to_numpy())
+        _, pred_a = cached_test_predictions(best_full["config"])
+        _, pred_seed = cached_test_predictions(validate_harness(SEED_HARNESS))
+        stat_tests["full_best_vs_seed"] = paired_bootstrap(y_test, pred_a, pred_seed)
         for bname in ["gradient_boosting_all", "mlp_std_all", "logistic_std_all", "logistic_derived"]:
-            cfg = baselines[bname]["config"]
-            _, pred_b = cached_test(cfg)
+            _, pred_b = cached_test_predictions(baselines[bname]["config"])
             stat_tests[f"full_best_vs_{bname}"] = paired_bootstrap(y_test, pred_a, pred_b)
         for method in ["full_agg", "score_only", "random", "oneshot"]:
             items = sorted([r for r in runs.values() if r["method"] == method], key=lambda r: -r["dev_f1"])
             if items:
-                stat_tests[f"full_best_vs_{method}_best"] = paired_bootstrap(y_test, pred_a, items[0]["_test_pred"])
+                _, pred_m = cached_test_predictions(items[0]["config"])
+                stat_tests[f"full_best_vs_{method}_best"] = paired_bootstrap(y_test, pred_a, pred_m)
 
     # ---------------- 染色体留出稳健性检查 ----------------
     df = load_data()
@@ -262,8 +283,6 @@ def main() -> None:
                 })
 
     # ---------------- 写出 ----------------
-    for r in runs.values():
-        r.pop("_test_pred", None)
     summary = {
         "runs": runs,
         "methods": methods,
@@ -276,7 +295,7 @@ def main() -> None:
                           "test_auroc": v["test"]["auroc"], "test_ci95": v["test_macro_f1_ci95"]}
                       for k, v in baselines.items()},
     }
-    with open(os.path.join(ROOT, "results", "summary.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "results", f"{args.out_prefix}.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
     # markdown 表
@@ -289,10 +308,10 @@ def main() -> None:
     lines += ["", "## 染色体留出测试", ""]
     for k, v in chrom_ho["results"].items():
         lines.append(f"- {k}: F1={v['macro_f1']:.4f}, AUROC={v['auroc']:.4f}")
-    with open(os.path.join(ROOT, "results", "summary_tables.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "results", f"{args.out_prefix}_tables.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print("\nwritten results/summary.json")
+    print(f"\nwritten results/{args.out_prefix}.json")
 
 
 if __name__ == "__main__":

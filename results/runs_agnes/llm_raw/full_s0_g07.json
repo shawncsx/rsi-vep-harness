@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 ensemble 不支持参数 min_samples_leaf；允许：['member_a', 'member_b', 'weight_a', 'C', 'max_iter', 'learning_rate', 'max_depth']"
+  ],
+  "diagnosis": "当前基于梯度提升模型的harness在阈值调优后（0.5204）的macro-F1已接近平台期（0.9279 vs 归档最优0.9290），主要缺陷在于模型对基因组语言模型（GPM）类证据（GPN-MSA, Evo, GENERator）与进化保守性证据（phyloP, phastCons）的交互特征利用不充分，导致高一致性但低预测概率的边缘样本（如FN样本中phyloP和GPM均较高但CADD较低，或FP样本中GPM异常高）判别力受限。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前基于梯度提升模型的harness在阈值调优后（0.5204）的macro-F1已接近平台期（0.9279 vs 归档最优0.9290），主要缺陷在于模型对基因组语言模型（GPM）类证据（GPN-MSA, Evo, GENERator）与进化保守性证据（phyloP, phastCons）的交互特征利用不充分，导致高一致性但低预测概率的边缘样本（如FN样本中phyloP和GPM均较高但CADD较低，或FP样本中GPM异常高）判别力受限。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过增加正则化并降低学习率来减轻GBM模型在15维特征空间中的过拟合，特别是针对GPM工具的高噪声特征，从而提升泛化能力，使模型对边界样本的概率分布更平滑，配合阈值调优可能带来微小提升。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 250,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 60,\n              \"l2_regularization\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"移除表现极差且方差极小的HyenaDNA（std=2e-6，几乎无信息量）和可能引入噪声的旧版NT，仅保留高信息量的GPM和保守性证据，并切换到集成模型（逻辑回归+随机森林）以利用线性可分性和非线性互补性，同时增加派生特征中的一致性指标（如vote_pos_2, z_std）来辅助边界判断。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT-v2\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"vote_pos_2\",\n            \"vote_neg_1\",\n            \"z_max\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"random_forest\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.4,\n              \"C\": 1.0,\n              \"max_iter\": 200,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 50\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6302
+}

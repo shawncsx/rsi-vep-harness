@@ -1,0 +1,27 @@
+{
+  "evidence": [
+    "CADD"
+  ],
+  "preprocess": {
+    "standardize": false,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [],
+  "model": {
+    "type": "gradient_boosting",
+    "params": {
+      "max_iter": 200,
+      "learning_rate": 0.08,
+      "max_depth": 4,
+      "min_samples_leaf": 192,
+      "l2_regularization": 1.3597
+    }
+  },
+  "decision": {
+    "threshold": 0.332,
+    "threshold_mode": "fixed",
+    "class_weight": "balanced",
+    "calibrate": false
+  }
+}

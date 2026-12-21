@@ -1,0 +1,30 @@
+{
+  "evidence": [
+    "CADD",
+    "phastCons-100v"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": true,
+    "clip": null
+  },
+  "derived": [],
+  "model": {
+    "type": "ensemble",
+    "params": {
+      "member_a": "logistic",
+      "member_b": "gradient_boosting",
+      "weight_a": 0.5,
+      "C": 1.0,
+      "max_iter": 200,
+      "learning_rate": 0.08,
+      "max_depth": 4
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

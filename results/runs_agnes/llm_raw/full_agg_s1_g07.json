@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g6-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 的 F1(benign) 低于 F1(pathogenic)，表明假阳性（FP）略多于假阴性（FN）。统计显示在 FP 子集中，CADD、phyloP 及多个基础模型分数偏高，而 NT-v2 和 HyenaDNA 在 FP 中并未显著升高（甚至偏低），但 NT-v2 在 FN 中显著偏低。目前的 rank_transform 和 500 轮 boosting 可能过度拟合了某些噪声工具的分布，或者未能充分区分“保守性高分但功能良性”的变异与“功能致病”的变异。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 的 F1(benign) 低于 F1(pathogenic)，表明假阳性（FP）略多于假阴性（FN）。统计显示在 FP 子集中，CADD、phyloP 及多个基础模型分数偏高，而 NT-v2 和 HyenaDNA 在 FP 中并未显著升高（甚至偏低），但 NT-v2 在 FN 中显著偏低。目前的 rank_transform 和 500 轮 boosting 可能过度拟合了某些噪声工具的分布，或者未能充分区分“保守性高分但功能良性”的变异与“功能致病”的变异。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除低信噪比或冗余证据（HyenaDNA, NT-v2），并增加正则化强度来抑制假阳性，同时引入更多派生特征（如投票机制）以捕捉工具间的一致性，从而提升 benign 类的 F1。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"NT-v2\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"z_top3\",\n            \"vote_pos_1\",\n            \"vote_neg_1\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设当前的 rank_transform 掩盖了分数的高斯分布特性，且 boosting 模型的复杂度导致了对 FP 子集中高保守性变异的过拟合。尝试切换至随机森林模型，利用其内置的特征选择机制和 bagging 特性，同时保留所有证据但通过调整树深和叶子节点数量来平衡 FP 和 FN。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 500,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6081
+}

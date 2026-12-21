@@ -1,0 +1,12 @@
+{
+  "gen": 10,
+  "parent": "g6-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在保守性指标（phyloP/GPN-MSA）极高但基因组基础模型（Evo2/GENERator/NT）打分为负的变异上产生大量假阳性，且在多序列保守性中等但基础模型高分的变异上产生大量假阴性，说明特征间的非线性交互与尺度冲突未被充分处理。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在保守性指标（phyloP/GPN-MSA）极高但基因组基础模型（Evo2/GENERator/NT）打分为负的变异上产生大量假阳性，且在多序列保守性中等但基础模型高分的变异上产生大量假阴性，说明特征间的非线性交互与尺度冲突未被充分处理。\",\n  \"candidates\": [\n    {\n     \"hypothesis\": \"引入跨工具的秩变换一致性特征（rank_transform）以消除不同基础模型分数量纲和异常值的影响，并增加L2正则化防止模型对单一工具（如CADD）过拟合，从而提升对边界样本的判别力。\",\n     \"ops\": [\n      {\n       \"op\": \"set_preprocess\",\n       \"key\": \"rank_transform\",\n       \"value\": true\n      },\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"gradient_boosting\",\n        \"params\": {\n         \"max_iter\": 500,\n         \"learning_rate\": 0.05,\n         \"max_depth\": 5,\n         \"min_samples_leaf\": 20,\n         \"l2_regularization\": 1.0\n        }\n       }\n      },\n      {\n       \"op\": \"set_decision\",\n       \"key\": \"threshold_mode\",\n       \"value\": \"tune\"\n      }\n     ]\n    },\n    {\n     \"hypothesis\": \"当前错误主要由基础模型（NT/Evo2/GENERator）的噪声导致，使用集成模型（Ensemble）结合逻辑回归（线性基线）和随机森林（捕捉交互项）可以比单一梯度提升树更稳健地处理噪声特征，从而降低对异常保守性打分的误判。\",\n     \"ops\": [\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"ensemble\",\n        \"params\": {\n         \"member_a\": \"logistic\",\n         \"member_b\": \"random_forest\",\n         \"weight_a\": 0.4,\n         \"C\": 1.0,\n         \"max_iter\": 200,\n         \"learning_rate\": 0.08,\n         \"max_depth\": 10\n        }\n       }\n      },\n      {\n       \"op\": \"set_decision\",\n       \"key\": \"calibrate\",\n       \"value\": true\n      }\n     ]\n    }\n   ]\n  }"
+  ],
+  "prompt_chars": 6328
+}

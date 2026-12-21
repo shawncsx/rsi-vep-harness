@@ -1,0 +1,14 @@
+{
+  "gen": 2,
+  "parent": "g1-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：ensemble.member_a 只能是 logistic 或 random_forest"
+  ],
+  "diagnosis": "当前模型未对证据进行标准化，且缺失部分高价值基因组基础模型证据（如更大的3B版本及不同架构的Evo2/NT v1），导致线性模型或基础模型无法有效捕捉不同尺度下变异致病性的复杂非线性特征，影响判别边界。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型未对证据进行标准化，且缺失部分高价值基因组基础模型证据（如更大的3B版本及不同架构的Evo2/NT v1），导致线性模型或基础模型无法有效捕捉不同尺度下变异致病性的复杂非线性特征，影响判别边界。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前证据集不完整，且缺乏标准化会削弱线性组合与集成模型对多工具差异的利用能力。引入更多高维基因组基础模型，并加入标准化以提升融合效果。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"NT-v2\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"单模梯度提升模型可能存在过拟合或线性边界偏差。引入异质集成（梯度提升与随机森林）以平滑决策边界，增强对异常变异（长尾分布）的鲁棒性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"gradient_boosting\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-3B\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4923
+}

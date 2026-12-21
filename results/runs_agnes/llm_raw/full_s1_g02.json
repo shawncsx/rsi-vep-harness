@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型（C=0.5 的逻辑回归）与固定的 0.45 阈值在 dev 上产生较多 FP（342）相对较少 FN（206），且 AUROC 已达 0.9765，说明主要瓶颈在于分类阈值未针对类别不平衡与错误代价进行最优化；同时，当前 evidence 集合仅包含 5 个工具，未充分利用所有 15 个打分器中可能具有互补信息的模型类特征（如大参数 GENERator、Evo2 系列），导致信息冗余/缺失可能限制了边界锐度。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型（C=0.5 的逻辑回归）与固定的 0.45 阈值在 dev 上产生较多 FP（342）相对较少 FN（206），且 AUROC 已达 0.9765，说明主要瓶颈在于分类阈值未针对类别不平衡与错误代价进行最优化；同时，当前 evidence 集合仅包含 5 个工具，未充分利用所有 15 个打分器中可能具有互补信息的模型类特征（如大参数 GENERator、Evo2 系列），导致信息冗余/缺失可能限制了边界锐度。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"FP 占主导，说明固定 0.45 阈值在类别不平衡下并非最优宏 F1 工作点；启用 threshold_mode='tune' 在训练集上搜索最大化 macro-F1 的阈值，应在不改变特征/模型表达力的前提下直接纠正阈值偏移并减少 FP 与 FN 的不平衡。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前证据集合仅 5 个工具，可能遗漏了对保守性与蛋白注释具有互补信号的其他工具；将证据扩展为全部 15 个打分器，并保留 rank_mean 与 z_std 等一致性派生特征，可提升可分性并降低对单一工具噪声的敏感度。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT\",\n            \"NT-v2\",\n            \"HyenaDNA\",\n            \"Evo2-1B-Base\",\n            \"Evo2-7B-Base\",\n            \"Evo2-7B\",\n            \"GENERator-1B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-1B\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"rank_mean\",\n            \"z_std\"\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6102
+}

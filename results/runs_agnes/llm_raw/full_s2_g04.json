@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在保守性特征（phyloP/GPN）与基因组语言模型特征之间融合不够，导致高保守性但低LM信号的良性变异（FP）以及高LM信号但保守性不充分的致病变异（FN）判读错误；且固定阈值0.5未针对macro-F1最优，可能偏离真实最优决策边界。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在保守性特征（phyloP/GPN）与基因组语言模型特征之间融合不够，导致高保守性但低LM信号的良性变异（FP）以及高LM信号但保守性不充分的致病变异（FN）判读错误；且固定阈值0.5未针对macro-F1最优，可能偏离真实最优决策边界。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过启用概率校准（isotonic）并保留阈值调优模式，使模型输出更接近真实致病概率，从而在宏观F1意义上选择更优阈值；校准可减小因特征异质性造成的概率失准，尤其改善FP/FN的边界样本。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"用更简单的逻辑回归替代梯度提升，减少复杂交互带来的过拟合噪声，并加入z_max与vote_pos_2等更直接的跨证据一致性特征，增强对“多工具同向信号”的敏感度，改善因单一保守性高而LM弱（或反之）导致的错误。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"z_max\",\n            \"vote_pos_1\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6302
+}

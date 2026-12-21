@@ -1,0 +1,42 @@
+{
+  "evidence": [
+    "CADD",
+    "phyloP-100v",
+    "phyloP-241m",
+    "phastCons-100v",
+    "GPN-MSA",
+    "Evo2-1B-Base",
+    "Evo2-7B-Base",
+    "Evo2-7B",
+    "GENERator-1B",
+    "GENERator-3B",
+    "GENERator-v2-1B",
+    "GENERator-v2-3B"
+  ],
+  "preprocess": {
+    "standardize": false,
+    "rank_transform": true,
+    "clip": null
+  },
+  "derived": [
+    "z_max",
+    "z_mean",
+    "z_std",
+    "rank_mean",
+    "vote_pos_1"
+  ],
+  "model": {
+    "type": "random_forest",
+    "params": {
+      "n_estimators": 300,
+      "max_depth": 12,
+      "min_samples_leaf": 10
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

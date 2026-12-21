@@ -1,0 +1,18 @@
+{
+  "gen": 8,
+  "parent": "g4-c0",
+  "method": "full",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：模型 mlp 不支持参数 learning_rate_init；允许：['hidden', 'alpha', 'max_iter']",
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "HyenaDNA 在可用工具列表中不存在且其数值无区分度（std≈0），属于噪声源；同时模型复杂度不足导致对保守性与蛋白注释强相关的变异误判（FP），需要简化证据集并引入更稳健的非线性集成模型。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness受限于特征集过窄（缺少关键的跨工具一致性特征如z_max、vote_pos_2、z_top3）和未利用低可靠性/无信息量工具（HyenaDNA、phastCons），且梯度提升模型未充分利用已标准化但缺失的强判别性特征，导致在边界样本（FN概率0.015-0.32，FP概率0.64-0.94）上区分度不足。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"补充缺失的高判别力派生特征（z_max, vote_pos_2, z_top3）并移除无信息量的HyenaDNA，提升跨工具一致性捕捉能力，直接修复边界样本的FN/FP混淆\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\", \"z_max\", \"vote_pos_1\", \"vote_pos_2\", \"z_top3\", \"rank_mean\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"切换至带隐层单元的MLP模型族，增强对非线性特征交互（如CADD与phyloP的交互、GPN-MSA与NT-v2的互补性）的拟合能力，配合更精细的阈值调优，突破GBM在局部噪声上的平台期\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"mlp\", \"params\": {\"hidden\": [128, 64, 32], \"alpha\": 0.0001, \"max_iter\": 500, \"learning_rate_init\": 0.001}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"HyenaDNA 在可用工具列表中不存在且其数值无区分度（std≈0），属于噪声源；同时模型复杂度不足导致对保守性与蛋白注释强相关的变异误判（FP），需要简化证据集并引入更稳健的非线性集成模型。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"HyenaDNA 是无用特征，移除它能减少噪声干扰；同时当前 Gradient Boosting 对 FP 控制不佳，切换为 Ensemble 模型（Logistic + RF）利用线性关系的先验知识来抑制虚假正例。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.6\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"FP 样本中 CADD 和 GPN-MSA 依然很高，表明单一线性特征加权可能失效，且 MLP 能捕捉非线性的抑制关系。移除无用的 HyenaDNA，并切换到 MLP 模型，通过隐藏层学习工具间的交互效应以降低 FP。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"mlp\",\n            \"params\": {\n              \"hidden\": [\n                128,\n                64\n              ],\n              \"alpha\": 0.01\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6296
+}

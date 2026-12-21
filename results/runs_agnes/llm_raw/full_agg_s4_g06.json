@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前harness在FN子集上主要证据（如phyloP-100v, CADD）得分偏低导致漏判，且FP子集上部分工具（如GENERator系列）得分偏高导致误判；现有模型对极端值和分布差异的鲁棒性不足，且缺乏对工具间一致性的非线性交互建模。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness在FN子集上主要证据（如phyloP-100v, CADD）得分偏低导致漏判，且FP子集上部分工具（如GENERator系列）得分偏高导致误判；现有模型对极端值和分布差异的鲁棒性不足，且缺乏对工具间一致性的非线性交互建模。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入分位截尾（clip）预处理以抑制高噪声工具（如GENERator、GPN-MSA）在FP区域的长尾效应，同时保留z_mean和rank_mean以增强跨工具一致性判断，从而降低FP率。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"rank_mean\", \"z_std\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用随机森林替代梯度提升树，利用其更强的非线性交互捕捉能力和对离群值的鲁棒性，结合更严格的剪枝（min_samples_leaf）和深度限制，以平衡FN与FP的召回率，提升macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 8, \"min_samples_leaf\": 50}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.5}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6035
+}

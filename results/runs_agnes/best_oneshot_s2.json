@@ -1,0 +1,30 @@
+{
+  "evidence": [
+    "CADD",
+    "GPN-MSA",
+    "Evo2-7B-Base",
+    "GENERator-v2-3B"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [],
+  "model": {
+    "type": "gradient_boosting",
+    "params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "l2_regularization": 0.0
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

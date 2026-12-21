@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前harness主要缺陷在于：(1) 模型使用random_forest可能因过度拟合高维特征导致泛化能力不足，且对边界样本区分度不够；(2) 阈值策略采用'fixed'模式且阈值为0.5，但数据显示阳性率约56%，应使用'tune'模式在训练集上自动优化macro-F1阈值以提升平衡分类性能。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness主要缺陷在于：(1) 模型使用random_forest可能因过度拟合高维特征导致泛化能力不足，且对边界样本区分度不够；(2) 阈值策略采用'fixed'模式且阈值为0.5，但数据显示阳性率约56%，应使用'tune'模式在训练集上自动优化macro-F1阈值以提升平衡分类性能。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过切换模型族从random_forest到gradient_boosting，利用其更强的非线性交互捕捉能力和正则化特性，减少高维特征下的过拟合，同时结合阈值自动调优提升macro-F1。\",\n      \"ops\": [\n        {\"op\":\"set_model\",\"value\":{\"type\":\"gradient_boosting\",\"params\":{\"max_iter\":300,\"learning_rate\":0.05,\"max_depth\":5,\"min_samples_leaf\":30,\"l2_regularization\":1.0}}},\n        {\"op\":\"set_decision\",\"key\":\"threshold_mode\",\"value\":\"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对失败样本中大量由保守性工具（phyloP/phastCons）与生成式模型（GENERator/Evo2）高分导致的假阳性，引入rank_transform预处理以压缩极端分数影响，并移除噪声较大的HyenaDNA工具，增强特征稳健性。\",\n      \"ops\": [\n        {\"op\":\"set_preprocess\",\"key\":\"rank_transform\",\"value\":true},\n        {\"op\":\"remove_evidence\",\"value\":\"HyenaDNA\"},\n        {\"op\":\"add_evidence\",\"value\":\"vote_pos_2\"},\n        {\"op\":\"set_decision\",\"key\":\"threshold_mode\",\"value\":\"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6364
+}

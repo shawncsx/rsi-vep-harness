@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g5-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 的 benign F1 (0.9181) 明显低于 pathogenic F1 (0.9359)，且错误样本中 FP (232) 略多于 FN (265)，表明模型对良性变异的过拟合或噪声敏感；此外，部分高维或低质量证据（如 HyenaDNA 零方差、部分大模型打分）可能引入冗余或噪声特征，阻碍了学习器聚焦于最具判别力的信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 的 benign F1 (0.9181) 明显低于 pathogenic F1 (0.9359)，且错误样本中 FP (232) 略多于 FN (265)，表明模型对良性变异的过拟合或噪声敏感；此外，部分高维或低质量证据（如 HyenaDNA 零方差、部分大模型打分）可能引入冗余或噪声特征，阻碍了学习器聚焦于最具判别力的信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除质量差或冗余的证据工具（如 HyenaDNA），并增加正则化以降低对噪声特征的敏感度，从而提升 benign 类 F1。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 80,\n              \"l2_regularization\": 0.5\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"引入 rank_transform 预处理以压缩离群值影响并稳定各量纲，同时使用 ensemble 模型融合逻辑回归的线性稳定性与梯度提升的非线性捕获能力，改善整体宏观 F1。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.6,\n              \"C\": 1.0,\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4987
+}

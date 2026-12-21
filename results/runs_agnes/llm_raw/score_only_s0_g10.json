@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g7-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：derived 只能取自 ['z_max', 'z_mean', 'z_min', 'z_top3', 'z_bottom3', 'z_std', 'vote_pos_1', 'vote_pos_2', 'vote_neg_1', 'rank_mean']"
+  ],
+  "diagnosis": "当前宏F1在0.9287附近趋于平稳，且良性类F1（0.9201）低于致病类（0.9374），表明模型在识别良性变异时假阳性较多。现有证据集中缺失部分保守性打分器，且未利用“保守性”与“预测致病性”的交互特征。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前宏F1在0.9287附近趋于平稳，且良性类F1（0.9201）低于致病类（0.9374），表明模型在识别良性变异时假阳性较多。现有证据集中缺失部分保守性打分器，且未利用“保守性”与“预测致病性”的交互特征。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"缺失的保守性证据（如phyloP-100v, phastCons）能提供互补的进化压力信号，有助于区分高致病分但生物功能无害的假阳性良性变异。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phyloP-100v\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phastCons-100v\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"HyenaDNA\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"通过构建基于保守性打分的交互派生特征（z_consensus），利用线性加权模型捕捉工具间的相关性差异，并调整阈值以优化对良性类的召回率，从而提升宏F1。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phyloP-100v\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phastCons-100v\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_std\",\n            \"rank_mean\",\n            \"z_consensus\",\n            \"z_top3\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"weighted_sum\",\n            \"params\": {\n              \"intercept\": -0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_weight\",\n          \"key\": \"CADD\",\n          \"value\": 0.8\n        },\n        {\n          \"op\": \"set_weight\",\n          \"key\": \"phyloP-100v\",\n          \"value\": 0.6\n        },\n        {\n          \"op\": \"set_weight\",\n          \"key\": \"GPN-MSA\",\n          \"value\": 0.7\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.52\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4979
+}

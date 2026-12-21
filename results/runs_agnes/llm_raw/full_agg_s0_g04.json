@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g2-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前harness主要缺陷在于缺乏跨工具一致性特征且模型未对概率输出进行校准，导致在边界样本上判断不够鲁稳，尤其是FP略多于FN，说明模型可能存在过度自信或阈值偏差。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前harness主要缺陷在于缺乏跨工具一致性特征且模型未对概率输出进行校准，导致在边界样本上判断不够鲁稳，尤其是FP略多于FN，说明模型可能存在过度自信或阈值偏差。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入跨工具一致性派生特征（如z_std, vote_pos_1）能帮助模型识别证据冲突的样本，从而降低FP和FN。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_1\"]},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"启用阈值调优模式（tune）并利用dev_fit集自动寻找最优macro-F1阈值，可以精确平衡FP和FN，提升整体表现。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-3B\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5971
+}

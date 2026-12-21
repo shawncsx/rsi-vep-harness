@@ -1,0 +1,823 @@
+{
+  "tag": "oneshot_s1",
+  "method": "oneshot",
+  "seed": 1,
+  "n_candidates_requested": 6,
+  "n_candidates_valid": 6,
+  "llm_errors": [],
+  "diagnosis": "当前harness仅使用CADD单工具进行阈值判别，未利用其他高相关证据工具的互补信息（如保守性、基因组语言模型分数），导致泛化能力受限且无法捕捉单一工具噪声下的复杂模式；同时缺乏跨工具一致性特征与正则化学习器，易受单一工具偏差影响，且固定阈值未能根据类别不平衡（pathogenic 0.563 vs benign 0.437）进行最优校准。",
+  "seed_dev_metrics": {
+    "n": 6908,
+    "macro_f1": 0.8972723183249499,
+    "f1_pathogenic": 0.9064327485380117,
+    "f1_benign": 0.8881118881118881,
+    "accuracy": 0.8980891719745223,
+    "auroc": 0.9626447572521747,
+    "auprc": 0.9673153535250159,
+    "precision_pathogenic": 0.9388766519823789,
+    "recall_pathogenic": 0.8761562178828366,
+    "pred_pos_rate": 0.5257672264041691,
+    "true_pos_rate": 0.5634047481181239,
+    "brier": 0.07939726074330261,
+    "tp": 3410,
+    "tn": 2794,
+    "fp": 222,
+    "fn": 482,
+    "n_errors": 704,
+    "error_rate": 0.10191082802547771,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.004,
+    "elapsed_s": 0.046,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "seed_test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.8961338710929738,
+    "f1_pathogenic": 0.9059486150759972,
+    "f1_benign": 0.8863191271099505,
+    "accuracy": 0.8970613072116197,
+    "auroc": 0.9606126646313976,
+    "auprc": 0.9650907958981745,
+    "precision_pathogenic": 0.9336832061068703,
+    "recall_pathogenic": 0.8798141765322943,
+    "pred_pos_rate": 0.530991386590103,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.0798430690462132,
+    "tp": 5871,
+    "tn": 4752,
+    "fp": 417,
+    "fn": 802,
+    "n_errors": 1219,
+    "error_rate": 0.10293869278838035,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.002,
+    "elapsed_s": 0.023,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "candidates": [
+    {
+      "hid": "os-c0",
+      "hypothesis": "引入高变异效应预测能力的基因组语言模型证据（GPN-MSA, Evo2, GENERator）并启用逻辑回归模型，可捕获CADD遗漏的多序列保守性与序列基序信息，提升判别力。",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "GPN-MSA",
+            "Evo2-7B",
+            "GENERator-v2-3B",
+            "phyloP-100v"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "logistic",
+            "params": {
+              "C": 1.0
+            }
+          }
+        },
+        {
+          "op": "set_decision",
+          "key": "threshold_mode",
+          "value": "tune"
+        }
+      ],
+      "diff": "evidence+GPN-MSA,Evo2-7B,GENERator-v2-3B,phyloP-100v; preprocess:standardize=True; model:single_threshold→logistic; decision:threshold_mode=tune",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9184618335967163,
+        "f1_pathogenic": 0.9289196818065178,
+        "f1_benign": 0.9080039853869146,
+        "accuracy": 0.9198031268094963,
+        "auroc": 0.9763807654141938,
+        "auprc": 0.9814305246525898,
+        "precision_pathogenic": 0.9277293695540748,
+        "recall_pathogenic": 0.9301130524152107,
+        "pred_pos_rate": 0.5648523451071221,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05813260899708086,
+        "tp": 3620,
+        "tn": 2734,
+        "fp": 282,
+        "fn": 272,
+        "n_errors": 554,
+        "error_rate": 0.08019687319050377,
+        "ok": true,
+        "error": null,
+        "threshold": 0.56,
+        "fit_seconds": 0.598,
+        "elapsed_s": 0.617,
+        "model_type": "logistic",
+        "n_evidence": 5,
+        "n_derived": 0,
+        "config_chars": 322,
+        "preprocessed": true,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "Evo2-7B",
+          "GENERator-v2-3B",
+          "phyloP-100v"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "logistic",
+          "params": {
+            "C": 1.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c1",
+      "hypothesis": "利用梯度提升树处理多模态分数分布与非线性交互，结合派生特征（如z_mean, vote_pos_1）量化跨工具一致性，可更有效区分噪声样本，尤其对CADD高分但其他工具低分的FP（假阳性）具有更强的抑制能力。",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "GPN-MSA",
+            "Evo2-1B-Base",
+            "GENERator-1B",
+            "NT-v2"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_derived",
+          "value": [
+            "z_mean",
+            "z_std",
+            "vote_pos_2",
+            "rank_mean"
+          ]
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "gradient_boosting",
+            "params": {
+              "max_iter": 200,
+              "learning_rate": 0.08,
+              "max_depth": 4,
+              "min_samples_leaf": 40,
+              "l2_regularization": 1.0
+            }
+          }
+        }
+      ],
+      "diff": "evidence+GPN-MSA,Evo2-1B-Base,GENERator-1B,NT-v2; preprocess:standardize=True; derived:z_mean,z_std,vote_pos_2,rank_mean; model:single_threshold→gradient_boosting",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9200412906962088,
+        "f1_pathogenic": 0.9304470347124375,
+        "f1_benign": 0.90963554667998,
+        "accuracy": 0.9213954834973943,
+        "auroc": 0.9768099597623908,
+        "auprc": 0.9818296372360933,
+        "precision_pathogenic": 0.9277139208173691,
+        "recall_pathogenic": 0.9331963001027749,
+        "pred_pos_rate": 0.5667342211928199,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05670956523557067,
+        "tp": 3632,
+        "tn": 2733,
+        "fp": 283,
+        "fn": 260,
+        "n_errors": 543,
+        "error_rate": 0.07860451650260568,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.827,
+        "elapsed_s": 0.876,
+        "model_type": "gradient_boosting",
+        "n_evidence": 5,
+        "n_derived": 4,
+        "config_chars": 468,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "Evo2-1B-Base",
+          "GENERator-1B",
+          "NT-v2"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_mean",
+          "z_std",
+          "vote_pos_2",
+          "rank_mean"
+        ],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4,
+            "min_samples_leaf": 40,
+            "l2_regularization": 1.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c2",
+      "hypothesis": "对分数进行秩变换以消除量纲差异和离群值影响，并采用集成模型（逻辑回归+随机森林）平均概率，可提高对异质工具分数的鲁棒性，降低单一模型过拟合风险。",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "phyloP-100v",
+            "phyloP-241m",
+            "phastCons-100v",
+            "GPN-MSA"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "rank_transform",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "ensemble",
+            "params": {
+              "member_a": "logistic",
+              "member_b": "random_forest",
+              "weight_a": 0.5,
+              "C": 1.0
+            }
+          }
+        },
+        {
+          "op": "set_decision",
+          "key": "threshold_mode",
+          "value": "tune"
+        }
+      ],
+      "diff": "evidence+phyloP-100v,phyloP-241m,phastCons-100v,GPN-MSA; preprocess:rank_transform=True; model:single_threshold→ensemble; decision:threshold_mode=tune",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9193388209985869,
+        "f1_pathogenic": 0.9297075423293997,
+        "f1_benign": 0.9089700996677741,
+        "accuracy": 0.9206716850028952,
+        "auroc": 0.9758235283694227,
+        "auprc": 0.9805376230494954,
+        "precision_pathogenic": 0.9282786885245902,
+        "recall_pathogenic": 0.9311408016443987,
+        "pred_pos_rate": 0.5651418645049219,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05717544580651779,
+        "tp": 3624,
+        "tn": 2736,
+        "fp": 280,
+        "fn": 268,
+        "n_errors": 548,
+        "error_rate": 0.07932831499710481,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 1.599,
+        "elapsed_s": 1.708,
+        "model_type": "ensemble",
+        "n_evidence": 5,
+        "n_derived": 0,
+        "config_chars": 451,
+        "preprocessed": true,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-100v",
+          "phyloP-241m",
+          "phastCons-100v",
+          "GPN-MSA"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": true,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "ensemble",
+          "params": {
+            "member_a": "logistic",
+            "member_b": "random_forest",
+            "weight_a": 0.5,
+            "C": 1.0,
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 4
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c3",
+      "hypothesis": "通过设置类别权重为balanced并调整决策阈值，显式纠正数据中轻微的类别不平衡（0.563阳性），旨在提升pathogenic类的召回率（当前recall=0.8762），从而改善宏F1分数。",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "GPN-MSA",
+            "Evo2-7B-Base",
+            "GENERator-3B"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "logistic",
+            "params": {
+              "C": 0.5
+            }
+          }
+        },
+        {
+          "op": "set_decision",
+          "key": "class_weight",
+          "value": "balanced"
+        },
+        {
+          "op": "set_decision",
+          "key": "threshold",
+          "value": 0.45
+        }
+      ],
+      "diff": "evidence+GPN-MSA,Evo2-7B-Base,GENERator-3B; preprocess:standardize=True; model:single_threshold→logistic; decision:threshold=0.45,class_weight=balanced",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9191293343941814,
+        "f1_pathogenic": 0.9302976341897736,
+        "f1_benign": 0.9079610345985892,
+        "accuracy": 0.9206716850028952,
+        "auroc": 0.9761339658852684,
+        "auprc": 0.981072238097428,
+        "precision_pathogenic": 0.9211586901763225,
+        "recall_pathogenic": 0.9396197327852004,
+        "pred_pos_rate": 0.5746960046323104,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05860165216620839,
+        "tp": 3657,
+        "tn": 2703,
+        "fp": 313,
+        "fn": 235,
+        "n_errors": 548,
+        "error_rate": 0.07932831499710481,
+        "ok": true,
+        "error": null,
+        "threshold": 0.45,
+        "fit_seconds": 0.022,
+        "elapsed_s": 0.043,
+        "model_type": "logistic",
+        "n_evidence": 4,
+        "n_derived": 0,
+        "config_chars": 317,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": "balanced",
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "Evo2-7B-Base",
+          "GENERator-3B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "logistic",
+          "params": {
+            "C": 0.5
+          }
+        },
+        "decision": {
+          "threshold": 0.45,
+          "threshold_mode": "fixed",
+          "class_weight": "balanced",
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c4",
+      "hypothesis": "启用概率校准（isotonic）以修正逻辑回归在极端分数区域的概率偏差，并结合全量证据工具，使预测概率更贴合真实致病性频率，从而在阈值判读时减少FP/FN。",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "phyloP-100v",
+            "phastCons-100v",
+            "GPN-MSA",
+            "NT",
+            "NT-v2",
+            "Evo2-7B",
+            "GENERator-v2-3B"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "logistic",
+            "params": {
+              "C": 1.0
+            }
+          }
+        },
+        {
+          "op": "set_decision",
+          "key": "calibrate",
+          "value": true
+        }
+      ],
+      "diff": "evidence+phyloP-100v,phastCons-100v,GPN-MSA,NT,NT-v2,Evo2-7B,GENERator-v2-3B; preprocess:standardize=True; model:single_threshold→logistic; decision:calibrate=True",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9181393959297477,
+        "f1_pathogenic": 0.9292903554592942,
+        "f1_benign": 0.9069884364002011,
+        "accuracy": 0.9196583671105965,
+        "auroc": 0.976209104713198,
+        "auprc": 0.9789907855850603,
+        "precision_pathogenic": 0.9216578215820066,
+        "recall_pathogenic": 0.9370503597122302,
+        "pred_pos_rate": 0.5728141285466126,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05784092309230627,
+        "tp": 3647,
+        "tn": 2706,
+        "fp": 310,
+        "fn": 245,
+        "n_errors": 555,
+        "error_rate": 0.08034163288940359,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.116,
+        "elapsed_s": 0.138,
+        "model_type": "logistic",
+        "n_evidence": 8,
+        "n_derived": 0,
+        "config_chars": 355,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": true
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "phyloP-100v",
+          "phastCons-100v",
+          "GPN-MSA",
+          "NT",
+          "NT-v2",
+          "Evo2-7B",
+          "GENERator-v2-3B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "logistic",
+          "params": {
+            "C": 1.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": true
+        }
+      }
+    },
+    {
+      "hid": "os-c5",
+      "hypothesis": "使用多隐藏层MLP捕捉深层非线性交互（如CADD与保守性分数交互），并添加z_max和z_min特征以检测工具间严重分歧（即不确定性），对低置信度样本进行更保守的判读。",
+      "ops": [
+        {
+          "op": "set_evidence",
+          "value": [
+            "CADD",
+            "GPN-MSA",
+            "Evo2-7B",
+            "GENERator-1B",
+            "phyloP-100v"
+          ]
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_derived",
+          "value": [
+            "z_max",
+            "z_min",
+            "z_std"
+          ]
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "mlp",
+            "params": {
+              "hidden": [
+                64,
+                32
+              ],
+              "alpha": 0.01,
+              "max_iter": 300
+            }
+          }
+        },
+        {
+          "op": "set_decision",
+          "key": "threshold_mode",
+          "value": "tune"
+        }
+      ],
+      "diff": "evidence+GPN-MSA,Evo2-7B,GENERator-1B,phyloP-100v; preprocess:standardize=True; derived:z_max,z_min,z_std; model:single_threshold→mlp; decision:threshold_mode=tune",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9213815972591339,
+        "f1_pathogenic": 0.9315560112791592,
+        "f1_benign": 0.9112071832391088,
+        "accuracy": 0.9226983207874928,
+        "auroc": 0.9776096515739285,
+        "auprc": 0.982497827474471,
+        "precision_pathogenic": 0.9294117647058824,
+        "recall_pathogenic": 0.933710174717369,
+        "pred_pos_rate": 0.5660104226983208,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.05617659796829924,
+        "tp": 3634,
+        "tn": 2740,
+        "fp": 276,
+        "fn": 258,
+        "n_errors": 534,
+        "error_rate": 0.07730167921250723,
+        "ok": true,
+        "error": null,
+        "threshold": 0.54,
+        "fit_seconds": 5.463,
+        "elapsed_s": 5.535,
+        "model_type": "mlp",
+        "n_evidence": 5,
+        "n_derived": 3,
+        "config_chars": 381,
+        "preprocessed": true,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "Evo2-7B",
+          "GENERator-1B",
+          "phyloP-100v"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_max",
+          "z_min",
+          "z_std"
+        ],
+        "model": {
+          "type": "mlp",
+          "params": {
+            "hidden": [
+              64,
+              32
+            ],
+            "alpha": 0.01,
+            "max_iter": 300
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    }
+  ],
+  "best": {
+    "hid": "os-c5",
+    "dev_metrics": {
+      "n": 6908,
+      "macro_f1": 0.9213815972591339,
+      "f1_pathogenic": 0.9315560112791592,
+      "f1_benign": 0.9112071832391088,
+      "accuracy": 0.9226983207874928,
+      "auroc": 0.9776096515739285,
+      "auprc": 0.982497827474471,
+      "precision_pathogenic": 0.9294117647058824,
+      "recall_pathogenic": 0.933710174717369,
+      "pred_pos_rate": 0.5660104226983208,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05617659796829924,
+      "tp": 3634,
+      "tn": 2740,
+      "fp": 276,
+      "fn": 258,
+      "n_errors": 534,
+      "error_rate": 0.07730167921250723,
+      "ok": true,
+      "error": null,
+      "threshold": 0.54,
+      "fit_seconds": 5.463,
+      "elapsed_s": 5.535,
+      "model_type": "mlp",
+      "n_evidence": 5,
+      "n_derived": 3,
+      "config_chars": 381,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": null,
+      "calibrate": false
+    },
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "Evo2-7B",
+        "GENERator-1B",
+        "phyloP-100v"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_min",
+        "z_std"
+      ],
+      "model": {
+        "type": "mlp",
+        "params": {
+          "hidden": [
+            64,
+            32
+          ],
+          "alpha": 0.01,
+          "max_iter": 300
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      }
+    }
+  },
+  "test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.9242009542404035,
+    "f1_pathogenic": 0.9345127480859288,
+    "f1_benign": 0.9138891603948783,
+    "accuracy": 0.925603783144739,
+    "auroc": 0.9764192096440477,
+    "auprc": 0.981379300384957,
+    "precision_pathogenic": 0.9271386430678467,
+    "recall_pathogenic": 0.9420050951595984,
+    "pred_pos_rate": 0.5725384225637561,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.05603544872233647,
+    "tp": 6286,
+    "tn": 4675,
+    "fp": 494,
+    "fn": 387,
+    "n_errors": 881,
+    "error_rate": 0.07439621685526093,
+    "ok": true,
+    "error": null,
+    "threshold": 0.47,
+    "fit_seconds": 6.799,
+    "elapsed_s": 6.833,
+    "model_type": "mlp",
+    "n_evidence": 5,
+    "n_derived": 3,
+    "config_chars": 381,
+    "preprocessed": true,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "llm_usage": {
+    "calls": 1,
+    "prompt_tokens": 7747,
+    "completion_tokens": 1474,
+    "total_time_s": 15.33,
+    "errors": 0
+  },
+  "wall_s": 31.1
+}

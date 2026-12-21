@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g3-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型主要存在对异常值和分布偏移的敏感性问题。失败样本分析显示，许多假阳性（FP）和假阴性（FN）样本在保守性工具（如 phyloP）和基因组语言模型（如 GPN-MSA, GENERator）上表现极端，且工具间的分歧较大（z_std 较高）。现有的标准 z-score 预处理未能有效压缩这些长尾分布，导致梯度提升模型在处理这些极端值时容易过拟合或产生偏差。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型主要存在对异常值和分布偏移的敏感性问题。失败样本分析显示，许多假阳性（FP）和假阴性（FN）样本在保守性工具（如 phyloP）和基因组语言模型（如 GPN-MSA, GENERator）上表现极端，且工具间的分歧较大（z_std 较高）。现有的标准 z-score 预处理未能有效压缩这些长尾分布，导致梯度提升模型在处理这些极端值时容易过拟合或产生偏差。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过 rank_transform（分位正态化）预处理来消除不同工具分数分布的长尾和尺度差异，提高模型对极端值的鲁棒性，从而减少因分数量纲不一致导致的 FP/FN。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.1\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"增加 HyenaDNA 和 Evo2-1B-Base 证据源以丰富特征空间，同时启用概率校准（isotonic regression）来修正模型输出的概率分布，使阈值决策更加准确，特别是针对那些预测概率处于边界区间的样本。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-1B-Base\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6312
+}

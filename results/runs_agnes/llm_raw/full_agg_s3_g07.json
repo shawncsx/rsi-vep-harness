@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "模型在漏判致病变异（FN）时未能有效利用GPN-MSA和phyloP等高分证据，同时在误判良性变异（FP）时过度依赖保守性特征，表明线性模型可能存在欠拟合或对极端值不敏感的问题。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"模型在漏判致病变异（FN）时未能有效利用GPN-MSA和phyloP等高分证据，同时在误判良性变异（FP）时过度依赖保守性特征，表明线性模型可能存在欠拟合或对极端值不敏感的问题。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过增强模型对非线性关系的捕捉能力和增加正则化强度，提高对复杂证据组合的区分度，从而减少FN和FP。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 5, \"min_samples_leaf\": 20, \"l2_regularization\": 0.1}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除噪声较大的低贡献证据工具，并启用标准化预处理，使模型聚焦于高可靠性特征，提升泛化能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"NT-v2\"},\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6170
+}

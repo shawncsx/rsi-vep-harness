@@ -1,0 +1,12 @@
+{
+  "gen": 10,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在两个类别的 F1 均略低于宏观 F1 理想值，且预测阳性率（0.561）与真实阳性率（0.563）接近，表明阈值已大致平衡，但模型可能因缺乏多样性证据（仅 6 个工具）而存在特征冗余或未充分利用所有 15 个证据。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在两个类别的 F1 均略低于宏观 F1 理想值，且预测阳性率（0.561）与真实阳性率（0.563）接近，表明阈值已大致平衡，但模型可能因缺乏多样性证据（仅 6 个工具）而存在特征冗余或未充分利用所有 15 个证据。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前证据集仅包含 6 个工具，可能遗漏了其他基因组语言模型或保守性证据对特定变异类型的判别力。增加所有可用证据并调整模型复杂度以处理高维输入，可能会提升对边缘样本的区分能力。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\", \"GENERator-v2-3B\", \"phyloP-100v\", \"phyloP-241m\", \"phastCons-100v\", \"NT\", \"NT-v2\", \"Evo2-1B-Base\", \"Evo2-7B-Base\", \"GENERator-1B\", \"GENERator-3B\", \"GENERator-v2-1B\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 3, \"min_samples_leaf\": 50, \"l2_regularization\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"梯度提升树可能在某些线性可分特征上过度拟合或未能充分利用线性组合的优势。尝试使用随机森林（Bagging）代替 Boosting 以降低方差，并配合 rank_transform 预处理以消除原始分数尺度差异的影响，可能改善良性类 F1。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 500, \"max_depth\": 12, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4996
+}

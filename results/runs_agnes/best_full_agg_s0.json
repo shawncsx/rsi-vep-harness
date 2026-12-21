@@ -1,0 +1,43 @@
+{
+  "evidence": [
+    "CADD",
+    "GPN-MSA",
+    "phyloP-241m",
+    "phyloP-100v",
+    "GENERator-v2-3B",
+    "GENERator-v2-1B",
+    "Evo2-7B-Base",
+    "Evo2-7B",
+    "NT-v2"
+  ],
+  "preprocess": {
+    "standardize": false,
+    "rank_transform": true,
+    "clip": null
+  },
+  "derived": [
+    "z_mean",
+    "z_std",
+    "z_max",
+    "vote_pos_2",
+    "rank_mean"
+  ],
+  "model": {
+    "type": "ensemble",
+    "params": {
+      "member_a": "logistic",
+      "member_b": "gradient_boosting",
+      "weight_a": 0.5,
+      "C": 1.0,
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_depth": 5
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": true
+  }
+}

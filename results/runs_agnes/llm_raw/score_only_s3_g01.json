@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 CADD 单阈值，AUROC 虽高但 macro-F1 受限于未利用其他 14 个高分辨率证据工具的互补信息，且缺乏跨工具一致性特征来抑制单个工具的噪声偏差。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 CADD 单阈值，AUROC 虽高但 macro-F1 受限于未利用其他 14 个高分辨率证据工具的互补信息，且缺乏跨工具一致性特征来抑制单个工具的噪声偏差。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多个高相关性基因组基础模型证据（如 GPN-MSA, Evo2-7B, GENERator-v2-3B）并添加一致性特征（z_mean, vote_pos_1），能显著提升区分能力，降低单工具噪声导致的 FP/FN。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\", \"GENERator-v2-3B\", \"phyloP-100v\"]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\", \"vote_pos_1\", \"vote_neg_1\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用 rank_transform 消除不同量纲和偏态分布的影响，结合集成模型（ensemble: logistic + gradient_boosting）利用非线性交互与线性可加性，并在决策端启用 balanced 权重以平衡 pathogenic/benign 的 F1。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phastCons-100v\", \"NT-v2\", \"Evo2-7B\", \"GENERator-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"rank_mean\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"logistic\", \"member_b\": \"gradient_boosting\", \"weight_a\": 0.5, \"C\": 1.0, \"max_iter\": 150, \"learning_rate\": 0.05, \"max_depth\": 4}}},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

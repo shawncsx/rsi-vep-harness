@@ -1,0 +1,12 @@
+{
+  "gen": 8,
+  "parent": "g7-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 的 F1(benign) 显著低于 F1(pathogenic)，且错误分布显示误报 (FP=224) 略多于漏报 (FN=261) 的相对比例不均衡，主要缺陷在于模型对中间概率区间的判别力不足，且线性/线性可分假设可能限制了复杂交互特征的表达。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 的 F1(benign) 显著低于 F1(pathogenic)，且错误分布显示误报 (FP=224) 略多于漏报 (FN=261) 的相对比例不均衡，主要缺陷在于模型对中间概率区间的判别力不足，且线性/线性可分假设可能限制了复杂交互特征的表达。\",\n  \"candidates\": [\n    {\n     \"hypothesis\": \"引入非线性交互特征并增强模型复杂度，以提升对良性变异中异常值（高得分但实际良性）的区分能力\",\n     \"ops\": [\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"random_forest\",\n        \"params\": {\n         \"n_estimators\": 500,\n         \"max_depth\": 12,\n         \"min_samples_leaf\": 10\n        }\n       }\n      },\n      {\n       \"op\": \"add_evidence\",\n       \"value\": \"Evo2-1B-Base\"\n      }\n     ]\n    },\n    {\n     \"hypothesis\": \"使用概率校准与集成方法优化阈值敏感性，减少因模型过度自信导致的假阳性错误\",\n     \"ops\": [\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"ensemble\",\n        \"params\": {\n         \"member_a\": \"random_forest\",\n         \"member_b\": \"gradient_boosting\",\n         \"weight_a\": 0.4,\n         \"C\": 1.0,\n         \"max_iter\": 300,\n         \"learning_rate\": 0.05,\n         \"max_depth\": 4\n        }\n       }\n      },\n      {\n       \"op\": \"set_decision\",\n       \"key\": \"calibrate\",\n       \"value\": true\n      }\n     ]\n    }\n   ]\n  }"
+  ],
+  "prompt_chars": 4979
+}

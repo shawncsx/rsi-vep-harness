@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅使用了5个证据工具，而可用的15个工具中包含大量独立的基因组语言模型（如多个GENERator和Evo2变体）和保守性指标，未充分利用这些工具的互补信息。模型使用的是简单的L2逻辑回归（C=1.0），可能存在欠拟合，无法很好地捕捉特征间的非线性交互；同时F1(benign)略低于F1(pathogenic)，表明模型在区分良性变异方面稍显不足，可以通过更复杂的集成模型来提升整体性能。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅使用了5个证据工具，而可用的15个工具中包含大量独立的基因组语言模型（如多个GENERator和Evo2变体）和保守性指标，未充分利用这些工具的互补信息。模型使用的是简单的L2逻辑回归（C=1.0），可能存在欠拟合，无法很好地捕捉特征间的非线性交互；同时F1(benign)略低于F1(pathogenic)，表明模型在区分良性变异方面稍显不足，可以通过更复杂的集成模型来提升整体性能。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过纳入更多互补的基因组语言模型和保守性打分器作为证据，并使用梯度提升树（Gradient Boosting）替代逻辑回归以学习特征间的非线性交互和工具权重，可以显著提升对良性变异（F1=0.9153）的识别能力。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B-Base\", \"GENERator-v2-3B\", \"phyloP-241m\", \"NT-v2\", \"Evo2-1B-Base\", \"phastCons-100v\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40, \"l2_regularization\": 0.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前基于5个证据的逻辑回归可能在多工具分数冲突时产生不稳定的预测。通过引入一个包含随机森林的集成模型（ensemble），随机森林对噪声和特征量纲的鲁棒性更强，可以稳定预测，并通过在预处理中加入rank_transform（秩变换）来进一步对齐不同工具的分数分布，从而改善整体F1平衡。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-1B\"},\n        {\"op\": \"add_evidence\", \"value\": \"NT-v2\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"random_forest\", \"member_b\": \"gradient_boosting\", \"weight_a\": 0.5, \"C\": 1.0, \"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4795
+}

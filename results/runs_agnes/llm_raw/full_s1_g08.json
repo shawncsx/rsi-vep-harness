@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g6-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 ensemble 不支持参数 n_estimators；允许：['member_a', 'member_b', 'weight_a', 'C', 'max_iter', 'learning_rate', 'max_depth']"
+  ],
+  "diagnosis": "模型对保守性/功能类证据（如 GPN-MSA, phastCons）过度敏感，导致将高保守性良性变异误判为致病（FP）；同时部分致病变异（FN）因单一证据缺失或冲突而被低估，需增强对多工具一致性的捕捉并抑制单一异常证据的主导地位。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"模型对保守性/功能类证据（如 GPN-MSA, phastCons）过度敏感，导致将高保守性良性变异误判为致病（FP）；同时部分致病变异（FN）因单一证据缺失或冲突而被低估，需增强对多工具一致性的捕捉并抑制单一异常证据的主导地位。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"FP样本显示GPN-MSA和phastCons-100v极高但CADD/Evo2较低，说明当前模型可能线性放大了保守性证据的权重，或逻辑回归未充分处理这种冲突。通过降低保守性证据的相对影响（增加更多基因组LM证据以平衡）并启用更保守的正则化，可以减少对单一保守性高分的过度反应。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-1B-Base\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-1B\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.6,\n              \"C\": 0.5,\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 3\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"FN样本中许多CADD极低（<3.5）但基因组LM（Evo2/GENERator）较高，说明CADD对某些致病变异不敏感。当前evidence列表缺少Evo2-1B和GENERator系列小模型，可能丢失了这些变异在LM层面的信号。引入更多样的LM证据，并使用Random Forest作为成员之一以捕捉非线性交互，有助于召回这些被漏掉的致病变异。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-1B-Base\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-3B\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"random_forest\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.4,\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 10,\n              \"learning_rate\": 0.1,\n              \"max_iter\": 200,\n              \"max_depth\": 4\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6315
+}

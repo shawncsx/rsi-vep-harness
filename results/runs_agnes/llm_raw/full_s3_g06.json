@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前Random Forest模型在阈值0.53处的表现已接近平台期，错误样本显示模型对部分高致病风险变异（FN）的低分敏感性及对部分良性变异（FP）的高分鲁棒性不足，且未充分利用工具间的互补性与非线性特征。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前Random Forest模型在阈值0.53处的表现已接近平台期，错误样本显示模型对部分高致病风险变异（FN）的低分敏感性及对部分良性变异（FP）的高分鲁棒性不足，且未充分利用工具间的互补性与非线性特征。\",\n  \"candidates\": [\n    {\n     \"hypothesis\": \"使用梯度提升树（GBM）代替随机森林，其序列化分裂和正则化可能更好地捕捉工具间的非线性交互，并通过降低过拟合风险改善边界案例的分类。\",\n     \"ops\": [\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"gradient_boosting\",\n        \"params\": {\n         \"max_iter\": 300,\n         \"learning_rate\": 0.05,\n         \"max_depth\": 4,\n         \"min_samples_leaf\": 50,\n         \"l2_regularization\": 0.1\n        }\n       }\n      }\n     ]\n    },\n    {\n     \"hypothesis\": \"HyenaDNA 的分数标准差极小（2e-6），几乎无区分度，移除该噪声特征可减少干扰，并将模型切换到Logistic Regression（L2正则化），其线性假设在特征已标准化且区分度高的场景下往往优于树模型，能更平滑地处理分数边界。\",\n     \"ops\": [\n      {\n       \"op\": \"remove_evidence\",\n       \"value\": \"HyenaDNA\"\n      },\n      {\n       \"op\": \"set_model\",\n       \"value\": {\n        \"type\": \"logistic\",\n        \"params\": {\n         \"C\": 0.1\n        }\n       }\n      }\n     ]\n    }\n  ]\n }"
+  ],
+  "prompt_chars": 6362
+}

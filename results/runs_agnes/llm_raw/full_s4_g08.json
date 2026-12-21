@@ -1,0 +1,12 @@
+{
+  "gen": 8,
+  "parent": "g5-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型使用全部15个证据工具，但失败样本显示保守性分数（phyloP, GPN-MSA）在致病变异中并未一致偏高，导致模型过度拟合高保守性假阳性；同时部分工具如HyenaDNA尺度极小且方差为0，提供无效噪声，而高维GBM模型复杂度（depth=5, iter=400）可能过拟合了这些噪声特征。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型使用全部15个证据工具，但失败样本显示保守性分数（phyloP, GPN-MSA）在致病变异中并未一致偏高，导致模型过度拟合高保守性假阳性；同时部分工具如HyenaDNA尺度极小且方差为0，提供无效噪声，而高维GBM模型复杂度（depth=5, iter=400）可能过拟合了这些噪声特征。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除低效/噪声工具（HyenaDNA）并简化模型复杂度来减少过拟合，提高泛化能力\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 0.1\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型倾向于高保守性（FP样本中phyloP/GPN-MSA高），而部分致病突变（FN）位于非保守区域，应降低对保守性特征的依赖，转而强调语言模型信号或调整特征工程以捕捉非保守区域的致病信号\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6440
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 未启用分位数截尾（clip）处理极端的证据分数，导致高噪工具（如 GPN-MSA 和 GENERator 系列）的离群值干扰模型学习，使得假阳性（FP）中这些工具的分数依然偏高，模型对极端分数的鲁棒性不足。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 未启用分位数截尾（clip）处理极端的证据分数，导致高噪工具（如 GPN-MSA 和 GENERator 系列）的离群值干扰模型学习，使得假阳性（FP）中这些工具的分数依然偏高，模型对极端分数的鲁棒性不足。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"假设启用分位数截尾可以削弱离群点对模型的干扰，从而降低由 GPN-MSA 和 GENERator 系列工具过度打分导致的假阳性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.05,\n            0.95\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设对证据分数进行排名变换（rank_transform）可以消除不同工具间量纲和分布差异的影响，增强模型对保守性信号（phyloP/GPN-MSA）和深度模型信号（GENERator/Evo2）的线性融合能力。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": false\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5994
+}

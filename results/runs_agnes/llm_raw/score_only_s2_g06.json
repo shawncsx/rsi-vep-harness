@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型在 dev_eval 上表现出轻微的良性预测不足（F1(benign)=0.9189 低于 F1(pathogenic)=0.9360），且错误主要由假阳性（FP=216）驱动。这表明模型在区分良性变异时过于宽松，且缺乏正则化可能导致过拟合噪声特征，阈值搜索（tune mode）可能未充分利用数据分布。此外，当前特征工程未包含所有可用的基因组基础模型（如 Evo2-7B），可能遗漏了关键的高判别力证据。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在 dev_eval 上表现出轻微的良性预测不足（F1(benign)=0.9189 低于 F1(pathogenic)=0.9360），且错误主要由假阳性（FP=216）驱动。这表明模型在区分良性变异时过于宽松，且缺乏正则化可能导致过拟合噪声特征，阈值搜索（tune mode）可能未充分利用数据分布。此外，当前特征工程未包含所有可用的基因组基础模型（如 Evo2-7B），可能遗漏了关键的高判别力证据。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"增加正则化并启用概率校准，同时移除低信噪比证据，以降低假阳性率并提高良性类召回率\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 200,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4,\n              \"min_samples_leaf\": 40,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"引入未使用的强证据工具 Evo2-7B 并启用 rank_transform 以增强特征稳健性，同时微调阈值策略以平衡两类 F1\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-7B\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5081
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "HyenaDNA 分数在训练集上标准差极小（~1e-6），标准化后数值异常且可能主导噪声，导致对保守性极高（phastCons/phyloP 很高）但功能实际良性样本产生误判；同时 FN 中部分样本 CADD 极低但 GENERator/Evo 系列高分，模型未能有效捕捉这种“低 CADD 但高基因组模型分”的致病模式，主要受限于模型线性假设及强噪声特征的干扰。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"HyenaDNA 分数在训练集上标准差极小（~1e-6），标准化后数值异常且可能主导噪声，导致对保守性极高（phastCons/phyloP 很高）但功能实际良性样本产生误判；同时 FN 中部分样本 CADD 极低但 GENERator/Evo 系列高分，模型未能有效捕捉这种“低 CADD 但高基因组模型分”的致病模式，主要受限于模型线性假设及强噪声特征的干扰。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低信噪比特征 HyenaDNA 并启用 1%-99% 分位截尾（clip），以减少极端值对 z-score 标准化的扭曲，从而改善对保守性异常高（FP 来源）或低（FN 来源）样本的判别力。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.01,\n            0.99\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 Logistic 回归可能无法充分拟合 15 个特征间的非线性交互（特别是 CADD 与 GENERator 系列的背离情况），替换为 Random Forest 并增加更多反映一致性/分歧的派生特征（z_std, z_max, z_min, vote_neg_1），以捕捉“高变异模型分但低综合保守性”的致病边缘案例。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 10,\n              \"min_samples_leaf\": 5\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_min\",\n            \"z_std\",\n            \"vote_pos_1\",\n            \"vote_neg_1\"\n          ]\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6285
+}

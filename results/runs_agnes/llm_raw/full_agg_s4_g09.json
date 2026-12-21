@@ -1,0 +1,12 @@
+{
+  "gen": 9,
+  "parent": "g7-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前主要瓶颈在于对假阳性（FP）的抑制能力不足，导致 F1(benign) 明显低于 F1(pathogenic)。聚合统计显示，多个保守性证据（如 phyloP-241m）在 FN 中显著偏低（召回率低），而在 FP 中偏高（误报高）；同时 CADD 在 FP 中偏高但在 FN 中偏低。模型可能存在过拟合或融合权重不合理，导致对部分良性变异过度预测为致病。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前主要瓶颈在于对假阳性（FP）的抑制能力不足，导致 F1(benign) 明显低于 F1(pathogenic)。聚合统计显示，多个保守性证据（如 phyloP-241m）在 FN 中显著偏低（召回率低），而在 FP 中偏高（误报高）；同时 CADD 在 FP 中偏高但在 FN 中偏低。模型可能存在过拟合或融合权重不合理，导致对部分良性变异过度预测为致病。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多保守性证据并调整模型复杂度，以更好地利用保守性信号区分致病变异和良性变异，同时通过增加模型的正则化来抑制假阳性。\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"phyloP-241m\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.02,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 100,\n              \"l2_regularization\": 5.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用 ensemble 模型结合逻辑回归和随机森林，通过加权平均提高泛化能力，同时启用校准以更好地匹配概率与真实频率，从而优化阈值策略减少假阳性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.6,\n              \"C\": 1.0,\n              \"max_iter\": 200,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6102
+}

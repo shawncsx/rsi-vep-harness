@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型使用单一 CADD 阈值（0.5）进行判读，导致大量 CADD 与 CADD 不一致但 CADD 漏报的致病变异（FN，CADD 均值 2.23）被误判为良性，且未能利用其他工具（如 GENERator、phyloP）在 FN 和 FP 上的区分性（例如 GENERator-v2-3B FN 6.62 vs FP 5.66，phyloP-241m FN 3.81 vs FP 5.36）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型使用单一 CADD 阈值（0.5）进行判读，导致大量 CADD 与 CADD 不一致但 CADD 漏报的致病变异（FN，CADD 均值 2.23）被误判为良性，且未能利用其他工具（如 GENERator、phyloP）在 FN 和 FP 上的区分性（例如 GENERator-v2-3B FN 6.62 vs FP 5.66，phyloP-241m FN 3.81 vs FP 5.36）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入多种互补证据（包括 GPN-MSA, phyloP, GENERator 系）并使用梯度提升模型（GBM）融合，利用工具间的一致性或非一致性（派生特征 z_std, z_max）来区分 CADD 漏报的致病变异和 CADD 误报的良性变异，同时启用概率校准（calibrate）以提高阈值搜索的鲁棒性。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"phyloP-241m\", \"GENERator-v2-3B\", \"Evo2-7B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\", \"vote_pos_1\", \"rank_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用逻辑回归（Logistic Regression）在标准化后的特征上进行拟合，相比线性加权和更具表达能力且训练稳定，重点利用 GENERator 和 phyloP 在 FP 集上得分较高（phyloP FP 5.36）但在 FN 集上相对较低（FN 3.81）的特性（反向/负向利用）以及 CADD 漏报（FN CADD 2.23）的校正，同时启用阈值调优（tune）以解决 0.5 阈值未针对 macro-F1 优化的问题。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"GENERator-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

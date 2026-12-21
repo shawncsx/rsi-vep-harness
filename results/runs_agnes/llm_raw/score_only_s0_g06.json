@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g5-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型采用逻辑回归且特征维度较高，且使用了包含噪声工具（如HyenaDNA或低信息量工具）的宽泛证据集，模型复杂度（C=1.0）可能不足以充分拟合线性边界导致召回率和精度均受限；且证据集中包含大量相关性高的LM分数，可能引入冗余。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型采用逻辑回归且特征维度较高，且使用了包含噪声工具（如HyenaDNA或低信息量工具）的宽泛证据集，模型复杂度（C=1.0）可能不足以充分拟合线性边界导致召回率和精度均受限；且证据集中包含大量相关性高的LM分数，可能引入冗余。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"使用梯度提升树（GBM）替代逻辑回归，通过非线性交互和非参数化的特征重要性排序，能够自动捕捉不同打分器之间的非线性组合效应并剔除噪声特征，从而提升对中间地带变异的判别能力。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 1.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前特征集存在冗余（多个相关LM工具）且可能缺乏保守性特征的强线性信号，通过移除冗余工具并提高逻辑回归的拟合自由度（减小L2正则化系数C），可以同时利用更精简的特征空间和更灵活的边界。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"phyloP-241m\",\n            \"GENERator-v2-3B\",\n            \"NT-v2\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 10.0\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4851
+}

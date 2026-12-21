@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 CADD 单工具阈值，忽略了其他 14 个高分辨率工具的互补信息（特别是进化保守性 phyloP 和基因组语言模型），导致假阴性较多（CADD 在 FN 子集偏低）且假阳性未充分利用其他工具的反向信号（如 NT-v2、Evo2 在 FP 子集偏低但 CADD 偏高）；同时缺乏跨工具一致性特征和非线性融合能力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 CADD 单工具阈值，忽略了其他 14 个高分辨率工具的互补信息（特别是进化保守性 phyloP 和基因组语言模型），导致假阴性较多（CADD 在 FN 子集偏低）且假阳性未充分利用其他工具的反向信号（如 NT-v2、Evo2 在 FP 子集偏低但 CADD 偏高）；同时缺乏跨工具一致性特征和非线性融合能力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入关键保守性工具（phyloP）和代表性基因组语言模型（Evo2-7B、GENERator），并使用带 L2 正则化的梯度提升模型（gradient_boosting）进行非线性融合，利用这些工具在假阳性子集中的较低分数来区分良性变异，同时保留 CADD 的强信号以召回致病变异。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phyloP-241m\", \"Evo2-7B\", \"GENERator-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 5, \"min_samples_leaf\": 50, \"l2_regularization\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用 rank_transform 预处理消除不同量纲工具的尺度影响，并加入跨工具一致性派生特征（如 z_mean, z_top3, vote_pos_2），配合逻辑回归模型以捕捉工具间的共识信号；特别关注 GPN-MSA 和 GENERator 系列在假阴性子集中的高分信号（FN-all 为正），通过投票特征增强对漏判致病变异的召回率。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"GENERator-v2-3B\", \"Evo2-7B\", \"phyloP-241m\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_top3\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

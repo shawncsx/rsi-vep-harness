@@ -1,0 +1,36 @@
+{
+  "evidence": [
+    "CADD",
+    "GPN-MSA",
+    "Evo2-7B",
+    "GENERator-1B",
+    "phyloP-100v"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [
+    "z_max",
+    "z_min",
+    "z_std"
+  ],
+  "model": {
+    "type": "mlp",
+    "params": {
+      "hidden": [
+        64,
+        32
+      ],
+      "alpha": 0.01,
+      "max_iter": 300
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

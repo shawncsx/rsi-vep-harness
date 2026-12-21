@@ -1,0 +1,42 @@
+{
+  "evidence": [
+    "CADD",
+    "phyloP-100v",
+    "phyloP-241m",
+    "phastCons-100v",
+    "GPN-MSA",
+    "NT",
+    "NT-v2",
+    "HyenaDNA",
+    "Evo2-1B-Base",
+    "Evo2-7B-Base",
+    "Evo2-7B",
+    "GENERator-1B",
+    "GENERator-3B",
+    "GENERator-v2-1B",
+    "GENERator-v2-3B"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [
+    "z_mean",
+    "z_top3",
+    "z_std",
+    "vote_pos_1"
+  ],
+  "model": {
+    "type": "logistic",
+    "params": {
+      "C": 0.5
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "tune",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

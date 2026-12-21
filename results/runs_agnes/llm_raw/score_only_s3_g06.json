@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g4-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前梯度提升模型使用全量14个证据，但其中15个打分器高度相关且量纲不同，导致决策边界在高维噪声中不够锐利，使得benign类F1较低（0.9189），表明阈值在两类间不够优。此外，未使用HyenaDNA（几乎无方差）可能引入冗余维度；同时，缺乏针对分数分布长尾的稳健预处理（如秩变换）可能放大了异常值影响。",
+  "raw_responses": [
+    "{\n \"diagnosis\": \"当前梯度提升模型使用全量14个证据，但其中15个打分器高度相关且量纲不同，导致决策边界在高维噪声中不够锐利，使得benign类F1较低（0.9189），表明阈值在两类间不够优。此外，未使用HyenaDNA（几乎无方差）可能引入冗余维度；同时，缺乏针对分数分布长尾的稳健预处理（如秩变换）可能放大了异常值影响。\",\n \"candidates\": [\n  {\n   \"hypothesis\": \"移除近零方差的HyenaDNA并启用秩变换以稳健化分数分布，同时保留梯度提升但增加正则化以抑制过拟合，从而提升benign类的F1。\",\n   \"ops\": [\n    {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n    {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n    {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 350, \"learning_rate\": 0.04, \"max_depth\": 3, \"min_samples_leaf\": 80, \"l2_regularization\": 0.5}}}\n   ]\n  },\n  {\n   \"hypothesis\": \"当前模型在正负类平衡时表现良好，但benign类F1略低，尝试使用更简单的逻辑回归模型并调整阈值偏向benign类，同时添加类权重平衡，以牺牲少量pathogenic召回换取更高的benign F1，从而提升macro-F1。\",\n   \"ops\": [\n    {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}},\n    {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"},\n    {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45},\n    {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"}\n   ]\n  }\n ]\n}"
+  ],
+  "prompt_chars": 5151
+}

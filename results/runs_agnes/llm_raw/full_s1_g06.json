@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g4-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅使用了7个证据工具，遗漏了多个高信号工具（如Evo2-7B-Base, GENERator-v2-3B），且梯度提升树的正则化较强（l2=0.1, leaf=50），可能导致欠拟合；同时失败样本显示部分工具（如HyenaDNA）存在极端噪声，未充分利用跨工具一致性特征。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅使用了7个证据工具，遗漏了多个高信号工具（如Evo2-7B-Base, GENERator-v2-3B），且梯度提升树的正则化较强（l2=0.1, leaf=50），可能导致欠拟合；同时失败样本显示部分工具（如HyenaDNA）存在极端噪声，未充分利用跨工具一致性特征。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入更多高质量基因组语言模型证据（Evo2, GENERator, NT-v2）并禁用秩变换（保留z-score分布信息），同时放宽GB树深度和减少正则化，以提高对非线性和复杂模式的捕捉能力。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"phastCons-100v\",\n            \"GPN-MSA\",\n            \"NT-v2\",\n            \"Evo2-7B-Base\",\n            \"Evo2-7B\",\n            \"GENERator-v2-3B\",\n            \"GENERator-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 20,\n              \"l2_regularization\": 0.0\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型对FP（假阳性）控制不足，尝试使用集成模型（逻辑回归+梯度提升）来平衡线性边界和非线性决策，并增加对保守性证据（phyloP, phastCons）的权重，同时启用概率校准以提升阈值稳定性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.5,\n              \"C\": 1.0,\n              \"max_iter\": 300,\n              \"learning_rate\": 0.08,\n              \"max_depth\": 4\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\",\n            \"vote_pos_2\",\n            \"vote_neg_1\"\n          ]\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6271
+}

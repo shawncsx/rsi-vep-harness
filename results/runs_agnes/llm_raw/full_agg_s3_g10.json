@@ -1,0 +1,12 @@
+{
+  "gen": 10,
+  "parent": "g7-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在保守性工具（如GPN-MSA、phyloP）上对致病变异存在召回不足（FN中这些工具分值显著偏低），导致大量漏判；同时阈值调优策略可能受限于校准后的概率分布，未能充分挖掘保守性证据的高区分度潜力，特别是在低保守性区域的良性变异区分上（FP中保守性工具分值偏高但被误判）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在保守性工具（如GPN-MSA、phyloP）上对致病变异存在召回不足（FN中这些工具分值显著偏低），导致大量漏判；同时阈值调优策略可能受限于校准后的概率分布，未能充分挖掘保守性证据的高区分度潜力，特别是在低保守性区域的良性变异区分上（FP中保守性工具分值偏高但被误判）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除极低信噪比的HyenaDNA和NT-v2（其在FN和FP子集中与总体均值差异小或方向不一致），并保留核心保守性与生成式工具，以降低噪声特征对梯度提升树的干扰，从而提升对低保守性致病变异的召回能力。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"NT-v2\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"将模型从梯度提升切换为随机森林，利用其对特征交互的非线性捕捉能力和对过拟合的鲁棒性，配合标准预处理，以更好地处理保守性工具在极端分值区间的非线性判别模式，从而减少因单一工具分值偏差导致的FP/FN。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 15,\n              \"min_samples_leaf\": 5\n            }\n          }\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6167
+}

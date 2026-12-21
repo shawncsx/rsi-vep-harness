@@ -1,0 +1,12 @@
+{
+  "gen": 8,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 FN 和 FP 上的错误分布显示，基因组保守性指标（如 phyloP, GPN-MSA, GENERator, Evo2）在漏判（FN）致病变异上得分偏低，在误判（FP）良性变异上得分偏高。模型过度依赖这些高分但噪声大的保守性工具，导致边界附近样本区分度不足。需要加强模型对中间分数段样本的拟合能力，或调整证据权重以平衡召回率与精确率。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 和 FP 上的错误分布显示，基因组保守性指标（如 phyloP, GPN-MSA, GENERator, Evo2）在漏判（FN）致病变异上得分偏低，在误判（FP）良性变异上得分偏高。模型过度依赖这些高分但噪声大的保守性工具，导致边界附近样本区分度不足。需要加强模型对中间分数段样本的拟合能力，或调整证据权重以平衡召回率与精确率。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"增加模型复杂度和迭代次数，使其能更好地捕捉保守性工具之间的交互效应，特别是在边界区域（分数中等但致病性不同）进行更细致的区分。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 800,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"引入正则化更强的逻辑回归模型替代梯度提升树，利用其线性假设的平滑性来降低过拟合，同时手动调整保守性工具的权重以抑制FP，或启用类平衡以改善召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6036
+}

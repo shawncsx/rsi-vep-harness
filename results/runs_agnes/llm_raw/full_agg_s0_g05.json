@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型依赖单一梯度提升树，可能在高维特征空间中出现过拟合或非线性交互捕捉不足；同时部分证据工具（如HyenaDNA）信噪比极低，干扰决策边界，且缺乏对极端分数的鲁棒处理。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型依赖单一梯度提升树，可能在高维特征空间中出现过拟合或非线性交互捕捉不足；同时部分证据工具（如HyenaDNA）信噪比极低，干扰决策边界，且缺乏对极端分数的鲁棒处理。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入集成学习（Ensemble）以结合线性模型的可解释性与梯度提升的非线性能力，并移除噪声工具HyenaDNA，通过更复杂的模型架构提升macro-F1上限。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"gradient_boosting\",\n              \"weight_a\": 0.3,\n              \"C\": 1.0,\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前梯度提升树参数（max_depth=4, min_samples_leaf=40）过于保守，限制了模型捕捉细微致病特征的能力；尝试增强模型复杂度并调整正则化，以更好地拟合高维基因组特征空间。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 20,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.52\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5994
+}

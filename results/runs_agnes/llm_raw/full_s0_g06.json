@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g5-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 ensemble 不支持参数 n_estimators；允许：['member_a', 'member_b', 'weight_a', 'C', 'max_iter', 'learning_rate', 'max_depth']"
+  ],
+  "diagnosis": "当前 harness 的瓶颈主要在于模型过拟合与决策阈值不匹配：AUROC 高但 macro-F1 接近平台期，FN 样本（如 CADD~2.4, GPN-MSA~7）被低概率预测，说明模型对少数高致病线索过于保守；同时 HyenaDNA 分数接近 0（方差 2e-6），作为特征几乎无信息量且可能引入噪声，稀释了有效信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 的瓶颈主要在于模型过拟合与决策阈值不匹配：AUROC 高但 macro-F1 接近平台期，FN 样本（如 CADD~2.4, GPN-MSA~7）被低概率预测，说明模型对少数高致病线索过于保守；同时 HyenaDNA 分数接近 0（方差 2e-6），作为特征几乎无信息量且可能引入噪声，稀释了有效信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除无效特征 HyenaDNA 并放宽正则化/增强模型复杂度，以提升对 FN 样本（中等 CADD 但高 GPN/phyloP）的召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 20,\n              \"l2_regularization\": 0.01\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"使用 rank_transform 预处理以消除不同工具量纲和非线性分布的影响，并切换为 ensemble 模型以提升稳健性，特别是改善 FP 样本（高分但良性）的区分度。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.6,\n              \"C\": 1.0,\n              \"n_estimators\": 300,\n              \"max_depth\": 15,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6334
+}

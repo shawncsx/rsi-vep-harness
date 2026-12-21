@@ -1,0 +1,12 @@
+{
+  "gen": 9,
+  "parent": "g1-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 使用固定 0.5 阈值且缺少校准，导致良性质预测 F1 (0.9194) 略低于致病质 (0.9374)。虽然预测比例已接近真实比例，但概率尺度可能未对齐，限制了在特定 F1 均衡点上的表现；此外，缺少 Evo2-7B 和 HyenaDNA 这两个可用证据可能损失了部分信号维度。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用固定 0.5 阈值且缺少校准，导致良性质预测 F1 (0.9194) 略低于致病质 (0.9374)。虽然预测比例已接近真实比例，但概率尺度可能未对齐，限制了在特定 F1 均衡点上的表现；此外，缺少 Evo2-7B 和 HyenaDNA 这两个可用证据可能损失了部分信号维度。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过启用阈值自动调优（tune mode）和概率校准（calibration），可以让模型在训练集上找到更优的切分点，从而提升宏观 F1，特别是改善表现稍弱的良性类别召回率。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前的梯度提升模型可能因为未标准化特征且缺乏对极端分值的处理，导致对高分低分边缘案例的区分度不足。启用标准化和分位截尾预处理，并增加缺失的高价值证据（Evo2-7B 和 HyenaDNA），以提供更稳定的输入分布给学习器。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.02, 0.98]},\n        {\"op\": \"add_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5081
+}

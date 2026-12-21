@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g2-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型仅使用了 7 个证据工具，遗漏了多个表现优秀的基因组语言模型（如 GENERator-v2-3B, Evo2-7B），且缺乏跨工具一致性特征（如 z_std 或 vote），导致模型在处理不同工具分数尺度差异大且相关性低的案例时判别力不足（FN/FP 中常见工具间打分分歧较大的情况）。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型仅使用了 7 个证据工具，遗漏了多个表现优秀的基因组语言模型（如 GENERator-v2-3B, Evo2-7B），且缺乏跨工具一致性特征（如 z_std 或 vote），导致模型在处理不同工具分数尺度差异大且相关性低的案例时判别力不足（FN/FP 中常见工具间打分分歧较大的情况）。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入缺失的高性能基因组语言模型证据，并添加跨工具一致性派生特征（z_std, z_mean），增强模型对多源证据综合判断的能力，减少因单一工具噪声导致的误判。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"GPN-MSA\",\n            \"Evo2-7B-Base\",\n            \"GENERator-v2-3B\",\n            \"NT-v2\",\n            \"GENERator-3B\",\n            \"Evo2-7B\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_std\",\n            \"z_mean\",\n            \"vote_pos_2\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"假设当前树模型对特征组合的利用不够充分，且阈值未针对 dev 分布优化。通过切换到随机森林模型（更强的泛化能力与抗过拟合特性）并启用阈值调优（tune），挖掘潜在的非线性特征交互。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 8,\n              \"min_samples_leaf\": 10\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6230
+}

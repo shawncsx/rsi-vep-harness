@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g7-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 虽 macro-F1 较高（0.9272），但 F1(benign)=0.9182 低于 F1(pathogenic)=0.9363，且预测阳性率（0.561）略低于真实阳性率（0.563），导致 FP=238 略多于 FN=257 的潜在优化空间受限。主要缺陷可能是：(1) 当前证据集缺少高容量基因组基础模型（如 GENERator-v2-3B、Evo2-1B-Base、NT 原版），这些模型可能提供更强的互补信号以降低 FP；(2) 预处理使用 rank_transform 可能损失了分数幅值信息，对高方差工具（如 GPN-MSA、GENERator）的极端值处理不够精细；(3) ensemble 模型权重固定为 logistic 0.6 + GB 0.4，可能未充分挖掘非线性交互。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 虽 macro-F1 较高（0.9272），但 F1(benign)=0.9182 低于 F1(pathogenic)=0.9363，且预测阳性率（0.561）略低于真实阳性率（0.563），导致 FP=238 略多于 FN=257 的潜在优化空间受限。主要缺陷可能是：(1) 当前证据集缺少高容量基因组基础模型（如 GENERator-v2-3B、Evo2-1B-Base、NT 原版），这些模型可能提供更强的互补信号以降低 FP；(2) 预处理使用 rank_transform 可能损失了分数幅值信息，对高方差工具（如 GPN-MSA、GENERator）的极端值处理不够精细；(3) ensemble 模型权重固定为 logistic 0.6 + GB 0.4，可能未充分挖掘非线性交互。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"补充高容量基因组基础模型（GENERator-v2-3B、Evo2-1B-Base）并启用 clip 预处理以控制极端值噪声，从而降低 FP 提升 F1(benign)\",\n      \"ops\": [\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"GENERator-v2-3B\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-1B-Base\"\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [\n            0.01,\n            0.99\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"切换至 random_forest 作为 ensemble 的 member_b 以增强非线性特征交互捕获能力，并调整权重偏向 random_forest，同时移除可能冗余的 hyenaDNA（训练集 std≈0 无信息量）\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"ensemble\",\n            \"params\": {\n              \"member_a\": \"logistic\",\n              \"member_b\": \"random_forest\",\n              \"weight_a\": 0.4,\n              \"C\": 1.0,\n              \"max_iter\": 200\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5015
+}

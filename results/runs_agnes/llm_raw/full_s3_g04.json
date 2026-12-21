@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前模型过度依赖高方差、高分值分布的基因组语言模型（如 GENERator、Evo2），导致在保守性证据与模型预测冲突时产生大量假阳性；且未利用跨工具一致性特征来增强信号，使得部分边界样本（FN 和 FP）判读错误。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型过度依赖高方差、高分值分布的基因组语言模型（如 GENERator、Evo2），导致在保守性证据与模型预测冲突时产生大量假阳性；且未利用跨工具一致性特征来增强信号，使得部分边界样本（FN 和 FP）判读错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过启用 rank_transform 预处理并移除极小的 HyenaDNA 噪声源，消除不同工具间量纲差异对模型的不稳定影响，并增加 z_top3/z_bottom3 特征以提升对工具间一致性的捕捉能力，从而降低假阳性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_max\",\n            \"z_min\",\n            \"z_std\",\n            \"z_top3\",\n            \"z_bottom3\",\n            \"vote_pos_1\",\n            \"vote_neg_1\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前的随机森林模型深度（10）可能过拟合了高噪声特征，且未对概率进行校准；改用梯度提升模型（Gradient Boosting）配合更严格的正则化参数，并开启概率校准，以获得更平滑的决策边界和更准确的概率估计。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 1.0\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6370
+}

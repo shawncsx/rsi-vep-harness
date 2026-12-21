@@ -1,0 +1,12 @@
+{
+  "gen": 9,
+  "parent": "g6-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前证据集缺失了具有高度区分力的关键工具（如NT、NT-v2等），且未引入一致性特征（如z_max/z_mean），导致对边界样本的泛化能力不足；同时使用ensemble可能引入了不必要的非线性复杂度，不如线性模型或强正则化GB稳健。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前证据集缺失了具有高度区分力的关键工具（如NT、NT-v2等），且未引入一致性特征（如z_max/z_mean），导致对边界样本的泛化能力不足；同时使用ensemble可能引入了不必要的非线性复杂度，不如线性模型或强正则化GB稳健。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"增加证据工具的多样性（特别是NT系列），并强化基于一致性（Consensus）的派生特征，使用单一的强正则化梯度提升模型以捕捉非线性关系并避免过拟合。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-100v\",\n            \"phyloP-241m\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-3B\",\n            \"GENERator-v2-3B\",\n            \"NT\",\n            \"NT-v2\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"z_std\",\n            \"z_top3\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 3,\n              \"min_samples_leaf\": 50,\n              \"l2_regularization\": 0.05\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"精简证据集以去除冗余（phyloP-100v和phyloP-241m高度相关，且CADD可能已整合了部分信息），使用强正则化的逻辑回归作为线性基线，确保概率校准良好并最大化稳定性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"phyloP-241m\",\n            \"GPN-MSA\",\n            \"Evo2-7B\",\n            \"GENERator-3B\",\n            \"NT-v2\",\n            \"GENERator-v2-3B\"\n          ]\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_mean\",\n            \"z_std\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"logistic\",\n            \"params\": {\n              \"C\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6058
+}

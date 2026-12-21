@@ -1,0 +1,14 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：模型 random_forest 不支持参数 max_features；允许：['n_estimators', 'max_depth', 'min_samples_leaf']"
+  ],
+  "diagnosis": "当前使用5种证据和逻辑回归，macro-F1为0.9221，但错误分布较平衡（FN=253, FP=276），说明模型在难区间的判别力不足。主要缺陷是特征工程过于简化（仅4个派生特征），且未利用全量15种证据中互补信息（如phyloP-241m、NT-v2、GENERator-3B等），导致AUROC停在0.9775，未充分逼近上限。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前使用5种证据和逻辑回归，macro-F1为0.9221，但错误分布较平衡（FN=253, FP=276），说明模型在难区间的判别力不足。主要缺陷是特征工程过于简化（仅4个派生特征），且未利用全量15种证据中互补信息（如phyloP-241m、NT-v2、GENERator-3B等），导致AUROC停在0.9775，未充分逼近上限。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"扩充证据集至全量15种工具并增加更多派生特征（z_top3, z_bottom3, z_std, rank_mean），利用不同模型族的互补信号（进化保守性、蛋白注释、基因组LM）提升难样本区分度，同时改用梯度提升模型以更好地捕捉非线性交互。\",\n      \"ops\": [\n        {\"op\":\"set_evidence\",\"value\":[\"CADD\",\"GPN-MSA\",\"Evo2-7B\",\"GENERator-v2-3B\",\"phyloP-100v\",\"phyloP-241m\",\"phastCons-100v\",\"NT\",\"NT-v2\",\"Evo2-1B-Base\",\"Evo2-7B-Base\",\"GENERator-1B\",\"GENERator-3B\",\"GENERator-v2-1B\"]},\n        {\"op\":\"set_derived\",\"value\":[\"z_mean\",\"z_max\",\"z_min\",\"z_top3\",\"z_bottom3\",\"z_std\",\"vote_pos_1\",\"vote_pos_2\",\"vote_neg_1\",\"rank_mean\"]},\n        {\"op\":\"set_model\",\"value\":{\"type\":\"gradient_boosting\",\"params\":{\"max_iter\":300,\"learning_rate\":0.05,\"max_depth\":4,\"min_samples_leaf\":60,\"l2_regularization\":0.1}}},\n        {\"op\":\"set_decision\",\"key\":\"threshold_mode\",\"value\":\"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"保留当前5种核心证据，但引入rank_transform预处理以抑制不同工具分数的尺度偏差和异常值影响，同时切换到随机森林模型（对特征尺度更鲁棒、能捕捉树分裂的非线性边界），并启用概率校准以改善阈值搜索稳定性。\",\n      \"ops\": [\n        {\"op\":\"set_preprocess\",\"key\":\"rank_transform\",\"value\":true},\n        {\"op\":\"set_model\",\"value\":{\"type\":\"random_forest\",\"params\":{\"n_estimators\":400,\"max_depth\":15,\"min_samples_leaf\":3,\"max_features\":\"sqrt\"}}},\n        {\"op\":\"set_decision\",\"key\":\"calibrate\",\"value\":true},\n        {\"op\":\"set_decision\",\"key\":\"threshold_mode\",\"value\":\"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4806
+}

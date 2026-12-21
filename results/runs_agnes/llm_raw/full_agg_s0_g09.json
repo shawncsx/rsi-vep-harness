@@ -1,0 +1,12 @@
+{
+  "gen": 9,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 使用 5 个证据和 GBM 模型在 dev_eval 上 macro-F1 为 0.9278，FN(256) 略多于 FP(235)，且 GPN-MSA、phyloP-241m、GENERator-v2-3B 在 FN 子集中均值显著低于全量（如 GPN-MSA -1.33, GENERator-v2-3B -1.01），表明这些工具对漏判致病变异的判别力不足；同时 HyenaDNA 数值接近零（均值 -2.76e-08, 标准差 2e-06）且未在当前 evidence 中，若引入会因尺度异常主导 z_std 等派生特征，需避免或特殊处理；当前未启用 rank_transform，而 CADD/GENERator 等分布有长尾，可能加剧离群点影响。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用 5 个证据和 GBM 模型在 dev_eval 上 macro-F1 为 0.9278，FN(256) 略多于 FP(235)，且 GPN-MSA、phyloP-241m、GENERator-v2-3B 在 FN 子集中均值显著低于全量（如 GPN-MSA -1.33, GENERator-v2-3B -1.01），表明这些工具对漏判致病变异的判别力不足；同时 HyenaDNA 数值接近零（均值 -2.76e-08, 标准差 2e-06）且未在当前 evidence 中，若引入会因尺度异常主导 z_std 等派生特征，需避免或特殊处理；当前未启用 rank_transform，而 CADD/GENERator 等分布有长尾，可能加剧离群点影响。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"启用 rank_transform 以抑制 CADD、GENERator 等长尾分布的离群值影响，改善对 FN（致病变异中分数偏低）的召回率，同时保持对 FP 的控制；保持现有 5 个证据和 GBM 模型，仅预处理改变。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 evidence 缺少 phyloP-100v（在 FN 中均值 2.05 比 all 低 2.00，FP 中均值 4.98 比 all 高 0.93，判别力最强）和 Evo2-7B-Base，加入它们能提升对漏判致病和误报良性的区分能力；同时移除低信噪比的 HyenaDNA（若之前有引入），改用 7 个证据并调整 GBM 的 l2_regularization 防止过拟合新特征。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"phyloP-241m\",\n            \"phyloP-100v\",\n            \"GENERator-v2-3B\",\n            \"Evo2-7B\",\n            \"Evo2-7B-Base\"\n          ]\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 5,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.05\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5995
+}

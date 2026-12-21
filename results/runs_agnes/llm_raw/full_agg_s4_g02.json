@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型主要依赖少数保守性/综合分数工具，导致对低分致病变异（FN 的 CADD/phyloP 分数显著偏低）召回不足，同时基础模型（Evo2/GENERator）在误报良性变异上偏高，说明证据权重失衡且模型复杂度/正则化未针对该错误模式优化。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型主要依赖少数保守性/综合分数工具，导致对低分致病变异（FN 的 CADD/phyloP 分数显著偏低）召回不足，同时基础模型（Evo2/GENERator）在误报良性变异上偏高，说明证据权重失衡且模型复杂度/正则化未针对该错误模式优化。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多基础模型派生一致性特征并使用 rank_transform 降低异常值影响，以提升对低分致病突变的召回并降低基础模型造成的误报。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phyloP-241m\", \"Evo2-7B\", \"GENERator-3B\", \"Evo2-7B-Base\", \"GENERator-1B\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\", \"rank_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 400, \"learning_rate\": 0.03, \"max_depth\": 4, \"min_samples_leaf\": 80, \"l2_regularization\": 2.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用概率校准与更激进的阈值搜索，平衡假阴性/假阳性数量，以提升 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5940
+}

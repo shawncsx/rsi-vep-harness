@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g4-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前宏平均 F1 主要受限于 Benign 类的召回率偏低（0.9165 vs Pathogenic 0.9350），失败样本显示 Benign 类中存在许多被多个高复杂度基因组模型（如 GENERator, Evo2）高估致病变异的样本，导致假阳性（FP）多于假阴性（FN）。模型可能对基因组基础模型的非线性噪声过度拟合，且缺乏对保守性特征与模型分数的有效权衡。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前宏平均 F1 主要受限于 Benign 类的召回率偏低（0.9165 vs Pathogenic 0.9350），失败样本显示 Benign 类中存在许多被多个高复杂度基因组模型（如 GENERator, Evo2）高估致病变异的样本，导致假阳性（FP）多于假阴性（FN）。模型可能对基因组基础模型的非线性噪声过度拟合，且缺乏对保守性特征与模型分数的有效权衡。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除可靠性较差且方差极大的基因组基础模型（HyenaDNA），并引入保守性更强的特征，同时增加正则化以防止对高维噪声过拟合，从而降低 Benign 类的假阳性。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-241m\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 3, \"min_samples_leaf\": 50, \"l2_regularization\": 0.5}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"认为树模型在处理跨工具一致性特征时表现不佳，切换为逻辑回归并结合校准，利用线性可分性更好的证据组合（如保守性+单一最优模型）来提升 Benign 判读的准确性。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\", \"phyloP-100v\"]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6268
+}
