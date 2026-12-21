@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g5-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：ensemble.member_a 只能是 logistic 或 random_forest"
+  ],
+  "diagnosis": "当前 harness 对高方差工具（如 GPN-MSA, GENERator-v2-3B）过度依赖导致 FP 偏高，且模型缺乏鲁棒性；FN 分析显示保守性证据（phyloP/phastCons）在漏判样本上得分显著偏低，说明召回率受限于这些关键特征的权重不足。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 对高方差工具（如 GPN-MSA, GENERator-v2-3B）过度依赖导致 FP 偏高，且模型缺乏鲁棒性；FN 分析显示保守性证据（phyloP/phastCons）在漏判样本上得分显著偏低，说明召回率受限于这些关键特征的权重不足。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高噪声/高 FP 贡献的模型（GPN-MSA），并引入缺失的关键保守性证据（phyloP/phastCons）以改善召回率，同时使用更稳健的集成策略。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"add_evidence\", \"value\": \"phastCons-100v\"},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"ensemble\",\n          \"params\": {\n            \"member_a\": \"gradient_boosting\",\n            \"member_b\": \"logistic\",\n            \"weight_a\": 0.6,\n            \"C\": 1.0,\n            \"max_iter\": 200,\n            \"learning_rate\": 0.08,\n            \"max_depth\": 4\n          }\n        }}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过标准化（Z-score）统一量纲并引入跨工具一致性特征（z_max, z_mean），增强模型对保守性信号和极端分数的敏感度，从而平衡 FP 与 FN。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 300,\n            \"learning_rate\": 0.05,\n            \"max_depth\": 6,\n            \"min_samples_leaf\": 20,\n            \"l2_regularization\": 0.1\n          }\n        }}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5927
+}

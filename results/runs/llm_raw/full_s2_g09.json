@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（概率极低但真实为致病），表明模型对高置信度致病证据的敏感度不足；同时 FP 样本较多，说明阈值策略未能有效平衡两类错误，且单一梯度提升树可能无法充分捕捉多源异构打分器的非线性交互。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（概率极低但真实为致病），表明模型对高置信度致病证据的敏感度不足；同时 FP 样本较多，说明阈值策略未能有效平衡两类错误，且单一梯度提升树可能无法充分捕捉多源异构打分器的非线性交互。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入概率校准以修正模型输出的置信度偏差，并动态调整阈值以优化宏观 F1 指标。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除噪声较大的证据工具（如 HyenaDNA 和部分 GENERator 变体），并采用更稳健的集成策略（随机森林）来减少过拟合和方差。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-1B\"},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"random_forest\",\n          \"params\": {\n            \"n_estimators\": 300,\n            \"max_depth\": 8,\n            \"min_samples_leaf\": 20\n          }\n        }}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6231
+}

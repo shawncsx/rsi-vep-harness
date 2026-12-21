@@ -1,0 +1,12 @@
+{
+  "gen": 10,
+  "parent": "g6-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前模型在 FN 样本中表现不佳（如 CADD 低但 Evo2/GPN-MSA 极高），表明单一逻辑回归难以捕捉高维非线性交互；同时 FP 样本显示部分工具（如 GENERator-v2）存在过拟合噪声，需引入更稳健的非线性集成或特征工程。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前模型在 FN 样本中表现不佳（如 CADD 低但 Evo2/GPN-MSA 极高），表明单一逻辑回归难以捕捉高维非线性交互；同时 FP 样本显示部分工具（如 GENERator-v2）存在过拟合噪声，需引入更稳健的非线性集成或特征工程。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前线性模型无法有效融合 Evo2/GPN-MSA 等高维非线性信号，且缺乏对异常值的鲁棒性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 30,\n              \"l2_regularization\": 0.1\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"vote_pos_2\",\n            \"z_std\"\n          ]\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"clip\",\n          \"value\": [0.01, 0.99]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"部分证据工具（如 GENERator-v2）在 dev 集上产生高方差噪声导致 FP，需移除低信度工具并采用加权集成策略。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"GENERator-v2-3B\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"weighted_sum\",\n            \"params\": {\n              \"weights\": {\n                \"CADD\": 1.0,\n                \"GPN-MSA\": 1.5,\n                \"Evo2-7B\": 1.2,\n                \"GENERator-v2-1B\": 0.8\n              },\n              \"intercept\": -1.5\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.45\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6111
+}

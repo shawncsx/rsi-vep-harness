@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all 均值），表明模型未能有效利用高置信度的保守性证据（如 phyloP-100v）来召回致病变异；同时 FP 偏高，说明线性加权或随机森林对噪声敏感。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all 均值），表明模型未能有效利用高置信度的保守性证据（如 phyloP-100v）来召回致病变异；同时 FP 偏高，说明线性加权或随机森林对噪声敏感。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入强保守性特征以增强召回率，并移除低信度工具以减少噪声干扰\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"min_samples_leaf\": 10, \"l2_regularization\": 0.001}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"调整证据子集以优先高区分度工具，并通过阈值优化平衡 F1\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"GPN-MSA\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5873
+}

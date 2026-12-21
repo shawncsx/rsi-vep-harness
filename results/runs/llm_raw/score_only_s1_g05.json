@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 4 个证据工具（缺失高维基因组语言模型如 Evo2/GENERator 系列），导致特征空间受限；同时未对量纲差异巨大的原始分数进行标准化，且固定阈值 0.5 未能针对 Pathogenic 类的高召回需求进行优化。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 4 个证据工具（缺失高维基因组语言模型如 Evo2/GENERator 系列），导致特征空间受限；同时未对量纲差异巨大的原始分数进行标准化，且固定阈值 0.5 未能针对 Pathogenic 类的高召回需求进行优化。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入缺失的高性能基因组语言模型证据（Evo2-7B, GENERator-v2-3B），并开启标准化预处理以消除量纲差异，从而提升特征表达能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"将固定阈值策略改为在训练集上自动搜索最优阈值（tune），以平衡 Pathogenic 类的召回率与 Precision，解决当前 FN>FP 的偏差。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4830
+}

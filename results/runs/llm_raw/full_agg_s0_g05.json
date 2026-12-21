@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all），表明模型未能有效利用高置信度的保守性证据（如 phyloP-100v, GPN-MSA）来召回致病变异；同时 FP 样本得分偏高，说明线性融合或随机森林对噪声敏感。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all），表明模型未能有效利用高置信度的保守性证据（如 phyloP-100v, GPN-MSA）来召回致病变异；同时 FP 样本得分偏高，说明线性融合或随机森林对噪声敏感。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低信噪比工具并引入强保守性证据，以增强模型对致病信号的捕捉能力（提升 Recall）\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": \"[0.0, 4.0]\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用逻辑回归替代随机森林，并调整阈值以平衡两类错误的代价（针对宏 F1 优化）\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5932
+}

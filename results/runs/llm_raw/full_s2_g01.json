@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行阈值截断，忽略了其他高信息量但尺度不同的工具（如 GPN-MSA、Evo2 系列），导致无法有效融合多源异构特征；同时缺乏标准化预处理和概率校准，使得不同量纲的分数难以在单一阈值下协同工作。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行阈值截断，忽略了其他高信息量但尺度不同的工具（如 GPN-MSA、Evo2 系列），导致无法有效融合多源异构特征；同时缺乏标准化预处理和概率校准，使得不同量纲的分数难以在单一阈值下协同工作。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高区分度的语言模型证据（GPN-MSA、Evo2）并采用线性加权融合，以弥补单工具 CADD 对特定变异类型识别不足的问题。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"Evo2-7B\": 1.0}, \"intercept\": -2.0}}},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前决策阈值固定为 0.5 且未校准，导致对高置信度样本（如 FP 样本）预测过激；通过启用概率校准和自适应阈值搜索优化宏观 F1。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6067
+}

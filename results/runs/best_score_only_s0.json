@@ -1,0 +1,39 @@
+{
+  "evidence": [
+    "CADD",
+    "GPN-MSA",
+    "phyloP-100v",
+    "phastCons-100v",
+    "Evo2-7B-Base",
+    "GENERator-v2-3B",
+    "phyloP-241m"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [
+    "z_max",
+    "z_mean",
+    "z_std",
+    "vote_pos_2"
+  ],
+  "model": {
+    "type": "mlp",
+    "params": {
+      "hidden": [
+        128,
+        64
+      ],
+      "alpha": 0.0005,
+      "max_iter": 300
+    }
+  },
+  "decision": {
+    "threshold": 0.45,
+    "threshold_mode": "tune",
+    "class_weight": "balanced",
+    "calibrate": true
+  }
+}

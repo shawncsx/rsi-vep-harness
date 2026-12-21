@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g6-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 GENERator-v2-3B"
+  ],
+  "diagnosis": "当前 harness 在 FN 子集上表现不佳（FN 均值显著低于 all），表明模型未能有效利用高置信度的保守性信号（如 phyloP-241m）来召回致病变异，且对噪声较大的语言模型分数（GPN-MSA, GENERator-v2-3B）过度敏感导致 FP 增加。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 子集上表现不佳（FN 均值显著低于 all），表明模型未能有效利用高置信度的保守性信号（如 phyloP-241m）来召回致病变异，且对噪声较大的语言模型分数（GPN-MSA, GENERator-v2-3B）过度敏感导致 FP 增加。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高方差且易产生假阳性的语言模型证据（如 GPN-MSA 和 GENERator-v2-3B），并引入跨工具的一致性特征以增强鲁棒性，同时调整阈值策略以平衡召回率。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_derived\", \"value\": [\"vote_pos_1\", \"z_std\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.52}\n      ]\n    },\n    {\n      \"hypothesis\": \"将模型从随机森林切换为逻辑回归（Logistic Regression），利用其线性决策边界更好地拟合不同尺度证据的加权和，并通过概率校准提升阈值策略的有效性。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5883
+}

@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 仅使用了 4 个证据工具（缺少高维基因组语言模型特征），且未对量纲差异巨大的原始分数进行标准化预处理，导致随机森林难以有效融合异构信号；此外，固定阈值 0.5 可能无法适应正负类不平衡下的最优决策边界。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了 4 个证据工具（缺少高维基因组语言模型特征），且未对量纲差异巨大的原始分数进行标准化预处理，导致随机森林难以有效融合异构信号；此外，固定阈值 0.5 可能无法适应正负类不平衡下的最优决策边界。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多高维基因组语言模型证据（如 Evo2-7B）并开启标准化预处理，以增强特征表达能力和量纲一致性。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_1\", \"vote_pos_2\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除噪声大且信息量低的证据（如 HyenaDNA），改用逻辑回归作为融合器，并尝试概率校准以优化阈值策略。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4830
+}

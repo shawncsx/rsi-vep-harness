@@ -1,0 +1,14 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：未知操作 add_derived"
+  ],
+  "diagnosis": "当前 harness 仅使用单一工具（CADD）进行阈值判读，忽略了高维证据中蕴含的互补信息；统计数据显示部分模型（如 GPN-MSA, GENERator-v2-3B）在致病变异上召回率极高但存在误报，而 CADD 表现平庸，导致宏 F1 未达上限。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一工具（CADD）进行阈值判读，忽略了高维证据中蕴含的互补信息；统计数据显示部分模型（如 GPN-MSA, GENERator-v2-3B）在致病变异上召回率极高但存在误报，而 CADD 表现平庸，导致宏 F1 未达上限。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维证据并采用非线性集成模型（随机森林），以捕捉不同打分器间的交互特征及复杂决策边界。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"phyloP-100v\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 5}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 FN 样本在特定工具（如 GPN-MSA）上得分偏低的问题，通过标准化消除量纲差异并构建跨工具一致性特征（z_max, z_mean），利用加权求和模型进行融合。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"add_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 0.3, \"GPN-MSA\": 0.4, \"phyloP-100v\": 0.2, \"GENERator-v2-3B\": 0.1}, \"intercept\": -2.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.6}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

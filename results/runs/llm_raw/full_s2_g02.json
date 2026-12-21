@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行阈值判读，忽略了其他高信息量但尺度不同的工具（如 GPN-MSA 和 Evo2 系列），导致无法利用多源证据的一致性来区分难例；同时缺乏特征标准化，使得不同量纲的分数在单模型中难以有效融合。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行阈值判读，忽略了其他高信息量但尺度不同的工具（如 GPN-MSA 和 Evo2 系列），导致无法利用多源证据的一致性来区分难例；同时缺乏特征标准化，使得不同量纲的分数在单模型中难以有效融合。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信息量的语言模型证据（GPN-MSA, Evo2-7B）并标准化分数，利用线性加权和模型捕捉多源证据的协同效应，而非依赖单一工具的阈值。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"Evo2-7B\": 1.0}, \"intercept\": -2.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前单阈值模型对概率分布估计不足，通过启用概率校准（isotonic）并调整决策阈值以平衡召回率和精确率，可提升宏观 F1 表现。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6080
+}

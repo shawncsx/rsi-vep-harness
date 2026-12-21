@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用了部分证据工具（CADD, GENERator-v2-3B, GPN-MSA, phyloP-100v），忽略了训练集中表现优异且分布互补的 Evo2 系列和 phastCons 等工具；同时未进行标准化预处理，导致不同量纲的分数在随机森林中难以有效融合。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了部分证据工具（CADD, GENERator-v2-3B, GPN-MSA, phyloP-100v），忽略了训练集中表现优异且分布互补的 Evo2 系列和 phastCons 等工具；同时未进行标准化预处理，导致不同量纲的分数在随机森林中难以有效融合。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入缺失的高价值证据工具（如 Evo2-7B, phastCons）并开启标准化预处理，提升特征空间的判别能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"phastCons-100v\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型对正负样本的分布差异敏感，通过开启概率校准（isotonic）并微调阈值以平衡 F1 指标。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4831
+}

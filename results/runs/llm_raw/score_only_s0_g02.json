@@ -1,0 +1,14 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 dev_eval 上存在明显的阈值偏移（预测阳性率 0.477 vs 真实 0.563），导致对致病样本召回不足（FN=705）；同时仅使用固定权重的线性加和模型，未能利用非线性交互或更复杂的集成策略来捕捉不同证据源的互补性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 dev_eval 上存在明显的阈值偏移（预测阳性率 0.477 vs 真实 0.563），导致对致病样本召回不足（FN=705）；同时仅使用固定权重的线性加和模型，未能利用非线性交互或更复杂的集成策略来捕捉不同证据源的互补性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入自动阈值搜索（tune_mode）并调整类权重以平衡两类样本的 F1 贡献，解决当前固定阈值导致的召回率低下问题。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"替换为随机森林（Random Forest）模型以捕捉证据间的非线性交互，并移除量纲差异巨大的 HyenaDNA 工具以减少噪声干扰。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 5}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4950
+}

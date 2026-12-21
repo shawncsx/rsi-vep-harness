@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 4 个证据工具（缺少高维基因组语言模型特征），且未进行标准化导致量纲差异影响逻辑回归权重；此外，决策阈值虽设为自动搜索但未显式指定优化目标为 macro-F1，可能导致偏向多数类或特定类别的偏差。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 4 个证据工具（缺少高维基因组语言模型特征），且未进行标准化导致量纲差异影响逻辑回归权重；此外，决策阈值虽设为自动搜索但未显式指定优化目标为 macro-F1，可能导致偏向多数类或特定类别的偏差。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"补充缺失的高性能基因组语言模型证据（如 Evo2-7B），并引入标准化预处理以消除量纲影响，提升特征表达能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用更复杂的集成模型（如随机森林）替代逻辑回归，以更好地捕捉非线性交互特征，并显式将阈值优化目标设为 macro-F1。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 5}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4768
+}

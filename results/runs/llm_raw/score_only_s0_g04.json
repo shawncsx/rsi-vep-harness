@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g3-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：set_weight 只在 weighted_sum 模型下有效"
+  ],
+  "diagnosis": "当前 harness 使用简单的线性加权模型（weighted_sum），忽略了非线性交互关系；同时未利用高维派生特征（如 z_max, z_std）来捕捉证据间的不一致性，导致在难以区分的边界样本上表现受限。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用简单的线性加权模型（weighted_sum），忽略了非线性交互关系；同时未利用高维派生特征（如 z_max, z_std）来捕捉证据间的不一致性，导致在难以区分的边界样本上表现受限。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入非线性建模能力以捕捉证据间的复杂交互，并增加高方差证据（如 GPN-MSA, GENERator-v2-3B）的权重以利用其高分辨率信息。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.01}}},\n        {\"op\": \"set_weight\", \"key\": \"GPN-MSA\", \"value\": 1.5},\n        {\"op\": \"set_weight\", \"key\": \"GENERator-v2-3B\", \"value\": 1.4}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用派生特征中的统计量（如最大 z 值、标准差）来增强模型对极端变异和证据冲突的判别力，并采用随机森林集成以提供鲁棒性。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5015
+}

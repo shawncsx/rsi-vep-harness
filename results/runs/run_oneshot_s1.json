@@ -1,0 +1,615 @@
+{
+  "tag": "oneshot_s1",
+  "method": "oneshot",
+  "seed": 1,
+  "n_candidates_requested": 6,
+  "n_candidates_valid": 5,
+  "llm_errors": [
+    "候选3 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了其他高信息量的深度学习模型（如 GENERator、Evo2）提供的互补信号；且未对量纲差异巨大的工具进行标准化预处理，导致特征融合失效。",
+  "seed_dev_metrics": {
+    "n": 6908,
+    "macro_f1": 0.8972723183249499,
+    "f1_pathogenic": 0.9064327485380117,
+    "f1_benign": 0.8881118881118881,
+    "accuracy": 0.8980891719745223,
+    "auroc": 0.9626447572521747,
+    "auprc": 0.9673153535250159,
+    "precision_pathogenic": 0.9388766519823789,
+    "recall_pathogenic": 0.8761562178828366,
+    "pred_pos_rate": 0.5257672264041691,
+    "true_pos_rate": 0.5634047481181239,
+    "brier": 0.07939726074330261,
+    "tp": 3410,
+    "tn": 2794,
+    "fp": 222,
+    "fn": 482,
+    "n_errors": 704,
+    "error_rate": 0.10191082802547771,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.003,
+    "elapsed_s": 0.03,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "seed_test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.8961338710929738,
+    "f1_pathogenic": 0.9059486150759972,
+    "f1_benign": 0.8863191271099505,
+    "accuracy": 0.8970613072116197,
+    "auroc": 0.9606126646313976,
+    "auprc": 0.9650907958981745,
+    "precision_pathogenic": 0.9336832061068703,
+    "recall_pathogenic": 0.8798141765322943,
+    "pred_pos_rate": 0.530991386590103,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.0798430690462132,
+    "tp": 5871,
+    "tn": 4752,
+    "fp": 417,
+    "fn": 802,
+    "n_errors": 1219,
+    "error_rate": 0.10293869278838035,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.002,
+    "elapsed_s": 0.031,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "candidates": [
+    {
+      "hid": "os-c0",
+      "hypothesis": "引入高维深度证据并标准化，以增强模型对复杂变异模式的捕捉能力",
+      "ops": [
+        {
+          "op": "add_evidence",
+          "value": "GENERator-v2-3B"
+        },
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "gradient_boosting",
+            "params": {
+              "max_iter": 200,
+              "learning_rate": 0.08,
+              "max_depth": 6,
+              "min_samples_leaf": 30,
+              "l2_regularization": 0.01
+            }
+          }
+        }
+      ],
+      "diff": "evidence+GENERator-v2-3B; preprocess:standardize=True; model:single_threshold→gradient_boosting",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9151590711977502,
+        "f1_pathogenic": 0.9262861530586127,
+        "f1_benign": 0.9040319893368877,
+        "accuracy": 0.9166184134337001,
+        "auroc": 0.9725792263120159,
+        "auprc": 0.9775062776064873,
+        "precision_pathogenic": 0.9227434982151963,
+        "recall_pathogenic": 0.9298561151079137,
+        "pred_pos_rate": 0.5677475390851187,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06091954133893005,
+        "tp": 3619,
+        "tn": 2713,
+        "fp": 303,
+        "fn": 273,
+        "n_errors": 576,
+        "error_rate": 0.08338158656629995,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 2.903,
+        "elapsed_s": 3.08,
+        "model_type": "gradient_boosting",
+        "n_evidence": 2,
+        "n_derived": 0,
+        "config_chars": 392,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GENERator-v2-3B"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "gradient_boosting",
+          "params": {
+            "max_iter": 200,
+            "learning_rate": 0.08,
+            "max_depth": 6,
+            "min_samples_leaf": 30,
+            "l2_regularization": 0.01
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c1",
+      "hypothesis": "利用派生特征（如最大 z 值、投票数）作为强特征，弥补单一线性模型的表达能力不足",
+      "ops": [
+        {
+          "op": "set_derived",
+          "value": [
+            "z_max",
+            "vote_pos_2",
+            "z_std"
+          ]
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "random_forest",
+            "params": {
+              "n_estimators": 300,
+              "max_depth": 15,
+              "min_samples_leaf": 10
+            }
+          }
+        }
+      ],
+      "diff": "derived:z_max,vote_pos_2,z_std; model:single_threshold→random_forest",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9021821122091435,
+        "f1_pathogenic": 0.915067792274239,
+        "f1_benign": 0.889296432144048,
+        "accuracy": 0.9038795599305154,
+        "auroc": 0.9572592967687238,
+        "auprc": 0.9607161342476546,
+        "precision_pathogenic": 0.9111054508405502,
+        "recall_pathogenic": 0.9190647482014388,
+        "pred_pos_rate": 0.568326577880718,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07275078186392331,
+        "tp": 3577,
+        "tn": 2667,
+        "fp": 349,
+        "fn": 315,
+        "n_errors": 664,
+        "error_rate": 0.09612044006948466,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 1.669,
+        "elapsed_s": 1.932,
+        "model_type": "random_forest",
+        "n_evidence": 1,
+        "n_derived": 3,
+        "config_chars": 355,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_max",
+          "vote_pos_2",
+          "z_std"
+        ],
+        "model": {
+          "type": "random_forest",
+          "params": {
+            "n_estimators": 300,
+            "max_depth": 15,
+            "min_samples_leaf": 10
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c2",
+      "hypothesis": "针对 FN 样本（高保守性但被低估），调整阈值策略以优先召回致病变异",
+      "ops": [
+        {
+          "op": "set_decision",
+          "key": "threshold_mode",
+          "value": "tune"
+        },
+        {
+          "op": "set_decision",
+          "key": "class_weight",
+          "value": "balanced"
+        }
+      ],
+      "diff": "decision:threshold_mode=tune,class_weight=balanced",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9076325865968986,
+        "f1_pathogenic": 0.9192386831275721,
+        "f1_benign": 0.8960264900662251,
+        "accuracy": 0.9090909090909091,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9201853759011328,
+        "recall_pathogenic": 0.9182939362795478,
+        "pred_pos_rate": 0.5622466705269253,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3574,
+        "tn": 2706,
+        "fp": 310,
+        "fn": 318,
+        "n_errors": 628,
+        "error_rate": 0.09090909090909091,
+        "ok": true,
+        "error": null,
+        "threshold": 0.3335,
+        "fit_seconds": 0.499,
+        "elapsed_s": 0.522,
+        "model_type": "single_threshold",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 318,
+        "preprocessed": false,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": "balanced",
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c3",
+      "hypothesis": "使用加权求和模型显式融合多源证据，避免单点失效",
+      "ops": [
+        {
+          "op": "set_model",
+          "value": {
+            "type": "weighted_sum",
+            "params": {
+              "weights": {
+                "CADD": 0.3,
+                "GPN-MSA": 0.2,
+                "GENERator-v2-3B": 0.4,
+                "Evo2-7B": 0.1
+              },
+              "intercept": -1.5
+            }
+          }
+        }
+      ],
+      "diff": "model:single_threshold→weighted_sum",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.33287926474634383,
+        "f1_pathogenic": 0.05156445556946183,
+        "f1_benign": 0.6141940739232258,
+        "accuracy": 0.4515055008685582,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 1.0,
+        "recall_pathogenic": 0.026464542651593013,
+        "pred_pos_rate": 0.014910248986682108,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.22216881389099816,
+        "tp": 103,
+        "tn": 3016,
+        "fp": 0,
+        "fn": 3789,
+        "n_errors": 3789,
+        "error_rate": 0.5484944991314418,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.003,
+        "elapsed_s": 0.023,
+        "model_type": "weighted_sum",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 307,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "weighted_sum",
+          "params": {
+            "weights": {
+              "CADD": 0.3
+            },
+            "intercept": -1.5
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c4",
+      "hypothesis": "采用 MLP 深度神经网络进行非线性特征映射，并强制标准化输入",
+      "ops": [
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        },
+        {
+          "op": "set_derived",
+          "value": [
+            "z_mean",
+            "z_std"
+          ]
+        },
+        {
+          "op": "set_model",
+          "value": {
+            "type": "mlp",
+            "params": {
+              "hidden": [
+                128,
+                64
+              ],
+              "alpha": 0.0001,
+              "max_iter": 500
+            }
+          }
+        }
+      ],
+      "diff": "preprocess:standardize=True; derived:z_mean,z_std; model:single_threshold→mlp",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9080499456083748,
+        "f1_pathogenic": 0.9196967750224849,
+        "f1_benign": 0.8964031161942648,
+        "accuracy": 0.9095251881876085,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9198149575944488,
+        "recall_pathogenic": 0.9195786228160329,
+        "pred_pos_rate": 0.5632599884192241,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06939941294417165,
+        "tp": 3579,
+        "tn": 2704,
+        "fp": 312,
+        "fn": 313,
+        "n_errors": 625,
+        "error_rate": 0.09047481181239143,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 9.4,
+        "elapsed_s": 9.575,
+        "model_type": "mlp",
+        "n_evidence": 1,
+        "n_derived": 2,
+        "config_chars": 324,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_mean",
+          "z_std"
+        ],
+        "model": {
+          "type": "mlp",
+          "params": {
+            "hidden": [
+              128,
+              64
+            ],
+            "alpha": 0.0001,
+            "max_iter": 500
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    }
+  ],
+  "best": {
+    "hid": "os-c0",
+    "dev_metrics": {
+      "n": 6908,
+      "macro_f1": 0.9151590711977502,
+      "f1_pathogenic": 0.9262861530586127,
+      "f1_benign": 0.9040319893368877,
+      "accuracy": 0.9166184134337001,
+      "auroc": 0.9725792263120159,
+      "auprc": 0.9775062776064873,
+      "precision_pathogenic": 0.9227434982151963,
+      "recall_pathogenic": 0.9298561151079137,
+      "pred_pos_rate": 0.5677475390851187,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.06091954133893005,
+      "tp": 3619,
+      "tn": 2713,
+      "fp": 303,
+      "fn": 273,
+      "n_errors": 576,
+      "error_rate": 0.08338158656629995,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 2.903,
+      "elapsed_s": 3.08,
+      "model_type": "gradient_boosting",
+      "n_evidence": 2,
+      "n_derived": 0,
+      "config_chars": 392,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": false
+    },
+    "config": {
+      "evidence": [
+        "CADD",
+        "GENERator-v2-3B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.08,
+          "max_depth": 6,
+          "min_samples_leaf": 30,
+          "l2_regularization": 0.01
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    }
+  },
+  "test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.9158056602616462,
+    "f1_pathogenic": 0.9274373052381659,
+    "f1_benign": 0.9041740152851264,
+    "accuracy": 0.9174125992231043,
+    "auroc": 0.9700270523617769,
+    "auprc": 0.9748206622202985,
+    "precision_pathogenic": 0.9184423218221895,
+    "recall_pathogenic": 0.9366102202907238,
+    "pred_pos_rate": 0.5746495524404661,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.06295809281960844,
+    "tp": 6250,
+    "tn": 4614,
+    "fp": 555,
+    "fn": 423,
+    "n_errors": 978,
+    "error_rate": 0.08258740077689579,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 1.886,
+    "elapsed_s": 1.943,
+    "model_type": "gradient_boosting",
+    "n_evidence": 2,
+    "n_derived": 0,
+    "config_chars": 392,
+    "preprocessed": true,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "llm_usage": {
+    "calls": 35,
+    "prompt_tokens": 96942,
+    "completion_tokens": 15983,
+    "total_time_s": 448.33,
+    "errors": 0
+  },
+  "wall_s": 40.1
+}

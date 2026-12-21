@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上表现优异（0.9228），但 benign 类召回率较低（F1=0.9127 vs pathogenic 的 0.9329），且存在较多假阳性（FP=276）。这表明模型对致病变异的识别能力强，但对良性变异过于敏感或特征区分度在低分区域不足。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现优异（0.9228），但 benign 类召回率较低（F1=0.9127 vs pathogenic 的 0.9329），且存在较多假阳性（FP=276）。这表明模型对致病变异的识别能力强，但对良性变异过于敏感或特征区分度在低分区域不足。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入强一致性派生特征以增强模型对‘一致致病信号’的捕捉能力，同时通过移除高噪声工具（HyenaDNA）减少干扰，并尝试逻辑回归以获得更平滑的概率分布以便精细调优阈值。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前随机森林深度较浅且未利用排序信息，尝试使用梯度提升树（GBM）并开启 rank_transform 预处理，以更好地处理量纲不一的原始分数并挖掘非线性交互特征。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 10, \"l2_regularization\": 0.01}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4856
+}

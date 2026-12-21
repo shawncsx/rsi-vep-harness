@@ -1,0 +1,16 @@
+{
+  "gen": 8,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：未知操作 add_derived"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳，这些样本的 CADD、GPN-MSA 和 GENERator-v2-3B 分数较高但被模型低估，表明模型对高分证据的敏感度不足或存在欠拟合；同时 FP 样本的高分特征（如 phyloP, GPN-MSA）导致阈值策略难以平衡两类错误。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（概率低但真实为致病），而在 FP 样本上存在高置信度误报；模型对高量纲工具（如 GPN-MSA, GENERator-v2-3B）的敏感度不足，且未利用跨工具的统计一致性特征来抑制噪声。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入标准化预处理以统一不同量纲工具的尺度，并移除量纲异常或不可靠的工具（如 HyenaDNA），同时调整梯度提升树的学习率与深度以增强非线性拟合能力。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.02, \"max_depth\": 8, \"min_samples_leaf\": 15, \"l2_regularization\": 0.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用训练集统计信息构造跨工具的相对一致性特征（如 z-score 的方差或排名相关性），并采用逻辑回归作为更稳健的融合器，最后通过阈值搜索优化宏观 F1。\",\n      \"ops\": [\n        {\"op\": \"add_derived\", \"value\": [\"z_variance\", \"rank_correlation_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳，这些样本的 CADD、GPN-MSA 和 GENERator-v2-3B 分数较高但被模型低估，表明模型对高分证据的敏感度不足或存在欠拟合；同时 FP 样本的高分特征（如 phyloP, GPN-MSA）导致阈值策略难以平衡两类错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入 Evo2-7B 作为强致病性信号源，并启用标准化以统一量纲，提升模型对高分变异特征的捕捉能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"降低模型复杂度并启用概率校准，减少过拟合导致的 FN 误判，同时通过阈值微调优化宏观 F1。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 150, \"learning_rate\": 0.1, \"max_depth\": 3, \"min_samples_leaf\": 20, \"l2_regularization\": 0.0}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6231
+}

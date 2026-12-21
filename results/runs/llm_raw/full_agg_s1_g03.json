@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 仅依赖单一工具（CADD）且未进行标准化，导致无法利用高维证据空间；FN 分析显示 GPN-MSA 和 Evo2 系列在致病变异上得分显著高于平均值，应将其纳入并采用非线性模型以捕捉复杂交互。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅依赖单一工具（CADD）且未进行标准化，导致无法利用高维证据空间；FN 分析显示 GPN-MSA 和 Evo2 系列在致病变异上得分显著高于平均值，应将其纳入并采用非线性模型以捕捉复杂交互。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高召回率工具（GPN-MSA, Evo2）并标准化数据，利用决策树处理非线性的证据交互，同时自动搜索最优阈值以平衡 FN/FP。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"tree\", \"params\": {\"max_depth\": 8, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除噪声极大的工具（HyenaDNA），使用加权逻辑回归融合多源证据，并通过概率校准提升决策边界与真实分布的一致性。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

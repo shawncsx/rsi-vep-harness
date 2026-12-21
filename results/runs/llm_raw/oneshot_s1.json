@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "user_prompt_chars": 6015,
+    "errors": [
+      "候选3 非法：evidence 中不存在 HyenaDNA"
+    ],
+    "attempts": 1,
+    "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了其他高信息量的深度学习模型（如 GENERator、Evo2）提供的互补信号；且未对量纲差异巨大的工具进行标准化预处理，导致特征融合失效。"
+  },
+  "raw": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了其他高信息量的深度学习模型（如 GENERator、Evo2）提供的互补信号；且未对量纲差异巨大的工具进行标准化预处理，导致特征融合失效。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维深度证据并标准化，以增强模型对复杂变异模式的捕捉能力\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.01}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用派生特征（如最大 z 值、投票数）作为强特征，弥补单一线性模型的表达能力不足\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 15, \"min_samples_leaf\": 10}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 FN 样本（高保守性但被低估），调整阈值策略以优先召回致病变异\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除低质量或噪声大的证据（如 HyenaDNA 分数为 0），减少特征干扰\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用加权求和模型显式融合多源证据，避免单点失效\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 0.3, \"GPN-MSA\": 0.2, \"GENERator-v2-3B\": 0.4, \"Evo2-7B\": 0.1}, \"intercept\": -1.5}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用 MLP 深度神经网络进行非线性特征映射，并强制标准化输入\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"mlp\", \"params\": {\"hidden\": [128, 64], \"alpha\": 0.0001, \"max_iter\": 500}}}\n      ]\n    }\n  ]\n}"
+  ]
+}

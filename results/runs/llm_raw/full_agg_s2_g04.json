@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 3 个证据工具且采用简单的线性加权，导致模型无法捕捉不同工具间的非线性交互；统计数据显示 phyloP 和 GPN-MSA 在漏判（FN）样本上得分显著偏低，而 GENERator 系列在误报（FP）样本上得分偏高，需引入更多高区分度证据并优化融合策略。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 3 个证据工具且采用简单的线性加权，导致模型无法捕捉不同工具间的非线性交互；统计数据显示 phyloP 和 GPN-MSA 在漏判（FN）样本上得分显著偏低，而 GENERator 系列在误报（FP）样本上得分偏高，需引入更多高区分度证据并优化融合策略。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过增加 Evo2-7B 和 phyloP 等关键证据工具，并利用 rank_transform 预处理消除量纲差异，提升模型对致病性变异的召回能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 phyloP 在 FN 样本中得分偏低的问题，引入 phastCons 作为保守性补充证据，并采用 logistic 回归模型进行非线性融合，同时调整阈值以平衡 FP 和 FN。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"phastCons-100v\"},\n        {\"op\": \"remove_evidence\", \"value\": \"CADD\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"vote_pos_2\", \"vote_neg_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5877
+}

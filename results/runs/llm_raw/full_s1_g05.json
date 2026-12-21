@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 FN 样本（高置信度致病）上表现不佳，主要因为部分强证据工具（如 GPN-MSA, GENERator-v2-3B）的分数存在异常值或量纲差异，导致模型未能充分捕捉这些‘强信号’；同时，梯度提升树对非线性交互的拟合能力可能不足以处理多源异构数据的复杂组合模式。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本（高置信度致病）上表现不佳，主要因为部分强证据工具（如 GPN-MSA, GENERator-v2-3B）的分数存在异常值或量纲差异，导致模型未能充分捕捉这些‘强信号’；同时，梯度提升树对非线性交互的拟合能力可能不足以处理多源异构数据的复杂组合模式。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入 rank_transform 将原始分数映射为经验分位数（0-1），消除量纲差异并压缩异常值影响，使不同分布的证据工具在模型输入空间具有可比性。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"替换为 Random Forest 集成模型，利用其内置的 Bagging 机制降低单棵树的方差，并通过特征重要性自动学习证据间的非线性交互关系，同时保持对异常值的鲁棒性。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"random_forest\",\n          \"params\": {\n            \"n_estimators\": 200,\n            \"max_depth\": 15,\n            \"min_samples_leaf\": 10\n          }\n        }}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6222
+}

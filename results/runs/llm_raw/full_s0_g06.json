@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被忽略），而在 FP 样本上过度敏感（低 CADD/phyloP 却被预测为致病）；模型使用默认参数且未进行概率校准，导致决策边界未能有效区分两类错误模式。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被忽略），而在 FP 样本上过度敏感（低 CADD/phyloP 却被预测为致病）；模型使用默认参数且未进行概率校准，导致决策边界未能有效区分两类错误模式。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除高方差但不可靠的 Evo2-7B 工具，并引入 rank_transform 预处理来增强特征鲁棒性，同时调整梯度提升树参数以平衡召回率与精确度。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 15, \"l2_regularization\": 0.0}}\n      }\n    ],\n    \"hypothesis\": \"通过启用概率校准（isotonic）解决模型输出分布偏差，并显式设置更严格的致病阈值以过滤假阳性，同时保留所有证据工具以利用其多样性。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.65},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6241
+}

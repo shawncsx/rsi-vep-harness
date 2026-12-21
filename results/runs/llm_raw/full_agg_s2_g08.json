@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g6-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在召回率（FN）上表现不足，分析显示 phyloP 系列和 GPN-MSA 等保守性/进化模型在致病变异（FN 集）上的得分显著低于全量均值，而 GENERator 系列在良性变异（FP 集）上存在过度报警倾向，导致模型难以平衡两类错误。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在召回率（FN）上表现不足，分析显示 phyloP 系列和 GPN-MSA 等保守性/进化模型在致病变异（FN 集）上的得分显著低于全量均值，而 GENERator 系列在良性变异（FP 集）上存在过度报警倾向，导致模型难以平衡两类错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高噪声且对 FN 贡献极低的 HyenaDNA，并引入 Evo2-7B 以增强进化保守性特征的召回能力，同时调整阈值策略以优先降低假阴性。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.5},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 phyloP 系列在 FN 集得分偏低的问题，采用 Rank Transform 预处理将原始分数映射为经验分位数（0-1），消除量纲差异并增强模型对相对排序的敏感度，从而提升召回率。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 300,\n            \"learning_rate\": 0.05,\n            \"max_depth\": 6,\n            \"min_samples_leaf\": 10,\n            \"l2_regularization\": 0.01\n          }\n        }},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_1\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5883
+}

@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "user_prompt_chars": 6021,
+    "errors": [],
+    "attempts": 1,
+    "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值决策，忽略了其他高信噪比工具（如 GPN-MSA、Evo2 系列）提供的互补信息；且未对量纲差异巨大的原始分数进行标准化或秩变换预处理，导致多工具融合特征缺失。"
+  },
+  "raw": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行硬阈值决策，忽略了其他高信噪比工具（如 GPN-MSA、Evo2 系列）提供的互补信息；且未对量纲差异巨大的原始分数进行标准化或秩变换预处理，导致多工具融合特征缺失。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信噪比的基因组语言模型（GPN-MSA, Evo2-7B）作为额外证据源，以弥补单一 CADD 分数的信息不足。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"消除不同工具间量纲和尺度的差异，使特征在模型输入空间具有可比性，提升非线性模型的拟合能力。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用训练集经验分布将原始分数映射到标准正态分布（秩变换），增强模型对极端值和噪声的鲁棒性。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"从简单的单阈值线性规则升级为逻辑回归，利用其参数空间自动学习各证据的权重及截距。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"在训练集上自动搜索最优决策阈值，以平衡 Pathogenic 和 Benign 两类错误的 F1 值。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"构建跨工具的统计派生特征（如最大 z 值、平均 z 值），让模型显式学习证据间的一致性模式。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\"]}\n      ]\n    }\n  ]\n}"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "gen": 10,
+  "parent": "g8-c0",
+  "method": "score_only",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：未知操作 add_derived",
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上已接近平台（0.9289），主要瓶颈在于对罕见致病变异的召回率不足（FN=258），且模型结构（MLP）与线性加权和相比，在处理高维稀疏证据时的泛化能力可能存在边际收益递减。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上已达平台期（0.9289），主要瓶颈在于对罕见致病变异的召回率不足（FN=258）且存在一定误报（FP=226），表明模型过于保守或特征融合未能有效捕捉长尾分布中的高置信度信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前证据集包含大量噪声工具（如 HyenaDNA 全零分、部分 GNN 类工具），且 MLP 对非线性交互的拟合能力受限于浅层结构，导致难以从复杂特征中提取致病信号。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"GENERator-1B\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 500,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 20,\n              \"l2_regularization\": 0.01\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"z_std\",\n            \"vote_pos_3\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前预处理仅做标准化，未利用证据间的一致性信息；且决策阈值固定为 0.52 导致在低阳性率区域漏检较多，调整阈值策略并引入一致性特征可提升召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"add_derived\",\n          \"value\": \"consistency_score\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.48\n        }\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上已接近平台（0.9289），主要瓶颈在于对罕见致病变异的召回率不足（FN=258），且模型结构（MLP）与线性加权和相比，在处理高维稀疏证据时的泛化能力可能存在边际收益递减。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入缺失的 Evo2-7B 证据工具以增强特征空间覆盖度，并移除量纲异常或噪声较大的 HyenaDNA（其分数全为 0），同时调整 MLP 结构以平衡拟合能力与泛化性。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"mlp\", \"params\": {\"hidden\": [64, 32], \"alpha\": 0.001, \"max_iter\": 200}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"将模型从 MLP 切换为梯度提升树（Gradient Boosting），利用其更强的非线性拟合能力和对异常值的鲁棒性，同时启用概率校准以优化阈值策略下的 F1 表现。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40, \"l2_regularization\": 0.0}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4909
+}

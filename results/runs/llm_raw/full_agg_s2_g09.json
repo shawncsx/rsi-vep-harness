@@ -1,0 +1,17 @@
+{
+  "gen": 9,
+  "parent": "g8-c0",
+  "method": "full_agg",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：未知操作 add_derived",
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上对 phyloP 类保守性打分器召回不足（FN 均值显著低于全量均值），且 FP 样本上 GPN-MSA 等模型打分偏高导致误报；同时使用固定阈值 0.48 未针对正负样本分布差异进行优化，且未利用缺失的 Evo2-7B 工具增强特征空间。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 和 FP 上的表现高度对称（FN=261, FP=251），表明模型对致病性和良性变异的区分度已接近饱和，但存在轻微的‘保守性不足’问题：phyloP 类工具在漏判的致病变异上得分显著偏低（FN-mean 为负），说明当前证据集或特征工程未能充分捕捉保守性信号；同时，HyenaDNA 等高分量纲工具可能引入了噪声，且固定阈值 0.48 未针对类别不平衡进行自适应调整。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低信噪比或冗余的高分工具（如 HyenaDNA），并引入缺失的 Evo2-7B 证据以增强模型对保守性变异（phyloP）的召回能力，同时通过自适应阈值搜索优化 F1 值。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-7B\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前 harness 使用了 rank_transform（经验分位）作为主要预处理，这可能导致不同分布的工具间特征相关性被破坏；改用 z-score 标准化并引入 vote_pos_1（高置信度投票数）等强语义派生特征，配合更深的梯度提升树以挖掘非线性交互。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": false\n        },\n        {\n          \"op\": \"add_derived\",\n          \"value\": \"vote_pos_1\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 400,\n              \"learning_rate\": 0.03,\n              \"max_depth\": 8,\n              \"min_samples_leaf\": 5,\n              \"l2_regularization\": 0.0\n            }\n          }\n        }\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上对 phyloP 类保守性打分器召回不足（FN 均值显著低于全量均值），且 FP 样本上 GPN-MSA 等模型打分偏高导致误报；同时使用固定阈值 0.48 未针对正负样本分布差异进行优化，且未利用缺失的 Evo2-7B 工具增强特征空间。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除低效/噪声证据（HyenaDNA）并引入高召回潜力的 Evo2-7B，同时让模型自动搜索最优阈值以平衡 FN 和 FP 的代价。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 phyloP 在 FN 样本中得分偏低的问题，通过增加 clip 截尾参数抑制极端低分（防止保守性打分被异常值拉低），并调整梯度提升树结构以增强非线性拟合能力。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 400,\n            \"learning_rate\": 0.03,\n            \"max_depth\": 8,\n            \"min_samples_leaf\": 5,\n            \"l2_regularization\": 0.001\n          }\n        }}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5971
+}

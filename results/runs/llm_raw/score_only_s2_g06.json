@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g5-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 使用 Logistic 回归且开启概率校准（isotonic），在宏 F1 已接近平台期（0.9168 vs 归档最优 0.9225）的情况下，过度平滑了决策边界；同时证据集仅包含 5 个工具，未充分利用高维基因组语言模型（如 GENERator-v2-3B, GPN-MSA）提供的强判别信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用 Logistic 回归且开启概率校准（isotonic），在宏 F1 已接近平台期（0.9168 vs 归档最优 0.9225）的情况下，过度平滑了决策边界；同时证据集仅包含 5 个工具，未充分利用高维基因组语言模型（如 GENERator-v2-3B, GPN-MSA）提供的强判别信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除概率校准并调整阈值以优化宏 F1：当前 isotonic 校准可能引入了不必要的噪声，导致决策边界偏离最优位置；同时增加高维语言模型证据以增强特征空间表达能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": false},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    },\n    {\n      \"hypothesis\": \"引入排名变换（Rank Transform）替代标准化：针对量纲差异大且存在离群值的语言模型分数，基于训练集经验分布的秩转换比 Z-score 更稳健；同时切换至随机森林以捕捉非线性交互。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": false},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4797
+}

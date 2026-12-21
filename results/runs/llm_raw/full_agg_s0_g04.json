@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 过度依赖高量纲但噪声大的模型（如 GENERator-v2-3B），导致对致病变异召回不足（FN 均值低）且对良性变异误报过多（FP 均值高）；同时使用梯度提升树而非逻辑回归，难以捕捉线性加权和的稳健性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 过度依赖高量纲但噪声大的模型（如 GENERator-v2-3B），导致对致病变异召回不足（FN 均值低）且对良性变异误报过多（FP 均值高）；同时使用梯度提升树而非逻辑回归，难以捕捉线性加权和的稳健性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高方差噪声源并引入强保守性证据以增强召回率，同时改用逻辑回归获得更平滑的概率分布。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过特征截尾去除极端异常值干扰，并调整阈值以平衡高召回率与低误报率。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.42},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_1\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5986
+}

@@ -1,0 +1,193 @@
+{
+  "n_total": 39473,
+  "n_pos": 22242,
+  "n_neg": 17231,
+  "splits": {
+    "dev_fit": 20723,
+    "dev_eval": 6908,
+    "test": 11842
+  },
+  "split_pos_rate": {
+    "dev_fit": 0.5635,
+    "dev_eval": 0.5634,
+    "test": 0.5635
+  },
+  "chrom_counts": {
+    "1": 3745,
+    "10": 1336,
+    "11": 2390,
+    "12": 2180,
+    "13": 587,
+    "14": 1277,
+    "15": 1346,
+    "16": 1533,
+    "17": 2631,
+    "18": 611,
+    "19": 2705,
+    "2": 3140,
+    "20": 853,
+    "21": 472,
+    "22": 723,
+    "3": 2211,
+    "4": 1123,
+    "5": 1525,
+    "6": 1881,
+    "7": 1977,
+    "8": 982,
+    "9": 1433,
+    "X": 2796,
+    "Y": 16
+  },
+  "score_stats": {
+    "CADD": {
+      "auroc_all": 0.9633,
+      "auroc_dev_eval": 0.9626,
+      "pearson_all": 0.8062,
+      "mean": 2.583382,
+      "std": 1.767588,
+      "min": -4.3287,
+      "max": 12.4122,
+      "n_unique": 39277
+    },
+    "phyloP-100v": {
+      "auroc_all": 0.9232,
+      "auroc_dev_eval": 0.9221,
+      "pearson_all": 0.7322,
+      "mean": 4.051801,
+      "std": 3.896419,
+      "min": -20.0,
+      "max": 10.003,
+      "n_unique": 11377
+    },
+    "phyloP-241m": {
+      "auroc_all": 0.9076,
+      "auroc_dev_eval": 0.9084,
+      "pearson_all": 0.6991,
+      "mean": 4.271235,
+      "std": 3.839487,
+      "min": -20.0,
+      "max": 8.903,
+      "n_unique": 10083
+    },
+    "phastCons-100v": {
+      "auroc_all": 0.8759,
+      "auroc_dev_eval": 0.8758,
+      "pearson_all": 0.669,
+      "mean": 0.698261,
+      "std": 0.44101,
+      "min": 0.0,
+      "max": 1.0,
+      "n_unique": 957
+    },
+    "GPN-MSA": {
+      "auroc_all": 0.9687,
+      "auroc_dev_eval": 0.9671,
+      "pearson_all": 0.7989,
+      "mean": 5.716803,
+      "std": 4.917618,
+      "min": -12.6328,
+      "max": 13.6641,
+      "n_unique": 8006
+    },
+    "NT": {
+      "auroc_all": 0.5809,
+      "auroc_dev_eval": 0.5674,
+      "pearson_all": 0.1807,
+      "mean": 0.571977,
+      "std": 1.89632,
+      "min": -13.7019,
+      "max": 11.9655,
+      "n_unique": 39473
+    },
+    "NT-v2": {
+      "auroc_all": 0.6653,
+      "auroc_dev_eval": 0.6567,
+      "pearson_all": 0.3294,
+      "mean": 1.132145,
+      "std": 2.427781,
+      "min": -8.4123,
+      "max": 11.3505,
+      "n_unique": 39473
+    },
+    "HyenaDNA": {
+      "auroc_all": 0.5001,
+      "auroc_dev_eval": 0.512,
+      "pearson_all": 0.001,
+      "mean": 0.0,
+      "std": 2e-06,
+      "min": -0.0,
+      "max": 0.0,
+      "n_unique": 329
+    },
+    "Evo2-1B-Base": {
+      "auroc_all": 0.8653,
+      "auroc_dev_eval": 0.8628,
+      "pearson_all": 0.6333,
+      "mean": 3.408914,
+      "std": 4.048984,
+      "min": -10.4209,
+      "max": 15.281,
+      "n_unique": 27976
+    },
+    "Evo2-7B-Base": {
+      "auroc_all": 0.9188,
+      "auroc_dev_eval": 0.923,
+      "pearson_all": 0.7125,
+      "mean": 4.131862,
+      "std": 3.990092,
+      "min": -9.5932,
+      "max": 10.4871,
+      "n_unique": 22291
+    },
+    "Evo2-7B": {
+      "auroc_all": 0.9254,
+      "auroc_dev_eval": 0.9288,
+      "pearson_all": 0.721,
+      "mean": 4.308392,
+      "std": 4.08281,
+      "min": -9.4381,
+      "max": 10.5313,
+      "n_unique": 21108
+    },
+    "GENERator-1B": {
+      "auroc_all": 0.9065,
+      "auroc_dev_eval": 0.907,
+      "pearson_all": 0.6833,
+      "mean": 4.770625,
+      "std": 4.951115,
+      "min": -16.5721,
+      "max": 23.0224,
+      "n_unique": 39473
+    },
+    "GENERator-3B": {
+      "auroc_all": 0.9181,
+      "auroc_dev_eval": 0.9178,
+      "pearson_all": 0.6993,
+      "mean": 5.310011,
+      "std": 5.16129,
+      "min": -11.4615,
+      "max": 22.8169,
+      "n_unique": 39473
+    },
+    "GENERator-v2-1B": {
+      "auroc_all": 0.9109,
+      "auroc_dev_eval": 0.9126,
+      "pearson_all": 0.6879,
+      "mean": 4.888092,
+      "std": 5.040681,
+      "min": -16.2276,
+      "max": 22.9616,
+      "n_unique": 39473
+    },
+    "GENERator-v2-3B": {
+      "auroc_all": 0.9216,
+      "auroc_dev_eval": 0.9221,
+      "pearson_all": 0.7034,
+      "mean": 5.558866,
+      "std": 5.385915,
+      "min": -13.3009,
+      "max": 22.9881,
+      "n_unique": 39473
+    }
+  }
+}

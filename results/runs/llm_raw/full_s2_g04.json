@@ -1,0 +1,12 @@
+{
+  "gen": 4,
+  "parent": "g3-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用了保守性打分器（phyloP/phastCons），忽略了高信噪比的深度学习模型（如 GENERator/Evo2）；且未进行标准化，导致不同量纲的分数在梯度提升树中难以有效融合。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了保守性打分器（phyloP/phastCons），忽略了高信噪比的深度学习模型（如 GENERator/Evo2）；且未进行标准化，导致不同量纲的分数在梯度提升树中难以有效融合。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维深度学习的强特征（如 GPN-MSA, GENERator-v2-3B），并统一数据尺度以消除量纲差异对模型拟合的影响。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"phyloP-100v\", \"phastCons-100v\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型对高置信度样本（如 FP 样本）过于敏感，需通过调整阈值策略和特征工程来平衡召回率与精确率。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.65}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6204
+}

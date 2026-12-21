@@ -1,0 +1,16 @@
+{
+  "gen": 9,
+  "parent": "g6-c0",
+  "method": "full_agg",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：set_weight 只在 weighted_sum 模型下有效"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳，因为高权重的 GENERator 系列工具在致病变异上的得分显著低于其在良性变异上的得分（FN-均值差为负），导致召回率不足；同时模型对极端异常值的鲁棒性可能不足。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all 均值），表明模型未能有效利用高置信度的保守性证据（如 phyloP-100v, GPN-MSA）来召回致病变异；同时 FP 较高，说明线性融合策略对噪声敏感且阈值策略未针对类别不平衡优化。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高方差且对 FN 贡献低的工具（HyenaDNA），并引入强保守性证据（Evo2-7B）以增强召回率，同时使用随机森林替代梯度提升树以更好地处理非线性交互。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-7B\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"random_forest\",\n            \"params\": {\n              \"n_estimators\": 300,\n              \"max_depth\": 12,\n              \"min_samples_leaf\": 15\n            }\n          }\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"fixed\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"class_weight\",\n          \"value\": \"balanced\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 phyloP-100v 在 FN 样本上得分偏低的问题，采用 rank_transform 预处理替代 standardize 以对齐分布，并调整加权策略降低高方差工具的权重，防止过拟合噪声。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_weight\",\n          \"key\": \"phyloP-100v\",\n          \"value\": 0.3\n        },\n        {\n          \"op\": \"set_weight\",\n          \"key\": \"GPN-MSA\",\n          \"value\": 0.4\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold\",\n          \"value\": 0.52\n        }\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳，因为高权重的 GENERator 系列工具在致病变异上的得分显著低于其在良性变异上的得分（FN-均值差为负），导致召回率不足；同时模型对极端异常值的鲁棒性可能不足。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除在 FN 样本上表现极差的 GENERator-v2-3B 工具，并引入 Evo2-7B 以增强对致病变异的召回能力，同时调整阈值降低误报。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"phyloP-100v\", \"GENERator-v2-3B\"]},\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 GENERator 系列工具在 FN 样本上得分偏低的问题，采用加权求和模型显式降低其权重，并启用概率校准以修正评分偏差。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"phyloP-100v\": 1.0, \"GENERator-v2-3B\": 0.3}, \"intercept\": -1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5971
+}

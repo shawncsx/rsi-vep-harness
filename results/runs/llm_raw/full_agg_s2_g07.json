@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g6-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在召回率（Recall）上表现优于精确率（Precision），导致 FP 过多；证据统计显示 phyloP 系列和 GPN-MSA 在 FN 样本中得分显著偏低，而在 FP 样本中偏高，说明这些高方差工具对致病变异的判别能力不稳定，且当前加权和模型未能有效抑制其噪声。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在召回率（Recall）上表现优于精确率（Precision），导致 FP 过多；证据统计显示 phyloP 系列和 GPN-MSA 在 FN 样本中得分显著偏低，而在 FP 样本中偏高，说明这些高方差工具对致病变异的判别能力不稳定，且当前加权和模型未能有效抑制其噪声。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入强一致性特征以增强模型对致病变异的鲁棒性，同时通过移除高方差但低信度的工具（如 HyenaDNA）来减少噪声输入。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"min_samples_leaf\": 60, \"l2_regularization\": 0.1}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用 rank_transform 预处理将原始分数映射为相对排名，消除量纲差异并降低异常值影响；同时调整阈值策略以平衡两类错误的代价。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 500, \"max_depth\": 8, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.42}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5883
+}

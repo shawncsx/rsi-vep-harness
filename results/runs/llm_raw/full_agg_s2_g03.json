@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：未知操作 add_derived"
+  ],
+  "diagnosis": "当前 harness 在 phyloP-100v 和 GPN-MSA 等强信号工具上存在严重的召回不足（FN 均值显著低于全量均值），且加权求和模型对高方差工具的鲁棒性较差，导致在致病样本密集区漏判较多。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 phyloP-100v 和 GPN-MSA 等强信号工具上存在严重的召回不足（FN 均值显著低于全量均值），且加权求和模型对高方差工具的鲁棒性较差，导致在致病样本密集区漏判较多。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入跨证据的一致性特征以缓解单工具噪声，并采用逻辑回归替代线性加和以捕捉非线性交互。\",\n      \"ops\": [\n        {\"op\": \"add_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除高方差且对 FN 贡献最大的 phyloP-100v，并调整阈值以平衡召回率（当前阈值过低导致大量 FN）。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.65}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5917
+}

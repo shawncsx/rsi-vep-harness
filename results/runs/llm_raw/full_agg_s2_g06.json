@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g3-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 3 个证据工具（CADD, GPN-MSA, Evo2-7B），导致模型无法利用 phyloP 等强保守性信号来区分 FN 样本；同时加权求和模型缺乏非线性拟合能力，难以处理不同工具间的尺度差异和交互效应。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 3 个证据工具（CADD, GPN-MSA, Evo2-7B），导致模型无法利用 phyloP 等强保守性信号来区分 FN 样本；同时加权求和模型缺乏非线性拟合能力，难以处理不同工具间的尺度差异和交互效应。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高权重的保守性证据（phyloP）以改善对致病变异的召回率（降低 FN），并采用随机森林捕捉非线性特征。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-241m\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 5}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过标准化和秩转换消除量纲差异，并引入跨工具的一致性特征（如 z_max）增强模型鲁棒性。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40, \"l2_regularization\": 0.1}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5877
+}

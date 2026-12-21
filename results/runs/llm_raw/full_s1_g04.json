@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g2-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被模型判为 benign），表明模型未能有效利用高置信度保守性证据；同时 FP 样本显示部分良性变异具有较高分数，提示特征尺度或模型对噪声敏感。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被模型判为 benign），表明模型未能有效利用高置信度保守性证据；同时 FP 样本显示部分良性变异具有较高分数，提示特征尺度或模型对噪声敏感。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除低信噪比工具（HyenaDNA）并增加强保守性证据（GPN-MSA, phyloP），提升模型捕捉高置信度致病信号的能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\", \"vote_neg_1\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"引入概率校准以修正模型输出的偏差，并调整阈值策略以平衡高召回率与特异性。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.42}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6235
+}

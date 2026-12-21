@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅依赖单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高可靠性工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时模型过于简单（单阈值），缺乏对多源异构证据的融合与交互学习能力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅依赖单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高可靠性工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时模型过于简单（单阈值），缺乏对多源异构证据的融合与交互学习能力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信息量的语言模型证据并标准化，以解决量纲不一致导致的特征权重失衡问题\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"Evo2-7B\": 1.0}, \"intercept\": -2.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用决策树模型捕捉非线性特征交互，并引入派生特征（如最大 z 值、投票数）增强判别能力\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6073
+}

@@ -1,0 +1,1290 @@
+[
+  {
+    "hid": "g8-c0",
+    "gen": 8,
+    "parent": "g6-c0",
+    "origin": "llm",
+    "score": 0.92447,
+    "macro_f1": 0.92447,
+    "accuracy": 0.92559,
+    "auroc": 0.97703,
+    "n_evidence": 6,
+    "model_type": "gradient_boosting",
+    "hypothesis": "使用梯度提升树（Gradient Boosting）替代随机森林，利用其更强的非线性拟合能力和正则化特性来降低过拟合风险，同时调整阈值策略以平衡致病与良性类别的 F1 值。",
+    "diagnosis": "当前 harness 在 FN 样本（高置信度致病）上的漏检率较高，表明模型未能充分捕捉到部分保守性评分较低但其他证据（如 GPN-MSA 或 Evo2 系列）支持致病的复杂模式；同时 FP 样本显示模型对噪声较大的工具（如 GENERator-v2-3B）过于敏感，导致阈值策略在训练集上过度偏向召回。",
+    "diff": "model:random_forest→gradient_boosting; decision:threshold=0.45,threshold_mode=fixed",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "phyloP-241m",
+        "phastCons-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": [
+          0.05,
+          0.95
+        ]
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "min_samples_leaf": 20,
+          "l2_regularization": 0.1
+        }
+      },
+      "decision": {
+        "threshold": 0.45,
+        "threshold_mode": "fixed",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9244714165682865,
+      "f1_pathogenic": 0.9336774193548387,
+      "f1_benign": 0.9152654137817342,
+      "accuracy": 0.9255935147654892,
+      "auroc": 0.9770319685895847,
+      "auprc": 0.9817118769684091,
+      "precision_pathogenic": 0.937791601866252,
+      "recall_pathogenic": 0.9295991778006166,
+      "pred_pos_rate": 0.5584829183555298,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05554280638147363,
+      "tp": 3618,
+      "tn": 2776,
+      "fp": 240,
+      "fn": 274,
+      "n_errors": 514,
+      "error_rate": 0.07440648523451071,
+      "ok": true,
+      "error": null,
+      "threshold": 0.45,
+      "fit_seconds": 3.966,
+      "elapsed_s": 4.16,
+      "model_type": "gradient_boosting",
+      "n_evidence": 6,
+      "n_derived": 3,
+      "config_chars": 488,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g6-c0",
+    "gen": 6,
+    "parent": "g5-c1",
+    "origin": "llm",
+    "score": 0.92431,
+    "macro_f1": 0.92431,
+    "accuracy": 0.92559,
+    "auroc": 0.97672,
+    "n_evidence": 6,
+    "model_type": "random_forest",
+    "hypothesis": "移除不稳定的 GENERator 系列证据并引入缺失的 CADD 和 phyloP 高分值证据，以增强对保守性变异的捕捉能力，同时减少高方差噪声干扰。",
+    "diagnosis": "当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被其他负向证据拉低），表明模型未能有效利用高置信度的保守性信号；FP 样本则显示部分工具（如 GENERator）存在过拟合或噪声，导致整体决策边界过于宽松。",
+    "diff": "evidence+phyloP-241m,phastCons-100v; preprocess:clip=[0.05, 0.95]",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "phyloP-241m",
+        "phastCons-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": [
+          0.05,
+          0.95
+        ]
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "random_forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 15,
+          "min_samples_leaf": 10
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9243087427146318,
+      "f1_pathogenic": 0.9341700819672131,
+      "f1_benign": 0.9144474034620506,
+      "accuracy": 0.9255935147654892,
+      "auroc": 0.9767175696729467,
+      "auprc": 0.9815710700098732,
+      "precision_pathogenic": 0.9313074565883555,
+      "recall_pathogenic": 0.9370503597122302,
+      "pred_pos_rate": 0.5668789808917197,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05558726611440342,
+      "tp": 3647,
+      "tn": 2747,
+      "fp": 269,
+      "fn": 245,
+      "n_errors": 514,
+      "error_rate": 0.07440648523451071,
+      "ok": true,
+      "error": null,
+      "threshold": 0.42,
+      "fit_seconds": 2.919,
+      "elapsed_s": 3.386,
+      "model_type": "random_forest",
+      "n_evidence": 6,
+      "n_derived": 3,
+      "config_chars": 438,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g10-c0",
+    "gen": 10,
+    "parent": "g6-c1",
+    "origin": "llm",
+    "score": 0.92168,
+    "macro_f1": 0.92168,
+    "accuracy": 0.92299,
+    "auroc": 0.97659,
+    "n_evidence": 4,
+    "model_type": "random_forest",
+    "hypothesis": "当前随机森林深度过大导致过拟合噪声，且缺乏概率校准；改用浅层树并开启 Isotonic 校准以平滑输出分布，提升阈值策略的有效性。",
+    "diagnosis": "当前 harness 在 FN 样本上表现不佳（概率极低但真实为致病），表明模型对高置信度证据的加权或非线性捕捉能力不足；同时 FP 样本概率较高，说明阈值策略未能有效区分‘强致病信号’与‘噪声/假阳性’。",
+    "diff": "derived:z_max,z_mean; model:random_forest→random_forest; decision:calibrate=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean"
+      ],
+      "model": {
+        "type": "random_forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 8,
+          "min_samples_leaf": 15
+        }
+      },
+      "decision": {
+        "threshold": 0.48,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.921682010365521,
+      "f1_pathogenic": 0.9317948717948717,
+      "f1_benign": 0.9115691489361702,
+      "accuracy": 0.9229878401852925,
+      "auroc": 0.9765869712339261,
+      "auprc": 0.9798016901560662,
+      "precision_pathogenic": 0.9298874104401228,
+      "recall_pathogenic": 0.933710174717369,
+      "pred_pos_rate": 0.5657209033005212,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05623830229455385,
+      "tp": 3634,
+      "tn": 2742,
+      "fp": 274,
+      "fn": 258,
+      "n_errors": 532,
+      "error_rate": 0.07701215981470759,
+      "ok": true,
+      "error": null,
+      "threshold": 0.475,
+      "fit_seconds": 5.036,
+      "elapsed_s": 5.357,
+      "model_type": "random_forest",
+      "n_evidence": 4,
+      "n_derived": 2,
+      "config_chars": 381,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g6-c1",
+    "gen": 6,
+    "parent": "g5-c1",
+    "origin": "llm",
+    "score": 0.92158,
+    "macro_f1": 0.92158,
+    "accuracy": 0.92284,
+    "auroc": 0.97617,
+    "n_evidence": 4,
+    "model_type": "random_forest",
+    "hypothesis": "引入 rank_transform 将原始分数映射为经验分位数，消除量纲差异并缓解极端值（如 GENERator 的高分）对线性/树模型的影响，同时调整阈值以平衡召回率。",
+    "diagnosis": "当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被其他负向证据拉低），表明模型未能有效利用高置信度的保守性信号；FP 样本则显示部分工具（如 GENERator）存在过拟合或噪声，导致整体决策边界过于宽松。",
+    "diff": "preprocess:rank_transform=True; decision:threshold=0.48",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "random_forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 15,
+          "min_samples_leaf": 10
+        }
+      },
+      "decision": {
+        "threshold": 0.48,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9215791414663714,
+      "f1_pathogenic": 0.9315350032113038,
+      "f1_benign": 0.9116232797214392,
+      "accuracy": 0.9228430804863926,
+      "auroc": 0.9761728131704563,
+      "auprc": 0.9809482823885699,
+      "precision_pathogenic": 0.931415360904187,
+      "recall_pathogenic": 0.9316546762589928,
+      "pred_pos_rate": 0.5635495078170237,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05687486954761231,
+      "tp": 3626,
+      "tn": 2749,
+      "fp": 267,
+      "fn": 266,
+      "n_errors": 533,
+      "error_rate": 0.07715691951360741,
+      "ok": true,
+      "error": null,
+      "threshold": 0.46,
+      "fit_seconds": 1.762,
+      "elapsed_s": 1.943,
+      "model_type": "random_forest",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 397,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g7-c1",
+    "gen": 7,
+    "parent": "g6-c1",
+    "origin": "llm",
+    "score": 0.92139,
+    "macro_f1": 0.92139,
+    "accuracy": 0.9227,
+    "auroc": 0.97595,
+    "n_evidence": 4,
+    "model_type": "gradient_boosting",
+    "hypothesis": "当前随机森林的 max_depth=15 和 min_samples_leaf=10 可能导致过平滑，无法捕捉多证据工具间的精细非线性交互；改用更深的树结构或梯度提升模型以增强表达能力。",
+    "diagnosis": "当前 harness 在 dev_eval 上的宏观 F1 (0.9216) 略低于归档最优值 (0.9243)，主要瓶颈在于模型对高置信度致病变异的召回不足（FN 多发生在 CADD/GPN-MSA 高分但综合概率未达阈值的样本），且当前随机森林的树深与叶节点数设置可能导致了对复杂非线性交互特征的欠拟合。",
+    "diff": "model:random_forest→gradient_boosting",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 8,
+          "min_samples_leaf": 20,
+          "l2_regularization": 0.01
+        }
+      },
+      "decision": {
+        "threshold": 0.48,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9213875818330606,
+      "f1_pathogenic": 0.9315384615384615,
+      "f1_benign": 0.9112367021276596,
+      "accuracy": 0.9226983207874928,
+      "auroc": 0.9759475670694971,
+      "auprc": 0.9807271267580085,
+      "precision_pathogenic": 0.9296315250767656,
+      "recall_pathogenic": 0.9334532374100719,
+      "pred_pos_rate": 0.5657209033005212,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05762959953036719,
+      "tp": 3633,
+      "tn": 2741,
+      "fp": 275,
+      "fn": 259,
+      "n_errors": 534,
+      "error_rate": 0.07730167921250723,
+      "ok": true,
+      "error": null,
+      "threshold": 0.43,
+      "fit_seconds": 4.787,
+      "elapsed_s": 4.903,
+      "model_type": "gradient_boosting",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 446,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g5-c1",
+    "gen": 5,
+    "parent": "g2-c1",
+    "origin": "llm",
+    "score": 0.92122,
+    "macro_f1": 0.92122,
+    "accuracy": 0.92255,
+    "auroc": 0.97617,
+    "n_evidence": 4,
+    "model_type": "random_forest",
+    "hypothesis": "替换为 Random Forest 集成模型，利用其内置的 Bagging 机制降低单棵树的方差，并通过特征重要性自动学习证据间的非线性交互关系，同时保持对异常值的鲁棒性。",
+    "diagnosis": "当前 harness 在 FN 样本（高置信度致病）上表现不佳，主要因为部分强证据工具（如 GPN-MSA, GENERator-v2-3B）的分数存在异常值或量纲差异，导致模型未能充分捕捉这些‘强信号’；同时，梯度提升树对非线性交互的拟合能力可能不足以处理多源异构数据的复杂组合模式。",
+    "diff": "model:gradient_boosting→random_forest",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "random_forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 15,
+          "min_samples_leaf": 10
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.921219319562563,
+      "f1_pathogenic": 0.9314717561163058,
+      "f1_benign": 0.9109668830088201,
+      "accuracy": 0.922553561088593,
+      "auroc": 0.9761701722365949,
+      "auprc": 0.9809448860251734,
+      "precision_pathogenic": 0.9287356321839081,
+      "recall_pathogenic": 0.934224049331963,
+      "pred_pos_rate": 0.5667342211928199,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05687985203270106,
+      "tp": 3636,
+      "tn": 2737,
+      "fp": 279,
+      "fn": 256,
+      "n_errors": 535,
+      "error_rate": 0.07744643891140707,
+      "ok": true,
+      "error": null,
+      "threshold": 0.44,
+      "fit_seconds": 2.771,
+      "elapsed_s": 4.354,
+      "model_type": "random_forest",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 397,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g2-c1",
+    "gen": 2,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.92035,
+    "macro_f1": 0.92035,
+    "accuracy": 0.92154,
+    "auroc": 0.97683,
+    "n_evidence": 4,
+    "model_type": "gradient_boosting",
+    "hypothesis": "使用非线性集成模型替代线性阈值，以解决 CADD 分数在极端值或特定变异类型上的预测偏差。",
+    "diagnosis": "当前 harness 仅使用单一证据（CADD），忽略了其他高信息量但尺度不同的工具；且未进行标准化导致不同量纲的分数无法在加权模型中有效融合，限制了决策边界的学习能力。",
+    "diff": "evidence+GPN-MSA,phyloP-100v,Evo2-7B; preprocess:standardize=True; derived:z_max,z_mean,vote_pos_2; model:single_threshold→gradient_boosting",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.05,
+          "max_depth": 5,
+          "min_samples_leaf": 30,
+          "l2_regularization": 0.01
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9203513060549869,
+      "f1_pathogenic": 0.9300825593395253,
+      "f1_benign": 0.9106200527704486,
+      "accuracy": 0.9215402431962941,
+      "auroc": 0.9768269980453681,
+      "auprc": 0.9817042959864212,
+      "precision_pathogenic": 0.9339378238341969,
+      "recall_pathogenic": 0.9262589928057554,
+      "pred_pos_rate": 0.5587724377533295,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05684195405757913,
+      "tp": 3605,
+      "tn": 2761,
+      "fp": 255,
+      "fn": 287,
+      "n_errors": 542,
+      "error_rate": 0.07845975680370584,
+      "ok": true,
+      "error": null,
+      "threshold": 0.46,
+      "fit_seconds": 3.228,
+      "elapsed_s": 3.289,
+      "model_type": "gradient_boosting",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 446,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g5-c0",
+    "gen": 5,
+    "parent": "g2-c1",
+    "origin": "llm",
+    "score": 0.92035,
+    "macro_f1": 0.92035,
+    "accuracy": 0.92154,
+    "auroc": 0.97683,
+    "n_evidence": 4,
+    "model_type": "gradient_boosting",
+    "hypothesis": "引入 rank_transform 将原始分数映射为经验分位数（0-1），消除量纲差异并压缩异常值影响，使不同分布的证据工具在模型输入空间具有可比性。",
+    "diagnosis": "当前 harness 在 FN 样本（高置信度致病）上表现不佳，主要因为部分强证据工具（如 GPN-MSA, GENERator-v2-3B）的分数存在异常值或量纲差异，导致模型未能充分捕捉这些‘强信号’；同时，梯度提升树对非线性交互的拟合能力可能不足以处理多源异构数据的复杂组合模式。",
+    "diff": "preprocess:rank_transform=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.05,
+          "max_depth": 5,
+          "min_samples_leaf": 30,
+          "l2_regularization": 0.01
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9203513060549869,
+      "f1_pathogenic": 0.9300825593395253,
+      "f1_benign": 0.9106200527704486,
+      "accuracy": 0.9215402431962941,
+      "auroc": 0.9768269980453681,
+      "auprc": 0.9817042959864212,
+      "precision_pathogenic": 0.9339378238341969,
+      "recall_pathogenic": 0.9262589928057554,
+      "pred_pos_rate": 0.5587724377533295,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05684195405757913,
+      "tp": 3605,
+      "tn": 2761,
+      "fp": 255,
+      "fn": 287,
+      "n_errors": 542,
+      "error_rate": 0.07845975680370584,
+      "ok": true,
+      "error": null,
+      "threshold": 0.46,
+      "fit_seconds": 5.134,
+      "elapsed_s": 5.423,
+      "model_type": "gradient_boosting",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 445,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g7-c0",
+    "gen": 7,
+    "parent": "g6-c1",
+    "origin": "llm",
+    "score": 0.91969,
+    "macro_f1": 0.91969,
+    "accuracy": 0.92125,
+    "auroc": 0.97585,
+    "n_evidence": 4,
+    "model_type": "random_forest",
+    "hypothesis": "通过增加决策阈值搜索空间（放宽阈值下限）并启用概率校准，以牺牲少量精度换取对高置信度致病变异的更好召回，从而提升宏观 F1。",
+    "diagnosis": "当前 harness 在 dev_eval 上的宏观 F1 (0.9216) 略低于归档最优值 (0.9243)，主要瓶颈在于模型对高置信度致病变异的召回不足（FN 多发生在 CADD/GPN-MSA 高分但综合概率未达阈值的样本），且当前随机森林的树深与叶节点数设置可能导致了对复杂非线性交互特征的欠拟合。",
+    "diff": "decision:threshold=0.42,threshold_mode=fixed,calibrate=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": true,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "random_forest",
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 15,
+          "min_samples_leaf": 10
+        }
+      },
+      "decision": {
+        "threshold": 0.42,
+        "threshold_mode": "fixed",
+        "class_weight": "balanced",
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9196933348890545,
+      "f1_pathogenic": 0.930876747141042,
+      "f1_benign": 0.908509922637067,
+      "accuracy": 0.9212507237984945,
+      "auroc": 0.9758533879603405,
+      "auprc": 0.978666673296017,
+      "precision_pathogenic": 0.920814479638009,
+      "recall_pathogenic": 0.9411613566289825,
+      "pred_pos_rate": 0.575854082223509,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.056510825237479675,
+      "tp": 3663,
+      "tn": 2701,
+      "fp": 315,
+      "fn": 229,
+      "n_errors": 544,
+      "error_rate": 0.0787492762015055,
+      "ok": true,
+      "error": null,
+      "threshold": 0.42,
+      "fit_seconds": 4.803,
+      "elapsed_s": 5.219,
+      "model_type": "random_forest",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 397,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": "balanced",
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g4-c0",
+    "gen": 4,
+    "parent": "g2-c1",
+    "origin": "llm",
+    "score": 0.9185,
+    "macro_f1": 0.9185,
+    "accuracy": 0.92038,
+    "auroc": 0.97647,
+    "n_evidence": 4,
+    "model_type": "gradient_boosting",
+    "hypothesis": "引入概率校准以修正模型输出的偏差，并调整阈值策略以平衡高召回率与特异性。",
+    "diagnosis": "当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被模型判为 benign），表明模型未能有效利用高置信度保守性证据；同时 FP 样本显示部分良性变异具有较高分数，提示特征尺度或模型对噪声敏感。",
+    "diff": "decision:threshold=0.42,threshold_mode=fixed,calibrate=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.05,
+          "max_depth": 5,
+          "min_samples_leaf": 30,
+          "l2_regularization": 0.01
+        }
+      },
+      "decision": {
+        "threshold": 0.42,
+        "threshold_mode": "fixed",
+        "class_weight": "balanced",
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9184992291812658,
+      "f1_pathogenic": 0.9308871575772807,
+      "f1_benign": 0.9061113007852509,
+      "accuracy": 0.9203821656050956,
+      "auroc": 0.9764714516753403,
+      "auprc": 0.9795020042812278,
+      "precision_pathogenic": 0.9109690113133301,
+      "recall_pathogenic": 0.9516957862281603,
+      "pred_pos_rate": 0.5885929357266937,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.05651761309786921,
+      "tp": 3704,
+      "tn": 2654,
+      "fp": 362,
+      "fn": 188,
+      "n_errors": 550,
+      "error_rate": 0.07961783439490445,
+      "ok": true,
+      "error": null,
+      "threshold": 0.42,
+      "fit_seconds": 9.634,
+      "elapsed_s": 9.974,
+      "model_type": "gradient_boosting",
+      "n_evidence": 4,
+      "n_derived": 3,
+      "config_chars": 447,
+      "preprocessed": true,
+      "threshold_mode": "fixed",
+      "class_weight": "balanced",
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g3-c0",
+    "gen": 3,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.91223,
+    "macro_f1": 0.91223,
+    "accuracy": 0.91372,
+    "auroc": 0.97366,
+    "n_evidence": 3,
+    "model_type": "weighted_sum",
+    "hypothesis": "引入高信息量的语言模型证据并标准化，以解决量纲不一致导致的特征权重失衡问题",
+    "diagnosis": "当前 harness 仅依赖单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高可靠性工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时模型过于简单（单阈值），缺乏对多源异构证据的融合与交互学习能力。",
+    "diff": "evidence+GPN-MSA,Evo2-7B; preprocess:standardize=True; model:single_threshold→weighted_sum",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "weighted_sum",
+        "params": {
+          "weights": {
+            "CADD": 1.0,
+            "GPN-MSA": 1.0,
+            "Evo2-7B": 1.0
+          },
+          "intercept": -2.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9122334837702735,
+      "f1_pathogenic": 0.9236680327868853,
+      "f1_benign": 0.9007989347536618,
+      "accuracy": 0.9137232194557036,
+      "auroc": 0.9736560032004711,
+      "auprc": 0.9793331214225025,
+      "precision_pathogenic": 0.9208375893769152,
+      "recall_pathogenic": 0.9265159301130524,
+      "pred_pos_rate": 0.5668789808917197,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.15975472936330498,
+      "tp": 3606,
+      "tn": 2706,
+      "fp": 310,
+      "fn": 286,
+      "n_errors": 596,
+      "error_rate": 0.08627678054429647,
+      "ok": true,
+      "error": null,
+      "threshold": 0.13,
+      "fit_seconds": 0.787,
+      "elapsed_s": 0.874,
+      "model_type": "weighted_sum",
+      "n_evidence": 3,
+      "n_derived": 0,
+      "config_chars": 365,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g9-c0",
+    "gen": 9,
+    "parent": "g8-c0",
+    "origin": "llm",
+    "score": 0.90857,
+    "macro_f1": 0.90857,
+    "accuracy": 0.91054,
+    "auroc": 0.96948,
+    "n_evidence": 6,
+    "model_type": "weighted_sum",
+    "hypothesis": "采用加权求和（Weighted Sum）模型替代树模型，利用跨工具的一致性特征（如 z_max, vote_pos_2）进行融合，并通过概率校准解决评分尺度不一致导致的阈值偏移问题。",
+    "diagnosis": "当前 harness 在 FN 样本（高致病性但低分）和 FP 样本（高分但非致病）上的表现差异表明，模型未能有效区分'强保守但非功能'与'弱保守但致病'的变异，且梯度提升树对非线性交互特征捕捉不足。",
+    "diff": "model:gradient_boosting→weighted_sum; decision:threshold_mode=tune,calibrate=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "phyloP-241m",
+        "phastCons-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": [
+          0.05,
+          0.95
+        ]
+      },
+      "derived": [
+        "z_max",
+        "z_mean",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "weighted_sum",
+        "params": {
+          "weights": {
+            "CADD": 0.15,
+            "GPN-MSA": 0.2,
+            "phyloP-100v": 0.15,
+            "phyloP-241m": 0.15,
+            "phastCons-100v": 0.1,
+            "Evo2-7B": 0.25
+          },
+          "intercept": -1.5
+        }
+      },
+      "decision": {
+        "threshold": 0.45,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": true
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9085685021768486,
+      "f1_pathogenic": 0.921989396617016,
+      "f1_benign": 0.8951476077366813,
+      "accuracy": 0.9105385060799074,
+      "auroc": 0.9694780458316181,
+      "auprc": 0.9754929102987405,
+      "precision_pathogenic": 0.9062034739454095,
+      "recall_pathogenic": 0.9383350462487153,
+      "pred_pos_rate": 0.5833815865662999,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.27821574969206736,
+      "tp": 3652,
+      "tn": 2638,
+      "fp": 378,
+      "fn": 240,
+      "n_errors": 618,
+      "error_rate": 0.08946149392009264,
+      "ok": true,
+      "error": null,
+      "threshold": 0.17,
+      "fit_seconds": 0.828,
+      "elapsed_s": 0.968,
+      "model_type": "weighted_sum",
+      "n_evidence": 6,
+      "n_derived": 3,
+      "config_chars": 519,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": true
+    }
+  },
+  {
+    "hid": "g1-c0",
+    "gen": 1,
+    "parent": "g0-seed",
+    "origin": "llm",
+    "score": 0.90763,
+    "macro_f1": 0.90763,
+    "accuracy": 0.90909,
+    "auroc": 0.96264,
+    "n_evidence": 1,
+    "model_type": "single_threshold",
+    "hypothesis": "使用自适应阈值策略替代固定阈值，以平衡病理样本的召回率与假阳性率",
+    "diagnosis": "当前 harness 仅使用单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高价值工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时固定阈值 0.5 未能针对病理样本召回率略低而优化。",
+    "diff": "decision:threshold_mode=tune,class_weight=balanced",
+    "config": {
+      "evidence": [
+        "CADD"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "single_threshold",
+        "params": {
+          "score": "CADD",
+          "direction": 1,
+          "value": 3.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9076325865968986,
+      "f1_pathogenic": 0.9192386831275721,
+      "f1_benign": 0.8960264900662251,
+      "accuracy": 0.9090909090909091,
+      "auroc": 0.9626447572521747,
+      "auprc": 0.9673153535250159,
+      "precision_pathogenic": 0.9201853759011328,
+      "recall_pathogenic": 0.9182939362795478,
+      "pred_pos_rate": 0.5622466705269253,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.07939726074330261,
+      "tp": 3574,
+      "tn": 2706,
+      "fp": 310,
+      "fn": 318,
+      "n_errors": 628,
+      "error_rate": 0.09090909090909091,
+      "ok": true,
+      "error": null,
+      "threshold": 0.3335,
+      "fit_seconds": 0.782,
+      "elapsed_s": 0.856,
+      "model_type": "single_threshold",
+      "n_evidence": 1,
+      "n_derived": 0,
+      "config_chars": 318,
+      "preprocessed": false,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g2-c0",
+    "gen": 2,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.90763,
+    "macro_f1": 0.90763,
+    "accuracy": 0.90909,
+    "auroc": 0.96264,
+    "n_evidence": 4,
+    "model_type": "single_threshold",
+    "hypothesis": "引入更多互补的证据源并统一尺度，以捕捉单靠 CADD 无法识别的致病模式（如保守性信号）。",
+    "diagnosis": "当前 harness 仅使用单一证据（CADD），忽略了其他高信息量但尺度不同的工具；且未进行标准化导致不同量纲的分数无法在加权模型中有效融合，限制了决策边界的学习能力。",
+    "diff": "evidence+GPN-MSA,phyloP-100v,Evo2-7B; preprocess:standardize=True",
+    "config": {
+      "evidence": [
+        "CADD",
+        "GPN-MSA",
+        "phyloP-100v",
+        "Evo2-7B"
+      ],
+      "preprocess": {
+        "standardize": true,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "single_threshold",
+        "params": {
+          "score": "CADD",
+          "direction": 1,
+          "value": 3.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9076325865968986,
+      "f1_pathogenic": 0.9192386831275721,
+      "f1_benign": 0.8960264900662251,
+      "accuracy": 0.9090909090909091,
+      "auroc": 0.9626447572521747,
+      "auprc": 0.9673153535250159,
+      "precision_pathogenic": 0.9201853759011328,
+      "recall_pathogenic": 0.9182939362795478,
+      "pred_pos_rate": 0.5622466705269253,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.07939726074330261,
+      "tp": 3574,
+      "tn": 2706,
+      "fp": 310,
+      "fn": 318,
+      "n_errors": 628,
+      "error_rate": 0.09090909090909091,
+      "ok": true,
+      "error": null,
+      "threshold": 0.3335,
+      "fit_seconds": 0.774,
+      "elapsed_s": 0.838,
+      "model_type": "single_threshold",
+      "n_evidence": 4,
+      "n_derived": 0,
+      "config_chars": 354,
+      "preprocessed": true,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g3-c1",
+    "gen": 3,
+    "parent": "g1-c0",
+    "origin": "llm",
+    "score": 0.90763,
+    "macro_f1": 0.90763,
+    "accuracy": 0.90909,
+    "auroc": 0.96153,
+    "n_evidence": 1,
+    "model_type": "gradient_boosting",
+    "hypothesis": "使用决策树模型捕捉非线性特征交互，并引入派生特征（如最大 z 值、投票数）增强判别能力",
+    "diagnosis": "当前 harness 仅依赖单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高可靠性工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时模型过于简单（单阈值），缺乏对多源异构证据的融合与交互学习能力。",
+    "diff": "derived:z_max,vote_pos_2; model:single_threshold→gradient_boosting",
+    "config": {
+      "evidence": [
+        "CADD"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [
+        "z_max",
+        "vote_pos_2"
+      ],
+      "model": {
+        "type": "gradient_boosting",
+        "params": {
+          "max_iter": 300,
+          "learning_rate": 0.05,
+          "max_depth": 6,
+          "min_samples_leaf": 10,
+          "l2_regularization": 0.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "tune",
+        "class_weight": "balanced",
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.9076325865968986,
+      "f1_pathogenic": 0.9192386831275721,
+      "f1_benign": 0.8960264900662251,
+      "accuracy": 0.9090909090909091,
+      "auroc": 0.9615278126116007,
+      "auprc": 0.9639596807491156,
+      "precision_pathogenic": 0.9201853759011328,
+      "recall_pathogenic": 0.9182939362795478,
+      "pred_pos_rate": 0.5622466705269253,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.07029419643370195,
+      "tp": 3574,
+      "tn": 2706,
+      "fp": 310,
+      "fn": 318,
+      "n_errors": 628,
+      "error_rate": 0.09090909090909091,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 3.558,
+      "elapsed_s": 3.624,
+      "model_type": "gradient_boosting",
+      "n_evidence": 1,
+      "n_derived": 2,
+      "config_chars": 399,
+      "preprocessed": false,
+      "threshold_mode": "tune",
+      "class_weight": "balanced",
+      "calibrate": false
+    }
+  },
+  {
+    "hid": "g0-seed",
+    "gen": 0,
+    "parent": null,
+    "origin": "seed",
+    "score": 0.89727,
+    "macro_f1": 0.89727,
+    "accuracy": 0.89809,
+    "auroc": 0.96264,
+    "n_evidence": 1,
+    "model_type": "single_threshold",
+    "hypothesis": "",
+    "diagnosis": "",
+    "diff": "",
+    "config": {
+      "evidence": [
+        "CADD"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "single_threshold",
+        "params": {
+          "score": "CADD",
+          "direction": 1,
+          "value": 3.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    },
+    "metrics": {
+      "n": 6908,
+      "macro_f1": 0.8972723183249499,
+      "f1_pathogenic": 0.9064327485380117,
+      "f1_benign": 0.8881118881118881,
+      "accuracy": 0.8980891719745223,
+      "auroc": 0.9626447572521747,
+      "auprc": 0.9673153535250159,
+      "precision_pathogenic": 0.9388766519823789,
+      "recall_pathogenic": 0.8761562178828366,
+      "pred_pos_rate": 0.5257672264041691,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.07939726074330261,
+      "tp": 3410,
+      "tn": 2794,
+      "fp": 222,
+      "fn": 482,
+      "n_errors": 704,
+      "error_rate": 0.10191082802547771,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 0.003,
+      "elapsed_s": 0.034,
+      "model_type": "single_threshold",
+      "n_evidence": 1,
+      "n_derived": 0,
+      "config_chars": 313,
+      "preprocessed": false,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": false
+    }
+  }
+]

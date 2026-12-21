@@ -1,0 +1,14 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 仅使用单一工具 CADD 进行阈值判读，忽略了高维异构证据（如 GPN-MSA、Evo2 系列）蕴含的互补信息；且未对量纲差异巨大的打分器进行标准化，导致模型无法有效融合多源信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一工具 CADD 进行阈值判读，忽略了高维异构证据（如 GPN-MSA、Evo2 系列）蕴含的互补信息；且未对量纲差异巨大的打分器进行标准化，导致模型无法有效融合多源信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维异构证据并标准化，利用线性模型捕捉特征间的加性交互关系，替代单一阈值规则。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"phyloP-100v\", \"Evo2-7B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"phyloP-100v\": 1.0, \"Evo2-7B\": 1.0}, \"intercept\": -2.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 FN 多（漏诊）的问题，移除低信噪比工具并引入强召回导向的派生特征（如最大 z 值），使用逻辑回归进行软分类。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

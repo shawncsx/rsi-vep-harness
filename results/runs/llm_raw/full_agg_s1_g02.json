@@ -1,0 +1,18 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：set_weight 只在 weighted_sum 模型下有效",
+    "候选0 非法：evidence 中不存在 HyenaDNA",
+    "候选1 非法：参数 max_depth=15.0 越界 [2, 12]"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上对高保守性证据（如 phyloP）召回不足，且过度依赖高方差的语言模型导致 FP 波动；需引入跨工具一致性特征以增强鲁棒性，并调整阈值策略以平衡两类错误。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all 均值），表明模型未能有效利用高置信度的保守性证据（如 phyloP-100v）来召回致病变异；同时 FP 样本受 GPN-MSA 等强打分器影响过大，导致阈值策略难以平衡两类错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除噪声极大的 HyenaDNA（其分数几乎为 0 且无区分度）并引入 Evo2-7B（在训练集表现稳健），同时启用 rank_transform 以消除量纲差异，提升模型对致病变异的召回能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型为随机森林且未进行概率校准，导致输出分数分布可能不符合贝叶斯假设；改用逻辑回归（logistic）并开启 isotonic 校准，配合降低 CADD 权重以抑制其过拟合倾向，优化宏观 F1。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 0.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_weight\", \"key\": \"CADD\", \"value\": 0.3}\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上对高保守性证据（如 phyloP）召回不足，且过度依赖高方差的语言模型导致 FP 波动；需引入跨工具一致性特征以增强鲁棒性，并调整阈值策略以平衡两类错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入派生特征 z_max 和 vote_pos_2 来捕捉最强证据的一致性，同时移除噪声极大的 HyenaDNA 以提升信号纯度。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用决策树模型替代随机森林，通过更深的树结构捕捉非线性交互，并强制使用 rank_transform 预处理以消除量纲差异带来的偏差。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"tree\", \"params\": {\"max_depth\": 15, \"min_samples_leaf\": 3}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5873
+}

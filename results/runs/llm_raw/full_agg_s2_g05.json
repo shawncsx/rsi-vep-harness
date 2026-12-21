@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g4-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本中表现不佳（FN 均值显著低于 all），表明模型未能有效召回高致病性变异；同时 FP 样本得分偏高，说明部分良性变异被过度评分。现有证据集包含 HyenaDNA（几乎全为 0）且未充分利用 Evo2 系列的高区分度特征，导致决策边界不够鲁棒。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本中表现不佳（FN 均值显著低于 all），表明模型未能有效召回高致病性变异；同时 FP 样本得分偏高，说明部分良性变异被过度评分。现有证据集包含 HyenaDNA（几乎全为 0）且未充分利用 Evo2 系列的高区分度特征，导致决策边界不够鲁棒。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除噪声极大的工具（HyenaDNA），并引入高区分度的 Evo2-7B 工具以增强对致病变异的召回能力，同时调整阈值策略平衡 FP/FN。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.52},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.04, \"max_depth\": 8, \"min_samples_leaf\": 20, \"l2_regularization\": 0.1}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过标准化预处理消除不同工具间的量纲差异，并引入一致性特征（如 z_max）来捕捉跨工具的协同信号，使用随机森林集成减少单棵树的过拟合风险。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": null}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5949
+}

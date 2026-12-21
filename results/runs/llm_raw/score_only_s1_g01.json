@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行阈值截断，忽略了大量高潜力的语言模型证据（如 GENERator-v2-3B），导致特征空间极度贫乏；同时未对量纲差异巨大的原始分数进行标准化，限制了线性或非线性融合器的表现。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行阈值截断，忽略了大量高潜力的语言模型证据（如 GENERator-v2-3B），导致特征空间极度贫乏；同时未对量纲差异巨大的原始分数进行标准化，限制了线性或非线性融合器的表现。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信息量的语言模型证据并标准化分数，以增强特征表达能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用逻辑回归融合多证据，并自动搜索最优决策阈值以平衡召回率与精确率。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GENERator-v2-3B\", \"GPN-MSA\", \"phyloP-100v\"]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"z_max\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

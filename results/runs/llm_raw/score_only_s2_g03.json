@@ -1,0 +1,14 @@
+{
+  "gen": 3,
+  "parent": "g2-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 仅使用了 3 个证据工具（CADD, phyloP, phastCons），而训练集统计显示 GPN-MSA 和 GENERator 系列等语言模型在训练集上具有极高的区分度（高均值、大方差）；同时 ensemble 模型中的随机森林与梯度提升树参数过于保守（深度浅、叶子大），导致未能充分挖掘非线性交互特征，且阈值固定为 0.5 未针对正负类不平衡进行优化。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了 3 个证据工具（CADD, phyloP, phastCons），而训练集统计显示 GPN-MSA 和 GENERator 系列等语言模型在训练集上具有极高的区分度（高均值、大方差）；同时 ensemble 模型中的随机森林与梯度提升树参数过于保守（深度浅、叶子大），导致未能充分挖掘非线性交互特征，且阈值固定为 0.5 未针对正负类不平衡进行优化。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信息量的语言模型证据（如 GENERator-v2-3B）并启用标准化预处理，以解决量纲差异和噪声问题，同时放宽随机森林深度以提升拟合能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"ensemble\",\n          \"params\": {\n            \"member_a\": \"random_forest\",\n            \"member_b\": \"gradient_boosting\",\n            \"weight_a\": 0.5,\n            \"C\": 1.0,\n            \"max_iter\": 200,\n            \"learning_rate\": 0.08,\n            \"max_depth\": 8\n          }\n        }}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用训练集数据自动搜索最优决策阈值（tune），并移除低区分度的 HyenaDNA 证据，以平衡召回率与准确率。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4911
+}

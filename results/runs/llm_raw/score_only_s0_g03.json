@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g2-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 使用简单的线性加权求和模型，忽略了不同证据工具间量纲差异大、噪声分布异质性的事实；同时缺乏非线性交互特征（如最大/最小分数）来捕捉极端变异信号，导致在难以区分的边界样本上 F1 提升空间有限。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 使用简单的线性加权求和模型，忽略了不同证据工具间量纲差异大、噪声分布异质性的事实；同时缺乏非线性交互特征（如最大/最小分数）来捕捉极端变异信号，导致在难以区分的边界样本上 F1 提升空间有限。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入派生特征以增强模型对极端保守性信号的敏感度，弥补线性模型无法捕捉非线性交互的缺陷。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-241m\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用非线性集成模型（随机森林）替代线性加权和，以更好地处理特征间的复杂关系并减少过拟合风险。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 200, \"max_depth\": 10, \"min_samples_leaf\": 5}}},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4958
+}

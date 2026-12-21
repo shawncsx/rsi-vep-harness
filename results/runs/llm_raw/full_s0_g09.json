@@ -1,0 +1,12 @@
+{
+  "gen": 9,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 dev_eval 上的宏观 F1 (0.9269) 略低于最优记录 (0.9284)，主要受限于梯度提升树模型对高维稀疏特征（vote_pos_2）的过拟合倾向，以及决策阈值未针对类别不平衡进行精细校准；此外，部分大模型证据（如 GENERator-v2-3B）在低分位表现不稳定，可能引入噪声。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 dev_eval 上的宏观 F1 (0.9269) 略低于最优记录 (0.9284)，主要受限于梯度提升树模型对高维稀疏特征（vote_pos_2）的过拟合倾向，以及决策阈值未针对类别不平衡进行精细校准；此外，部分大模型证据（如 GENERator-v2-3B）在低分位表现不稳定，可能引入噪声。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除不稳定的高分证据工具并采用更稳健的线性融合策略，降低模型对异常值的敏感度，同时利用校准提升概率估计的准确性。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"phyloP-100v\": 1.0, \"phyloP-241m\": 1.0, \"phastCons-100v\": 1.0, \"Evo2-7B\": 1.0}, \"intercept\": -2.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"引入秩变换预处理以消除量纲差异，并替换为随机森林模型以增强对非线性交互特征（如 z_max 与 vote_pos_2）的鲁棒性，同时调整阈值以平衡召回率。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 8, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6250
+}

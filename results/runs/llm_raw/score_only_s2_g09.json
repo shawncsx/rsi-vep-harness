@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g6-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：preprocess.clip 必须是 null 或 [lo, hi]，0<=lo<hi<=1"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上表现优异（0.9226），但病理类召回率略低（0.9255）且假阳性偏高（FP=237），表明模型对致病变异的敏感度尚可，但对良性变异的区分度或阈值设置存在轻微偏差；同时证据集仅包含 5 个工具，未充分利用高维基因组语言模型（如 GENERator-v2-3B, Evo2-7B）提供的丰富信息。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现优异（0.9226），但病理类召回率略低（0.9255）且假阳性偏高（FP=237），表明模型对致病变异的敏感度尚可，但对良性变异的区分度或阈值设置存在轻微偏差；同时证据集仅包含 5 个工具，未充分利用高维基因组语言模型（如 GENERator-v2-3B, Evo2-7B）提供的丰富信息。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入更多高分辨率的基因组语言模型作为证据源，并调整预处理策略以增强特征鲁棒性，从而提升对复杂致病变异的捕捉能力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": \"[0.01, 0.99]\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用概率校准策略修正模型输出的置信度分布，并微调决策阈值以平衡病理类召回率与假阳性率。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 400, \"learning_rate\": 0.03, \"max_depth\": 8, \"min_samples_leaf\": 25, \"l2_regularization\": 0.01}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4914
+}

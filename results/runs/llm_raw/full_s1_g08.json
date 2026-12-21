@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g6-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本（高置信度致病）上的漏检率较高，表明模型未能充分捕捉到部分保守性评分较低但其他证据（如 GPN-MSA 或 Evo2 系列）支持致病的复杂模式；同时 FP 样本显示模型对噪声较大的工具（如 GENERator-v2-3B）过于敏感，导致阈值策略在训练集上过度偏向召回。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本（高置信度致病）上的漏检率较高，表明模型未能充分捕捉到部分保守性评分较低但其他证据（如 GPN-MSA 或 Evo2 系列）支持致病的复杂模式；同时 FP 样本显示模型对噪声较大的工具（如 GENERator-v2-3B）过于敏感，导致阈值策略在训练集上过度偏向召回。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高方差且表现不稳定的证据工具（HyenaDNA），并引入 rank_transform 以增强模型对相对排序信息的敏感度，从而提升对低分致病变异的识别能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用梯度提升树（Gradient Boosting）替代随机森林，利用其更强的非线性拟合能力和正则化特性来降低过拟合风险，同时调整阈值策略以平衡致病与良性类别的 F1 值。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 300,\n            \"learning_rate\": 0.05,\n            \"max_depth\": 6,\n            \"min_samples_leaf\": 20,\n            \"l2_regularization\": 0.1\n          }\n        }},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6234
+}

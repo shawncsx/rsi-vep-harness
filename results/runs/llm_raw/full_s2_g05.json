@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g4-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被其他工具拉低），表明模型过度依赖部分强信号而忽略了 Evo2/GPN-MSA 等工具的互补信息；同时 FP 样本显示部分证据分数较高但整体一致性不足，导致阈值策略难以平衡两类错误。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（高 CADD/phyloP 但被其他工具拉低），表明模型过度依赖部分强信号而忽略了 Evo2/GPN-MSA 等工具的互补信息；同时 FP 样本显示部分证据分数较高但整体一致性不足，导致阈值策略难以平衡两类错误。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除对 FN 样本贡献负面影响的低可靠性工具（如 HyenaDNA），并引入高信噪比的 Evo2-7B 以增强模型对致病变异的捕捉能力，同时调整梯度提升树参数以减少过拟合噪声。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.0}}\n      }\n    ],\n    \"hypothesis\": \"当前 harness 使用了概率校准（calibrate=true）和自动阈值搜索，但在高维稀疏特征下可能收敛到次优解；尝试固定一个更激进的致病阈值（如 0.45），并移除冗余的标准化预处理以加快收敛并减少噪声干扰。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": false}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6235
+}

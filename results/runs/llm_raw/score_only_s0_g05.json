@@ -1,0 +1,14 @@
+{
+  "gen": 5,
+  "parent": "g4-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在平衡数据集上表现良好（F1~0.92），但病理类召回率略低于良性类，且存在等量的假阴性和假阳性；主要缺陷在于模型对极端高置信度证据的利用不足，且缺乏针对不平衡风险（若部署环境致病样本更多）的阈值自适应机制。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在平衡数据集上表现良好（F1~0.92），但病理类召回率略低于良性类，且存在等量的假阴性和假阳性；主要缺陷在于模型对极端高置信度证据的利用不足，且缺乏针对不平衡风险（若部署环境致病样本更多）的阈值自适应机制。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前随机森林深度较浅且未使用概率校准，导致输出分数分布过于平滑，难以区分高置信度的致病变异；引入深度神经网络并开启概率校准可提升判别边界清晰度。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"mlp\", \"params\": {\"hidden\": [128, 64, 32], \"alpha\": 0.0001, \"max_iter\": 500}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前证据集包含一个完全无信息的工具（HyenaDNA），增加了噪声；同时缺乏对高置信度投票特征的显式加权，导致模型难以捕捉强信号；移除无效工具并增加‘全票致病’特征可提升信噪比。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_derived\", \"value\": [\"vote_all_positive\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 20}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4914
+}

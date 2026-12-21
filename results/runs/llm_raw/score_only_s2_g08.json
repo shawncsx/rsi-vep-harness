@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g6-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上表现优异（0.9226），但 Benign 类的 F1 略低于 Pathogenic 类，且存在约 237 个假阳性（FP）。这表明模型对致病变异的召回率较高，但对良性变异的区分度仍有提升空间，特别是需要降低高置信度的致病预测以换取更纯净的阴性结果。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现优异（0.9226），但 Benign 类的 F1 略低于 Pathogenic 类，且存在约 237 个假阳性（FP）。这表明模型对致病变异的召回率较高，但对良性变异的区分度仍有提升空间，特别是需要降低高置信度的致病预测以换取更纯净的阴性结果。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"当前证据集包含大量低质量或噪声较大的工具（如 HyenaDNA 全为 0 分，CADD 方差极大），且未利用跨工具的统计一致性特征来抑制异常值，导致模型对某些高噪特征的过度拟合。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": \"[0.01, 0.99]\"},\n        {\"op\": \"add_derived\", \"value\": [\"vote_consistency\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.04, \"max_depth\": 5, \"min_samples_leaf\": 25, \"l2_regularization\": 0.1}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前使用固定的单一阈值（0.48）可能未能适应数据分布的细微变化，且线性加权和模型对非线性交互关系的捕捉能力弱于树模型，导致在边界样本上的分类不够鲁棒。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 8, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_2\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4914
+}

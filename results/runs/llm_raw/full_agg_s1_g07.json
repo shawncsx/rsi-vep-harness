@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g5-c1",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：未知操作 add_derived"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all），表明模型未能有效召回致病变异；同时 FP 样本得分偏高，说明高置信度的致病预测存在误报。现有证据集中大型语言模型（LLM）类工具（如 GENERator-v2-3B, GPN-MSA）在 FN 和 FP 上得分均异常高，导致特征空间拥挤且缺乏区分度，而保守性打分器（phyloP, phastCons）在 FN 上的召回能力被低估。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 all），表明模型未能有效召回致病变异；同时 FP 样本得分偏高，说明高置信度的致病预测存在误报。现有证据集中大型语言模型（LLM）类工具（如 GENERator-v2-3B, GPN-MSA）在 FN 和 FP 上得分均异常高，导致特征空间拥挤且缺乏区分度，而保守性打分器（phyloP, phastCons）在 FN 上的召回能力被低估。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除得分方差极大且对 FN/FP 区分度不明确的 LLM 类工具（如 GENERator-v2-3B），并引入保守性更强的 phyloP-241m 作为核心特征，以增强模型对致病变异的召回能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-241m\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 500, \"learning_rate\": 0.03, \"max_depth\": 6, \"min_samples_leaf\": 20, \"l2_regularization\": 0.1}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 FN 样本中保守性分数偏低的问题，引入派生特征'z_max'（各证据 z 分数的最大值）来捕捉极端保守信号，并采用逻辑回归模型以获得更平滑的概率分布，最后通过概率校准修正高估的致病倾向。\",\n      \"ops\": [\n        {\"op\": \"add_derived\", \"value\": [\"z_max\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5927
+}

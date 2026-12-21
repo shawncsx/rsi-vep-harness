@@ -1,0 +1,12 @@
+{
+  "gen": 3,
+  "parent": "g1-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行阈值判读，忽略了 GPN-MSA、Evo2 和 GENERator 等高分辨率语言模型提供的互补信息；同时未对量纲差异巨大的原始分数进行标准化预处理，导致特征尺度不一致限制了单工具决策器的泛化能力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行阈值判读，忽略了 GPN-MSA、Evo2 和 GENERator 等高分辨率语言模型提供的互补信息；同时未对量纲差异巨大的原始分数进行标准化预处理，导致特征尺度不一致限制了单工具决策器的泛化能力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信噪比的基因组语言模型（GPN-MSA, Evo2, GENERator）作为额外证据源，并统一量纲以构建更鲁棒的线性融合器。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"Evo2-7B\": 1.0, \"GENERator-v2-3B\": 1.0}, \"intercept\": -2.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"利用决策树模型的非线性拟合能力捕捉不同证据间的交互作用，并通过 rank_transform 消除量纲影响。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"add_evidence\", \"value\": \"phastCons-100v\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6103
+}

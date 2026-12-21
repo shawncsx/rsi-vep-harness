@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本中，多个高可靠性工具（如 phyloP, GPN-MSA）给出了较高的致病分数，但模型未能充分捕捉这些强信号；FP 样本则显示部分工具（如 GENERator-v2-3B）存在过拟合或噪声，导致加权求和时引入了不必要的偏差。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本中，多个高可靠性工具（如 phyloP, GPN-MSA）给出了较高的致病分数，但模型未能充分捕捉这些强信号；FP 样本则显示部分工具（如 GENERator-v2-3B）存在过拟合或噪声，导致加权求和时引入了不必要的偏差。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低质量/高噪声证据（HyenaDNA 分数恒为 0 且无信息量，可能引入干扰；GPN-MSA 在部分 FP 样本中得分极高但实际为良性，可能存在过拟合或分布偏移），并采用更稳健的集成策略。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"gradient_boosting\", \"member_b\": \"logistic\", \"weight_a\": 0.6, \"C\": 1.0, \"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型对高置信度证据（z>2）的依赖不足，且存在类别不平衡导致的阈值偏移。通过启用 rank_transform 将原始分数映射到经验分位以统一尺度，并强制使用平衡类权重（class_weight=balanced）来优化 F1 指标。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": null},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.03, \"max_depth\": 5, \"min_samples_leaf\": 20, \"l2_regularization\": 0.01}}},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6247
+}

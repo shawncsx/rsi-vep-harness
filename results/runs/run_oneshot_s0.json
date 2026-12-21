@@ -1,0 +1,609 @@
+{
+  "tag": "oneshot_s0",
+  "method": "oneshot",
+  "seed": 0,
+  "n_candidates_requested": 6,
+  "n_candidates_valid": 6,
+  "llm_errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值决策，忽略了其他高信噪比工具（如 GPN-MSA、Evo2 系列）提供的互补信息；且未对量纲差异巨大的原始分数进行标准化或秩变换预处理，导致多工具融合特征缺失。",
+  "seed_dev_metrics": {
+    "n": 6908,
+    "macro_f1": 0.8972723183249499,
+    "f1_pathogenic": 0.9064327485380117,
+    "f1_benign": 0.8881118881118881,
+    "accuracy": 0.8980891719745223,
+    "auroc": 0.9626447572521747,
+    "auprc": 0.9673153535250159,
+    "precision_pathogenic": 0.9388766519823789,
+    "recall_pathogenic": 0.8761562178828366,
+    "pred_pos_rate": 0.5257672264041691,
+    "true_pos_rate": 0.5634047481181239,
+    "brier": 0.07939726074330261,
+    "tp": 3410,
+    "tn": 2794,
+    "fp": 222,
+    "fn": 482,
+    "n_errors": 704,
+    "error_rate": 0.10191082802547771,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.003,
+    "elapsed_s": 0.026,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "seed_test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.8961338710929738,
+    "f1_pathogenic": 0.9059486150759972,
+    "f1_benign": 0.8863191271099505,
+    "accuracy": 0.8970613072116197,
+    "auroc": 0.9606126646313976,
+    "auprc": 0.9650907958981745,
+    "precision_pathogenic": 0.9336832061068703,
+    "recall_pathogenic": 0.8798141765322943,
+    "pred_pos_rate": 0.530991386590103,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.0798430690462132,
+    "tp": 5871,
+    "tn": 4752,
+    "fp": 417,
+    "fn": 802,
+    "n_errors": 1219,
+    "error_rate": 0.10293869278838035,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.004,
+    "elapsed_s": 0.041,
+    "model_type": "single_threshold",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 313,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "candidates": [
+    {
+      "hid": "os-c0",
+      "hypothesis": "引入高信噪比的基因组语言模型（GPN-MSA, Evo2-7B）作为额外证据源，以弥补单一 CADD 分数的信息不足。",
+      "ops": [
+        {
+          "op": "add_evidence",
+          "value": "GPN-MSA"
+        },
+        {
+          "op": "add_evidence",
+          "value": "Evo2-7B"
+        }
+      ],
+      "diff": "evidence+GPN-MSA,Evo2-7B",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.8972723183249499,
+        "f1_pathogenic": 0.9064327485380117,
+        "f1_benign": 0.8881118881118881,
+        "accuracy": 0.8980891719745223,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9388766519823789,
+        "recall_pathogenic": 0.8761562178828366,
+        "pred_pos_rate": 0.5257672264041691,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3410,
+        "tn": 2794,
+        "fp": 222,
+        "fn": 482,
+        "n_errors": 704,
+        "error_rate": 0.10191082802547771,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.192,
+        "elapsed_s": 0.391,
+        "model_type": "single_threshold",
+        "n_evidence": 3,
+        "n_derived": 0,
+        "config_chars": 335,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD",
+          "GPN-MSA",
+          "Evo2-7B"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c1",
+      "hypothesis": "消除不同工具间量纲和尺度的差异，使特征在模型输入空间具有可比性，提升非线性模型的拟合能力。",
+      "ops": [
+        {
+          "op": "set_preprocess",
+          "key": "standardize",
+          "value": true
+        }
+      ],
+      "diff": "preprocess:standardize=True",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.8972723183249499,
+        "f1_pathogenic": 0.9064327485380117,
+        "f1_benign": 0.8881118881118881,
+        "accuracy": 0.8980891719745223,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9388766519823789,
+        "recall_pathogenic": 0.8761562178828366,
+        "pred_pos_rate": 0.5257672264041691,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3410,
+        "tn": 2794,
+        "fp": 222,
+        "fn": 482,
+        "n_errors": 704,
+        "error_rate": 0.10191082802547771,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.011,
+        "elapsed_s": 0.052,
+        "model_type": "single_threshold",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 312,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": true,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c2",
+      "hypothesis": "利用训练集经验分布将原始分数映射到标准正态分布（秩变换），增强模型对极端值和噪声的鲁棒性。",
+      "ops": [
+        {
+          "op": "set_preprocess",
+          "key": "rank_transform",
+          "value": true
+        }
+      ],
+      "diff": "preprocess:rank_transform=True",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.8972723183249499,
+        "f1_pathogenic": 0.9064327485380117,
+        "f1_benign": 0.8881118881118881,
+        "accuracy": 0.8980891719745223,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9388766519823789,
+        "recall_pathogenic": 0.8761562178828366,
+        "pred_pos_rate": 0.5257672264041691,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3410,
+        "tn": 2794,
+        "fp": 222,
+        "fn": 482,
+        "n_errors": 704,
+        "error_rate": 0.10191082802547771,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.003,
+        "elapsed_s": 0.028,
+        "model_type": "single_threshold",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 312,
+        "preprocessed": true,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": true,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c3",
+      "hypothesis": "从简单的单阈值线性规则升级为逻辑回归，利用其参数空间自动学习各证据的权重及截距。",
+      "ops": [
+        {
+          "op": "set_model",
+          "value": {
+            "type": "logistic",
+            "params": {
+              "C": 1.0
+            }
+          }
+        }
+      ],
+      "diff": "model:single_threshold→logistic",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9080948244895477,
+        "f1_pathogenic": 0.9206672609193939,
+        "f1_benign": 0.8955223880597015,
+        "accuracy": 0.9098147075854083,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9126483211310276,
+        "recall_pathogenic": 0.9288283658787256,
+        "pred_pos_rate": 0.5733931673422119,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.06912364445670326,
+        "tp": 3615,
+        "tn": 2670,
+        "fp": 346,
+        "fn": 277,
+        "n_errors": 623,
+        "error_rate": 0.09018529241459178,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.063,
+        "elapsed_s": 0.094,
+        "model_type": "logistic",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 268,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "logistic",
+          "params": {
+            "C": 1.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c4",
+      "hypothesis": "在训练集上自动搜索最优决策阈值，以平衡 Pathogenic 和 Benign 两类错误的 F1 值。",
+      "ops": [
+        {
+          "op": "set_decision",
+          "key": "threshold_mode",
+          "value": "tune"
+        }
+      ],
+      "diff": "decision:threshold_mode=tune",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.9076325865968986,
+        "f1_pathogenic": 0.9192386831275721,
+        "f1_benign": 0.8960264900662251,
+        "accuracy": 0.9090909090909091,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9201853759011328,
+        "recall_pathogenic": 0.9182939362795478,
+        "pred_pos_rate": 0.5622466705269253,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3574,
+        "tn": 2706,
+        "fp": 310,
+        "fn": 318,
+        "n_errors": 628,
+        "error_rate": 0.09090909090909091,
+        "ok": true,
+        "error": null,
+        "threshold": 0.3335,
+        "fit_seconds": 0.753,
+        "elapsed_s": 0.793,
+        "model_type": "single_threshold",
+        "n_evidence": 1,
+        "n_derived": 0,
+        "config_chars": 312,
+        "preprocessed": false,
+        "threshold_mode": "tune",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "tune",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    },
+    {
+      "hid": "os-c5",
+      "hypothesis": "构建跨工具的统计派生特征（如最大 z 值、平均 z 值），让模型显式学习证据间的一致性模式。",
+      "ops": [
+        {
+          "op": "set_derived",
+          "value": [
+            "z_max",
+            "z_mean"
+          ]
+        }
+      ],
+      "diff": "derived:z_max,z_mean",
+      "metrics": {
+        "n": 6908,
+        "macro_f1": 0.8972723183249499,
+        "f1_pathogenic": 0.9064327485380117,
+        "f1_benign": 0.8881118881118881,
+        "accuracy": 0.8980891719745223,
+        "auroc": 0.9626447572521747,
+        "auprc": 0.9673153535250159,
+        "precision_pathogenic": 0.9388766519823789,
+        "recall_pathogenic": 0.8761562178828366,
+        "pred_pos_rate": 0.5257672264041691,
+        "true_pos_rate": 0.5634047481181239,
+        "brier": 0.07939726074330261,
+        "tp": 3410,
+        "tn": 2794,
+        "fp": 222,
+        "fn": 482,
+        "n_errors": 704,
+        "error_rate": 0.10191082802547771,
+        "ok": true,
+        "error": null,
+        "threshold": 0.5,
+        "fit_seconds": 0.003,
+        "elapsed_s": 0.03,
+        "model_type": "single_threshold",
+        "n_evidence": 1,
+        "n_derived": 2,
+        "config_chars": 330,
+        "preprocessed": false,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      },
+      "config": {
+        "evidence": [
+          "CADD"
+        ],
+        "preprocess": {
+          "standardize": false,
+          "rank_transform": false,
+          "clip": null
+        },
+        "derived": [
+          "z_max",
+          "z_mean"
+        ],
+        "model": {
+          "type": "single_threshold",
+          "params": {
+            "score": "CADD",
+            "direction": 1,
+            "value": 3.0
+          }
+        },
+        "decision": {
+          "threshold": 0.5,
+          "threshold_mode": "fixed",
+          "class_weight": null,
+          "calibrate": false
+        }
+      }
+    }
+  ],
+  "best": {
+    "hid": "os-c3",
+    "dev_metrics": {
+      "n": 6908,
+      "macro_f1": 0.9080948244895477,
+      "f1_pathogenic": 0.9206672609193939,
+      "f1_benign": 0.8955223880597015,
+      "accuracy": 0.9098147075854083,
+      "auroc": 0.9626447572521747,
+      "auprc": 0.9673153535250159,
+      "precision_pathogenic": 0.9126483211310276,
+      "recall_pathogenic": 0.9288283658787256,
+      "pred_pos_rate": 0.5733931673422119,
+      "true_pos_rate": 0.5634047481181239,
+      "brier": 0.06912364445670326,
+      "tp": 3615,
+      "tn": 2670,
+      "fp": 346,
+      "fn": 277,
+      "n_errors": 623,
+      "error_rate": 0.09018529241459178,
+      "ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "fit_seconds": 0.063,
+      "elapsed_s": 0.094,
+      "model_type": "logistic",
+      "n_evidence": 1,
+      "n_derived": 0,
+      "config_chars": 268,
+      "preprocessed": false,
+      "threshold_mode": "fixed",
+      "class_weight": null,
+      "calibrate": false
+    },
+    "config": {
+      "evidence": [
+        "CADD"
+      ],
+      "preprocess": {
+        "standardize": false,
+        "rank_transform": false,
+        "clip": null
+      },
+      "derived": [],
+      "model": {
+        "type": "logistic",
+        "params": {
+          "C": 1.0
+        }
+      },
+      "decision": {
+        "threshold": 0.5,
+        "threshold_mode": "fixed",
+        "class_weight": null,
+        "calibrate": false
+      }
+    }
+  },
+  "test_metrics": {
+    "n": 11842,
+    "macro_f1": 0.9028849539140065,
+    "f1_pathogenic": 0.9169248930205105,
+    "f1_benign": 0.8888450148075024,
+    "accuracy": 0.9049147103529809,
+    "auroc": 0.9606126646313976,
+    "auprc": 0.9650907958981745,
+    "precision_pathogenic": 0.9030664147652957,
+    "recall_pathogenic": 0.9312153454218492,
+    "pred_pos_rate": 0.5810673872656645,
+    "true_pos_rate": 0.5635027866914373,
+    "brier": 0.07186910533870768,
+    "tp": 6214,
+    "tn": 4502,
+    "fp": 667,
+    "fn": 459,
+    "n_errors": 1126,
+    "error_rate": 0.09508528964701908,
+    "ok": true,
+    "error": null,
+    "threshold": 0.5,
+    "fit_seconds": 0.045,
+    "elapsed_s": 0.087,
+    "model_type": "logistic",
+    "n_evidence": 1,
+    "n_derived": 0,
+    "config_chars": 268,
+    "preprocessed": false,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  },
+  "llm_usage": {
+    "calls": 34,
+    "prompt_tokens": 93350,
+    "completion_tokens": 15189,
+    "total_time_s": 425.43,
+    "errors": 0
+  },
+  "wall_s": 13.8
+}

@@ -1,0 +1,12 @@
+{
+  "gen": 6,
+  "parent": "g3-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用 3 个保守性/功能评分器（CADD, phyloP, phastCons），忽略了高维基因组语言模型（如 GENERator-v2-3B）提供的强预测信号；同时梯度提升树对非线性交互捕捉不足，且未进行标准化导致量纲差异影响特征权重。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用 3 个保守性/功能评分器（CADD, phyloP, phastCons），忽略了高维基因组语言模型（如 GENERator-v2-3B）提供的强预测信号；同时梯度提升树对非线性交互捕捉不足，且未进行标准化导致量纲差异影响特征权重。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维基因组语言模型作为核心证据源，并采用逻辑回归以更好地处理多源异构分数的线性组合与校准。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对保守性评分器（phyloP/phastCons）与语言模型评分器尺度差异大导致模型难以加权的问题，采用 Rank Transform 进行分布对齐，并切换为随机森林以增强非线性特征交互能力。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"remove_evidence\", \"value\": \"phastCons-100v\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 8, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6193
+}

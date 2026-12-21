@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了其他高信息量但尺度不同的证据（如 GPN-MSA、GENERator 系列），且未对异构分数进行标准化或融合，导致模型无法捕捉多源一致性的致病信号。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了其他高信息量但尺度不同的证据（如 GPN-MSA、GENERator 系列），且未对异构分数进行标准化或融合，导致模型无法捕捉多源一致性的致病信号。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高区分度的语言模型证据并采用线性加权融合，以弥补单工具在复杂变异上的表达能力不足。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"GENERator-v2-3B\": 1.0}, \"intercept\": -2.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"将异构证据统一为标准化 z-score 并构造一致性特征，配合非线性模型（MLP）以学习复杂的证据交互关系。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"mlp\", \"params\": {\"hidden\": [64, 32], \"alpha\": 0.001, \"max_iter\": 500}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6073
+}

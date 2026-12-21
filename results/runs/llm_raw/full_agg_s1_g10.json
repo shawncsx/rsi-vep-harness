@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g7-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在召回率（Recall）上表现优异但存在漏判（FN），分析显示 phyloP 和 GPN-MSA 等保守性/语言模型工具在致病变异上的得分显著低于平均水平，导致融合后的特征未能充分捕捉致病信号；同时模型深度较浅且正则化较强，限制了其对非线性交互特征的提取能力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在召回率（Recall）上表现优异但存在漏判（FN），分析显示 phyloP 和 GPN-MSA 等保守性/语言模型工具在致病变异上的得分显著低于平均水平，导致融合后的特征未能充分捕捉致病信号；同时模型深度较浅且正则化较强，限制了其对非线性交互特征的提取能力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过移除高噪声低贡献的 HyenaDNA（其分数几乎为 0 且方差大），并引入 Evo2-7B 等高分辨率语言模型证据，同时增加决策树深度以增强特征表达能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 500, \"learning_rate\": 0.03, \"max_depth\": 8, \"min_samples_leaf\": 15, \"l2_regularization\": 0.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 phyloP 和 GPN-MSA 在致病变异上得分偏低的问题，采用 rank_transform 进行归一化预处理以消除量纲差异并突出相对顺序，同时启用 class_weight=balanced 来平衡正负样本权重，提升对少数类（致病）的敏感度。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5925
+}

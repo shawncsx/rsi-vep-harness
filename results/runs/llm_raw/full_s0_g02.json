@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 存在严重的类别不平衡导致的阈值漂移（FP 远多于 FN），且仅使用加权求和模型无法捕捉非线性交互；同时证据集缺失了高价值的 GNN/LLM 特征（如 phyloP 和 Evo2 系列），而过度依赖 CADD。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 存在严重的类别不平衡导致的阈值漂移（FP 远多于 FN），且仅使用加权求和模型无法捕捉非线性交互；同时证据集缺失了高价值的 GNN/LLM 特征（如 phyloP 和 Evo2 系列），而过度依赖 CADD。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信息量的保守性序列模型（phyloP/Evo2）并标准化数据，以解决量纲差异和非线性交互问题\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"add_evidence\", \"value\": \"phyloP-241m\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.1}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过概率校准和阈值自适应优化，纠正模型对 Benign 类的过度自信（高 FP）\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6173
+}

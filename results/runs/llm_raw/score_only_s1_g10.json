@@ -1,0 +1,12 @@
+{
+  "gen": 10,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用了部分证据工具（CADD, Generator-v2-3B, GPN-MSA, phyloP-100v），忽略了训练集统计中表现优异且量纲不同的 Evo2 系列和 GENERator 系列；同时未对异方差严重的模型分数进行标准化，导致特征尺度不一影响随机森林的分裂效率。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了部分证据工具（CADD, Generator-v2-3B, GPN-MSA, phyloP-100v），忽略了训练集统计中表现优异且量纲不同的 Evo2 系列和 GENERator 系列；同时未对异方差严重的模型分数进行标准化，导致特征尺度不一影响随机森林的分裂效率。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过引入高信息量的大型语言模型证据（Evo2-7B, GENERator-v2-3B）并强制标准化输入特征，提升模型对致病性信号的敏感度。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_1\", \"vote_neg_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 20}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对当前 F1(benign) 略低于 F1(pathogenic) 且存在一定假阳性（FP=227）的情况，通过移除噪声较大的单一证据工具并启用概率校准，优化整体判别能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"phyloP-100v\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.52}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4831
+}

@@ -1,0 +1,16 @@
+{
+  "gen": 5,
+  "parent": "g3-c0",
+  "method": "score_only",
+  "attempts": 2,
+  "errors": [
+    "候选0 非法：未知操作 add_derived",
+    "候选1 非法：derived 只能取自 ['z_max', 'z_mean', 'z_min', 'z_top3', 'z_bottom3', 'z_std', 'vote_pos_1', 'vote_pos_2', 'vote_neg_1', 'rank_mean']"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上表现优异，但病理类召回率略低（FP 较多），且仅使用了部分高潜力证据工具；主要缺陷在于证据选择保守、特征工程单一且未利用排名变换增强鲁棒性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现接近瓶颈（0.9173），主要缺陷在于：(1) 证据选择过于保守，仅包含 4 个工具而忽略了训练集中均值最高、方差最大的两个强预测器（GPN-MSA 和 GENERator-v2-3B）；(2) 派生特征设计单一，未利用跨工具的一致性（如 z_max/z_min 的比率或一致性得分），导致模型难以捕捉不同打分器间的互补信息。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"增强证据覆盖度并引入强预测器：通过替换证据集合为包含高方差、高分均值工具的组合，以提供更多信息量；同时增加派生特征以显式建模跨工具的一致性模式。\",\n      \"ops\": [\n        {\n          \"op\": \"set_evidence\",\n          \"value\": [\n            \"CADD\",\n            \"GPN-MSA\",\n            \"GENERator-v2-3B\",\n            \"Evo2-7B\"\n          ]\n        },\n        {\n          \"op\": \"add_derived\",\n          \"value\": [\n            \"consistency_ratio\",\n            \"vote_agreement\"\n          ]\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"优化阈值策略与模型复杂度：当前固定阈值 0.5 可能未针对宏 F1 最优，且随机森林/梯度提升的默认参数（如 max_depth）可能限制了非线性拟合能力；尝试在训练集上自动搜索阈值并调整树深。\",\n      \"ops\": [\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        },\n        {\n          \"op\": \"set_model\",\n          \"value\": {\n            \"type\": \"gradient_boosting\",\n            \"params\": {\n              \"max_iter\": 300,\n              \"learning_rate\": 0.05,\n              \"max_depth\": 6,\n              \"min_samples_leaf\": 20\n            }\n          }\n        },\n        {\n          \"op\": \"set_derived\",\n          \"value\": [\n            \"z_max\",\n            \"z_mean\",\n            \"z_std\",\n            \"vote_pos_1\",\n            \"consistency_ratio\"\n          ]\n        }\n      ]\n    }\n  ]\n}",
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现优异，但病理类召回率略低（FP 较多），且仅使用了部分高潜力证据工具；主要缺陷在于证据选择保守、特征工程单一且未利用排名变换增强鲁棒性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多高信噪比的深度模型证据，并采用排名变换替代标准化以增强对异常值的鲁棒性，同时调整决策阈值以提升病理类召回率。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"Evo2-7B-Base\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": false},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.45}\n      ]\n    },\n    {\n      \"hypothesis\": \"使用逻辑回归作为单一模型，结合所有可用证据的标准化分数，并通过概率校准优化决策边界，以平衡两类错误的分布。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phastCons-100v\", \"GENERator-v2-3B\", \"Evo2-7B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4942
+}

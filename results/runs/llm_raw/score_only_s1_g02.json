@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g1-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用了 4 个证据工具（CADD, GENERator-v2-3B, GPN-MSA, phyloP-100v），而训练集统计显示有 15 个可用工具，且大型语言模型（如 Evo2-7B, GENERator-v2-3B）在高分段表现优异但未被充分利用；此外，未进行特征标准化导致不同量纲的分数直接输入逻辑回归可能引入偏差，且缺乏概率校准。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用了 4 个证据工具（CADD, GENERator-v2-3B, GPN-MSA, phyloP-100v），而训练集统计显示有 15 个可用工具，且大型语言模型（如 Evo2-7B, GENERator-v2-3B）在高分段表现优异但未被充分利用；此外，未进行特征标准化导致不同量纲的分数直接输入逻辑回归可能引入偏差，且缺乏概率校准。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"扩大证据覆盖范围并标准化特征，以利用更多高潜力的语言模型打分器，消除量纲差异对线性模型的影响。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GENERator-v2-3B\", \"GPN-MSA\", \"phyloP-100v\", \"Evo2-7B-Base\", \"Evo2-7B\", \"GENERator-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"引入概率校准并调整阈值策略，解决当前模型对阳性样本召回率过高（导致 FP 较多）的问题，从而提升宏观 F1 平衡。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.4}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4768
+}

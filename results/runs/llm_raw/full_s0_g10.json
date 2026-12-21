@@ -1,0 +1,12 @@
+{
+  "gen": 10,
+  "parent": "g2-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 dev_eval 上的宏观 F1 已达平台期 (0.9284)，主要瓶颈在于模型对高置信度证据（如 GPN-MSA、GENERator-v2-3B）的过度加权导致假阳性增加，且缺乏针对多源异构数据的鲁棒特征融合策略。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 dev_eval 上的宏观 F1 已达平台期 (0.9284)，主要瓶颈在于模型对高置信度证据（如 GPN-MSA、GENERator-v2-3B）的过度加权导致假阳性增加，且缺乏针对多源异构数据的鲁棒特征融合策略。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入基于训练集统计分布的标准化派生特征（z-score），以消除不同工具间量纲和尺度的差异，提升梯度提升树对非线性交互关系的捕捉能力。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.03, \"max_depth\": 8, \"min_samples_leaf\": 15, \"l2_regularization\": 0.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用概率校准（Isotonic Regression）修正模型输出的概率分布，解决当前高置信度预测（如 FP 样本中 CADD>4.3）与实际标签不符的偏差问题。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_derived\", \"value\": []}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6216
+}

@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g5-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上表现优异但略低于理论上限（0.9243 vs 潜在更高），主要瓶颈在于 Benign 类的召回率较低（F1=0.9154），且模型对极端高置信度证据的利用不足，导致部分强致病信号被淹没在噪声中。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现优异但略低于理论上限（0.9243 vs 潜在更高），主要瓶颈在于 Benign 类的召回率较低（F1=0.9154），且模型对极端高置信度证据的利用不足，导致部分强致病信号被淹没在噪声中。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更强的非线性特征交互能力以捕捉不同证据间的协同效应，并优化 Benign 类的区分度。\",\n      \"ops\": [\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_2\", \"vote_neg_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.01}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"移除低信息量或高噪声证据（如 HyenaDNA 全零分数），并采用秩变换处理量纲差异，提升特征鲁棒性。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 8}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4843
+}

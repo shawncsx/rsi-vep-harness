@@ -1,0 +1,14 @@
+{
+  "gen": 7,
+  "parent": "g5-c0",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（概率低但真实为致病），而在 FP 样本上存在高置信度误报；失败样本显示部分模型（如 GENERator-v2-3B）对强保守位点打分极高，导致整体分布右偏且缺乏区分度。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（概率低但真实为致病），而在 FP 样本上存在高置信度误报；失败样本显示部分模型（如 GENERator-v2-3B）对强保守位点打分极高，导致整体分布右偏且缺乏区分度。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低贡献或噪声大的证据工具（HyenaDNA 分数恒为 0），并引入高信噪比的指令微调模型（Evo2-7B）以增强对致病性的判别力，同时调整阈值策略以平衡召回率。\",\n      \"ops\": [\n        {\n          \"op\": \"remove_evidence\",\n          \"value\": \"HyenaDNA\"\n        },\n        {\n          \"op\": \"add_evidence\",\n          \"value\": \"Evo2-7B\"\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"threshold_mode\",\n          \"value\": \"tune\"\n        }\n      ]\n    },\n    {\n      \"hypothesis\": \"当前模型对高置信度样本（如 FP 样本）过度拟合，导致概率分布右偏；通过标准化预处理消除量纲差异，并启用概率校准以修正预测分数的分布特性。\",\n      \"ops\": [\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"standardize\",\n          \"value\": true\n        },\n        {\n          \"op\": \"set_preprocess\",\n          \"key\": \"rank_transform\",\n          \"value\": false\n        },\n        {\n          \"op\": \"set_decision\",\n          \"key\": \"calibrate\",\n          \"value\": false\n        }\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6236
+}

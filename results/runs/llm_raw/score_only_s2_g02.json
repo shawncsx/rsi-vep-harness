@@ -1,0 +1,12 @@
+{
+  "gen": 2,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行阈值判读，忽略了其他高信息量但尺度不同的模型（如 GPN-MSA、Evo2 系列），导致特征利用率低；同时固定阈值 0.5 未针对正负类不平衡或特定错误模式（FN/FP 分布）进行优化。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行阈值判读，忽略了其他高信息量但尺度不同的模型（如 GPN-MSA、Evo2 系列），导致特征利用率低；同时固定阈值 0.5 未针对正负类不平衡或特定错误模式（FN/FP 分布）进行优化。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高区分度的语言模型证据并标准化，以捕捉 CADD 未能覆盖的序列上下文信息，同时通过特征工程增强判别力。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 5, \"min_samples_leaf\": 30}}\n      }\n    ],\n    \"hypothesis\": \"采用集成策略融合不同模型族的预测结果，并通过概率校准提升决策可靠性，以平衡高召回率与准确率。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"phastCons-100v\"]},\n        {\"op\": \"set_derived\", \"value\": [\"z_mean\", \"vote_pos_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"random_forest\", \"member_b\": \"gradient_boosting\", \"weight_a\": 0.6, \"C\": 1.0}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}

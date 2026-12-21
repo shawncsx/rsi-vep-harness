@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g6-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在 dev_eval 上的宏观 F1 (0.9216) 略低于归档最优值 (0.9243)，主要瓶颈在于模型对高置信度致病变异的召回不足（FN 多发生在 CADD/GPN-MSA 高分但综合概率未达阈值的样本），且当前随机森林的树深与叶节点数设置可能导致了对复杂非线性交互特征的欠拟合。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 dev_eval 上的宏观 F1 (0.9216) 略低于归档最优值 (0.9243)，主要瓶颈在于模型对高置信度致病变异的召回不足（FN 多发生在 CADD/GPN-MSA 高分但综合概率未达阈值的样本），且当前随机森林的树深与叶节点数设置可能导致了对复杂非线性交互特征的欠拟合。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"通过增加决策阈值搜索空间（放宽阈值下限）并启用概率校准，以牺牲少量精度换取对高置信度致病变异的更好召回，从而提升宏观 F1。\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.42},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前随机森林的 max_depth=15 和 min_samples_leaf=10 可能导致过平滑，无法捕捉多证据工具间的精细非线性交互；改用更深的树结构或梯度提升模型以增强表达能力。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 300,\n            \"learning_rate\": 0.05,\n            \"max_depth\": 8,\n            \"min_samples_leaf\": 20,\n            \"l2_regularization\": 0.01\n          }\n        }}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6187
+}

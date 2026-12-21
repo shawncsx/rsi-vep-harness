@@ -1,0 +1,14 @@
+{
+  "gen": 9,
+  "parent": "g2-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 All 均值），表明模型未能有效召回高置信度的致病变异；同时 FP 样本得分偏高，说明现有证据组合或融合策略对‘噪声’过于敏感。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（FN 均值显著低于 All 均值），表明模型未能有效召回高置信度的致病变异；同时 FP 样本得分偏高，说明现有证据组合或融合策略对‘噪声’过于敏感。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除低贡献且引入噪声的 HyenaDNA（其分数几乎为 0 但方差大），并引入训练集表现稳健的 Evo2-7B，同时通过截尾预处理抑制极端异常值以稳定模型决策。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.01, 0.99]}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前随机森林的决策边界可能过于平滑导致召回率不足，尝试切换为梯度提升树（GBM）以增强对非线性特征的拟合能力，并调整阈值策略以平衡 F1 分数。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 300,\n            \"learning_rate\": 0.05,\n            \"max_depth\": 6,\n            \"min_samples_leaf\": 10,\n            \"l2_regularization\": 0.01\n          }\n        }},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5933
+}

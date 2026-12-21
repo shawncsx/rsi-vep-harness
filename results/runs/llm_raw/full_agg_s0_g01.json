@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值截断，忽略了高维基因组语言模型（如 GPN-MSA, GENERator-v2-3B）提供的互补信息；且未对量纲差异巨大的分数进行标准化，导致线性融合或复杂模型无法有效学习跨工具的一致性特征。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行硬阈值截断，忽略了高维基因组语言模型（如 GPN-MSA, GENERator-v2-3B）提供的互补信息；且未对量纲差异巨大的分数进行标准化，导致线性融合或复杂模型无法有效学习跨工具的一致性特征。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维语言模型证据并启用标准化预处理，以利用多源信息的互补性提升召回率（减少 FN）。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"gradient_boosting\",\n          \"params\": {\n            \"max_iter\": 200,\n            \"learning_rate\": 0.05,\n            \"max_depth\": 6,\n            \"min_samples_leaf\": 30,\n            \"l2_regularization\": 0.01\n          }\n        }},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用加权融合策略替代单工具阈值，并通过 rank_transform 消除量纲影响，使模型能更稳健地处理不同尺度的打分器。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"phyloP-100v\", \"Evo2-7B\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_1\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\n          \"type\": \"weighted_sum\",\n          \"params\": {\n            \"weights\": {\n              \"CADD\": 0.8,\n              \"phyloP-100v\": 0.15,\n              \"Evo2-7B\": 0.03,\n              \"GENERator-v2-3B\": 0.02\n            },\n            \"intercept\": -1.5\n          }\n        }},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5806
+}

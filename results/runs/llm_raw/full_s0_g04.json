@@ -1,0 +1,14 @@
+{
+  "gen": 4,
+  "parent": "g1-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）且未利用其他高可靠性的多序列比对/语言模型证据；FN 样本显示 CADD 对部分保守性变异低估，而 FP 样本显示 CADD 对非致病变异过激，需引入 GPN-MSA/Evo2 等互补证据并调整阈值策略。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）且未利用其他高可靠性的多序列比对/语言模型证据；FN 样本显示 CADD 对部分保守性变异低估，而 FP 样本显示 CADD 对非致病变异过激，需引入 GPN-MSA/Evo2 等互补证据并调整阈值策略。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"假设当前模型因证据稀疏导致特征表达不足，且固定阈值 0.5 未能平衡 FN/FP 的不对称损失；通过引入高信度语言模型证据、启用 rank_transform 增强鲁棒性，并自动搜索最优阈值。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    },\n    {\n      \"hypothesis\": \"假设部分证据（如 HyenaDNA）存在噪声或量纲异常干扰了 MLP 的梯度更新，且当前特征空间缺乏对‘极端保守性’的显式捕捉；移除低效证据、增加 z_min/z_max 统计特征以增强判别力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"add_derived\", \"value\": \"z_min\"},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": null},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6111
+}

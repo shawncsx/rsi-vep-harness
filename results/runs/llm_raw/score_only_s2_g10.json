@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g5-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上已接近瓶颈（0.9225），主要受限于证据子集缺失高信息量的 LLM 工具，且线性加权和模型难以捕捉非线性交互；同时固定阈值 0.45 未针对正负类不平衡的误报/漏报进行精细调优。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上已接近瓶颈（0.9225），主要受限于证据子集缺失高信息量的 LLM 工具，且线性加权和模型难以捕捉非线性交互；同时固定阈值 0.45 未针对正负类不平衡的误报/漏报进行精细调优。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更多高分量纲的 LLM 证据（如 GENERator-v2-3B）并启用标准化，以增强模型对强信号特征的敏感度，同时通过随机森林替代线性模型捕捉非线性关系。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 12, \"min_samples_leaf\": 10, \"class_weight\": \"balanced\"}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前线性模型（ensemble 中的 logistic）对高方差特征鲁棒性不足，改用梯度提升树并开启阈值自动搜索（tune），以在训练集上寻找针对宏观 F1 最优的决策边界。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 500, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 20, \"l2_regularization\": 0.1}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\", \"z_std\"]},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": null}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4939
+}

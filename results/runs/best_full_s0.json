@@ -1,0 +1,32 @@
+{
+  "evidence": [
+    "CADD",
+    "GPN-MSA",
+    "GENERator-v2-3B",
+    "phyloP-100v",
+    "phyloP-241m",
+    "Evo2-7B"
+  ],
+  "preprocess": {
+    "standardize": true,
+    "rank_transform": false,
+    "clip": null
+  },
+  "derived": [],
+  "model": {
+    "type": "gradient_boosting",
+    "params": {
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_samples_leaf": 30,
+      "l2_regularization": 0.1
+    }
+  },
+  "decision": {
+    "threshold": 0.5,
+    "threshold_mode": "fixed",
+    "class_weight": null,
+    "calibrate": false
+  }
+}

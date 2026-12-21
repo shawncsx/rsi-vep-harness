@@ -1,0 +1,14 @@
+{
+  "gen": 6,
+  "parent": "g3-c1",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上表现良好但仍有提升空间（0.9228），主要瓶颈在于 Benign 类的召回率较低（F1=0.9127 vs Pathogenic 的 0.9329），且模型对高方差证据（如 GPN-MSA, GENERator）的鲁棒性不足，导致在边界样本上易受噪声干扰。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上表现良好但仍有提升空间（0.9228），主要瓶颈在于 Benign 类的召回率较低（F1=0.9127 vs Pathogenic 的 0.9329），且模型对高方差证据（如 GPN-MSA, GENERator）的鲁棒性不足，导致在边界样本上易受噪声干扰。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入强一致性特征以增强模型对 Benign 类的判别力，并移除低信噪比证据（HyenaDNA）以减少噪声输入。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_2\", \"vote_neg_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"min_samples_leaf\": 30, \"l2_regularization\": 0.01}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用更稳健的预处理（Rank Transform）替代标准化，以消除不同证据工具量纲差异带来的分布偏移，并调整阈值策略以平衡两类 F1。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": false},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 0.8, \"GENERator-v2-3B\": 0.7, \"Evo2-7B\": 0.6}, \"intercept\": -1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"fixed\"},\n        {\"op\": \"set_decision\", \"key\": \"threshold\", \"value\": 0.48}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4856
+}

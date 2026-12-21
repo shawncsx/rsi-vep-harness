@@ -1,0 +1,14 @@
+{
+  "gen": 8,
+  "parent": "g5-c0",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [
+    "候选1 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在宏 F1 上已达到平台期（0.9243），主要瓶颈在于对罕见致病变异的召回率不足（FN=290）且存在一定误报（FP=226），表明当前的随机森林模型可能受限于特征表达能力或过度平滑，未能有效利用高置信度证据工具（如 GENERator-v2-3B, GPN-MSA）的判别力。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在宏 F1 上已达到平台期（0.9243），主要瓶颈在于对罕见致病变异的召回率不足（FN=290）且存在一定误报（FP=226），表明当前的随机森林模型可能受限于特征表达能力或过度平滑，未能有效利用高置信度证据工具（如 GENERator-v2-3B, GPN-MSA）的判别力。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更强大的语言模型证据并启用概率校准，以增强对强致病信号的捕捉能力并修正评分分布偏差。\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 500, \"learning_rate\": 0.05, \"min_samples_leaf\": 10}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过移除低信息量证据并调整阈值策略，减少噪声干扰以优化宏 F1 平衡。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"remove_evidence\", \"value\": \"phastCons-100v\"},\n        {\"op\": \"set_preprocess\", \"key\": \"clip\", \"value\": [0.05, 0.95]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"ensemble\", \"params\": {\"member_a\": \"gradient_boosting\", \"member_b\": \"random_forest\", \"weight_a\": 0.6}}},\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4843
+}

@@ -1,0 +1,14 @@
+{
+  "gen": 10,
+  "parent": "g6-c1",
+  "method": "full",
+  "attempts": 1,
+  "errors": [
+    "候选0 非法：evidence 中不存在 HyenaDNA"
+  ],
+  "diagnosis": "当前 harness 在 FN 样本上表现不佳（概率极低但真实为致病），表明模型对高置信度证据的加权或非线性捕捉能力不足；同时 FP 样本概率较高，说明阈值策略未能有效区分‘强致病信号’与‘噪声/假阳性’。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在 FN 样本上表现不佳（概率极低但真实为致病），表明模型对高置信度证据的加权或非线性捕捉能力不足；同时 FP 样本概率较高，说明阈值策略未能有效区分‘强致病信号’与‘噪声/假阳性’。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入更稳健的非线性集成器（Gradient Boosting）以更好捕捉复杂交互，并移除量纲异常或不可靠的 HyenaDNA 工具以降低噪声干扰。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"HyenaDNA\"},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 20, \"l2_regularization\": 0.01}}},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"z_std\", \"vote_pos_2\", \"vote_neg_1\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"当前随机森林深度过大导致过拟合噪声，且缺乏概率校准；改用浅层树并开启 Isotonic 校准以平滑输出分布，提升阈值策略的有效性。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"random_forest\", \"params\": {\"n_estimators\": 300, \"max_depth\": 8, \"min_samples_leaf\": 15}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\"]}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6172
+}

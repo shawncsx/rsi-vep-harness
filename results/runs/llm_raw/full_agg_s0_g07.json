@@ -1,0 +1,12 @@
+{
+  "gen": 7,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 过度依赖高方差的语言模型（如 GENERator-v2-3B），导致在低置信度样本上噪声过大；同时缺乏针对保守性证据的加权策略，且未利用派生特征来增强鲁棒性。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 过度依赖高方差的语言模型（如 GENERator-v2-3B），导致在低置信度样本上噪声过大；同时缺乏针对保守性证据的加权策略，且未利用派生特征来增强鲁棒性。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高方差且对 FN/FP 贡献矛盾的 GENERator-v2-3B，引入更稳定的 Evo2-7B 并启用 rank_transform 以对齐量纲，从而降低模型对噪声的敏感度。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"add_evidence\", \"value\": \"Evo2-7B\"},\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"vote_pos_1\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.05, \"max_depth\": 6, \"min_samples_leaf\": 30, \"l2_regularization\": 0.01}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"采用加权求和模型显式提升保守性证据（phyloP/phastCons）的权重，并启用概率校准以修正高估风险导致的 FP 问题。\",\n      \"ops\": [\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 0.2, \"phyloP-100v\": 0.3, \"phyloP-241m\": 0.25, \"phastCons-100v\": 0.2}, \"intercept\": -1.5}}},\n        {\"op\": \"set_decision\", \"key\": \"calibrate\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": []},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": false}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5919
+}

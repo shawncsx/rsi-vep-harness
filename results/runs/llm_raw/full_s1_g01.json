@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "full",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高价值工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时固定阈值 0.5 未能针对病理样本召回率略低而优化。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）且未进行标准化，导致不同量纲和尺度的其他高价值工具（如 GPN-MSA、Evo2 系列）无法被有效利用；同时固定阈值 0.5 未能针对病理样本召回率略低而优化。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高信息量的语言模型证据并标准化分数，以解决量纲差异导致的特征融合失效问题\",\n      \"ops\": [\n        {\"op\": \"add_evidence\", \"value\": \"GPN-MSA\"},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 200, \"learning_rate\": 0.08, \"max_depth\": 4, \"min_samples_leaf\": 40, \"l2_regularization\": 0.0}}\n      }\n    ],\n    \"hypothesis\": \"使用自适应阈值策略替代固定阈值，以平衡病理样本的召回率与假阳性率\",\n      \"ops\": [\n        {\"op\": \"set_decision\", \"key\": \"threshold_mode\", \"value\": \"tune\"},\n        {\"op\": \"set_decision\", \"key\": \"class_weight\", \"value\": \"balanced\"}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 6067
+}

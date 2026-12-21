@@ -1,0 +1,12 @@
+{
+  "gen": 5,
+  "parent": "g1-c0",
+  "method": "full_agg",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 在召回率（FN）上表现不足，因为高权重的 GPN-MSA 和 GENERator-v2-3B 等工具对致病变异存在系统性低估（FN 均值显著低于 all 均值），导致模型过于保守；同时缺乏针对跨工具一致性的特征工程。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 在召回率（FN）上表现不足，因为高权重的 GPN-MSA 和 GENERator-v2-3B 等工具对致病变异存在系统性低估（FN 均值显著低于 all 均值），导致模型过于保守；同时缺乏针对跨工具一致性的特征工程。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"移除高方差且对 FN 贡献为负的 GENERator-v2-3B，并引入 z_max 派生特征以增强模型对极端致病信号的捕捉能力。\",\n      \"ops\": [\n        {\"op\": \"remove_evidence\", \"value\": \"GENERator-v2-3B\"},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\"]}\n      ]\n    },\n    {\n      \"hypothesis\": \"针对 FN 样本中 phyloP-100v 和 GPN-MSA 分数偏低的问题，采用 rank_transform 进行预处理以对齐分布，并切换为 gradient_boosting 模型以更好地处理非线性交互。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"gradient_boosting\", \"params\": {\"max_iter\": 300, \"learning_rate\": 0.05, \"min_samples_leaf\": 10}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 5873
+}

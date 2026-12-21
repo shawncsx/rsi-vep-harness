@@ -1,0 +1,12 @@
+{
+  "gen": 1,
+  "parent": "g0-seed",
+  "method": "score_only",
+  "attempts": 1,
+  "errors": [],
+  "diagnosis": "当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了大量高维、高分辨率的深度学习模型（如 GENERator-v2-3B, Evo2-7B）所蕴含的复杂非线性特征；且未对量纲差异巨大的原始分数进行标准化或秩变换预处理，导致融合能力受限。",
+  "raw_responses": [
+    "{\n  \"diagnosis\": \"当前 harness 仅使用单一证据（CADD）进行硬阈值分类，忽略了大量高维、高分辨率的深度学习模型（如 GENERator-v2-3B, Evo2-7B）所蕴含的复杂非线性特征；且未对量纲差异巨大的原始分数进行标准化或秩变换预处理，导致融合能力受限。\",\n  \"candidates\": [\n    {\n      \"hypothesis\": \"引入高维语言模型证据并采用线性加权和模型，利用其全局一致性来弥补单工具在极端样本上的偏差。\",\n      \"ops\": [\n        {\"op\": \"set_evidence\", \"value\": [\"CADD\", \"GPN-MSA\", \"phyloP-100v\", \"phastCons-100v\", \"Evo2-7B-Base\", \"GENERator-v2-3B\"]},\n        {\"op\": \"set_preprocess\", \"key\": \"standardize\", \"value\": true},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"weighted_sum\", \"params\": {\"weights\": {\"CADD\": 1.0, \"GPN-MSA\": 1.0, \"phyloP-100v\": 1.0, \"phastCons-100v\": 1.0, \"Evo2-7B-Base\": 1.0, \"GENERator-v2-3B\": 1.0}, \"intercept\": -2.0}}}\n      ]\n    },\n    {\n      \"hypothesis\": \"通过秩变换消除量纲差异，并引入跨证据的一致性统计特征（如最大 z 值、投票数），配合逻辑回归捕捉非线性交互。\",\n      \"ops\": [\n        {\"op\": \"set_preprocess\", \"key\": \"rank_transform\", \"value\": true},\n        {\"op\": \"set_derived\", \"value\": [\"z_max\", \"z_mean\", \"vote_pos_2\"]},\n        {\"op\": \"set_model\", \"value\": {\"type\": \"logistic\", \"params\": {\"C\": 1.0}}}\n      ]\n    }\n  ]\n}"
+  ],
+  "prompt_chars": 4740
+}
